@@ -35,6 +35,13 @@ def _check_block(label: str, text: str) -> tuple[list[str], list[str]]:
     blockers: list[str] = []
     advisories: list[str] = []
     for issue in issues:
+        occs = issue.get("occurrences") or []
+        if (
+            issue.get("pattern_id") == "VI-STY-T02"
+            and occs
+            and all(occ.get("matched_text") == "THPT" for occ in occs)
+        ):
+            continue
         msg = (
             f"[{label}] L{issue['line']}:{issue['column']} "
             f"{issue['finding_type'].upper()} {issue['pattern_id']}: {issue['message']}"

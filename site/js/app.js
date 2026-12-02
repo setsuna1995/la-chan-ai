@@ -49,6 +49,11 @@ const ICON_SHAPES = {
   refresh: [
     ['path', { d: 'M3 12a9 9 0 1 0 3-6.7L3 8' }],
     ['path', { d: 'M3 3v5h5' }]
+  ],
+  externalLink: [
+    ['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }],
+    ['polyline', { points: '15 3 21 3 21 9' }],
+    ['line', { x1: '10', y1: '14', x2: '21', y2: '3' }]
   ]
 };
 
@@ -181,7 +186,13 @@ function scrollToTypeCard(typeId) {
   if (!target) return;
   const allBtn = document.querySelector('.filter-btn[data-group="all"]');
   if (allBtn) allBtn.click();
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const toggleBtn = target.querySelector('.type-detail-toggle[aria-expanded="false"]');
+  if (toggleBtn) toggleBtn.click();
+  if (window.LTVMotion && typeof window.LTVMotion.smoothScrollToElement === 'function') {
+    window.LTVMotion.smoothScrollToElement(target, { block: 'center' });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   target.classList.add('is-highlighted');
   setTimeout(() => target.classList.remove('is-highlighted'), 2000);
 }
@@ -459,16 +470,32 @@ function setupQaLibrary(qa, typeGroupMap) {
     return qa.filter((item) => getQaCategory(item, typeGroupMap).id === activeTab);
   };
 
-  const renderList = () => {
+  const renderList = (animate = false) => {
     const filtered = getFiltered();
     const shown = filtered.slice(0, visibleCount);
 
     statusEl.textContent = `Đang hiện ${shown.length} / ${filtered.length} câu hỏi`;
     listEl.replaceChildren();
 
-    for (const item of shown) {
+    shown.forEach((item, idx) => {
       const isOpen = openIds.has(item.id);
-      const card = el('article', isOpen ? 'qa-item is-open' : 'qa-item');
+      const cardClass = [
+        'qa-item',
+        isOpen ? 'is-open' : '',
+        animate ? 'is-entering' : ''
+      ].filter(Boolean).join(' ');
+      const card = el('article', cardClass);
+      if (animate) {
+        card.style.animationDelay = `${Math.min(idx, 6) * 40}ms`;
+        card.addEventListener(
+          'animationend',
+          () => {
+            card.classList.remove('is-entering');
+            card.style.animationDelay = '';
+          },
+          { once: true }
+        );
+      }
       const panelId = `qa-panel-${item.id}`;
 
       const trigger = el('button', 'qa-trigger');
@@ -517,7 +544,7 @@ function setupQaLibrary(qa, typeGroupMap) {
       card.appendChild(trigger);
       card.appendChild(panel);
       listEl.appendChild(card);
-    }
+    });
 
     moreWrap.replaceChildren();
     const remaining = filtered.length - shown.length;
@@ -527,7 +554,7 @@ function setupQaLibrary(qa, typeGroupMap) {
       moreBtn.type = 'button';
       moreBtn.addEventListener('click', () => {
         visibleCount += 8;
-        renderList();
+        renderList(true);
       });
       moreWrap.appendChild(moreBtn);
     } else {
@@ -547,12 +574,12 @@ function setupQaLibrary(qa, typeGroupMap) {
       for (const b of tabRow.querySelectorAll('.qa-tab-btn')) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       }
-      renderList();
+      renderList(true);
     });
     tabRow.appendChild(btn);
   }
 
-  renderList();
+  renderList(false);
 }
 
 function renderTypes(types) {
@@ -571,6 +598,9 @@ function renderTypes(types) {
       img.alt = `Hình minh họa ${item.name}`;
       img.loading = 'lazy';
       media.appendChild(img);
+      if (GROUP_LABELS[item.group]) {
+        media.appendChild(el('span', 'type-group-pill', GROUP_LABELS[item.group]));
+      }
       card.appendChild(media);
     }
 
@@ -584,39 +614,61 @@ function renderTypes(types) {
     }
 
     head.appendChild(el('h3', 'type-name', item.name));
-    if (GROUP_LABELS[item.group]) {
+    if (!item.image && GROUP_LABELS[item.group]) {
       head.appendChild(el('span', 'type-group-pill', GROUP_LABELS[item.group]));
     }
     card.appendChild(head);
 
-    const pDisguise = el('p', 'type-detail');
-    pDisguise.appendChild(el('strong', null, 'Ngụy trang: '));
-    pDisguise.appendChild(document.createTextNode(item.disguise));
-    card.appendChild(pDisguise);
+    const summaryBox = el('div', 'type-summary');
+    const pSummary = el('p', 'type-summary-text');
+    pSummary.appendChild(el('strong', null, 'Ngụy trang: '));
+    pSummary.appendChild(document.createTextNode(item.disguise));
+    summaryBox.appendChild(pSummary);
+    card.appendChild(summaryBox);
 
-    const pSigns = el('p', 'type-detail');
+    const extraId = `type-extra-${item.id}`;
+    const toggleBtn = el('button', 'type-detail-toggle');
+    toggleBtn.type = 'button';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-controls', extraId);
+    const toggleLabel = el('span', 'type-toggle-label', 'Xem chi tiết');
+    const chevron = svgIcon('chevronDown', 18);
+    chevron.classList.add('type-toggle-chevron');
+    toggleBtn.appendChild(toggleLabel);
+    toggleBtn.appendChild(chevron);
+    card.appendChild(toggleBtn);
+
+    const extra = el('div', 'type-extra');
+    extra.id = extraId;
+    extra.hidden = true;
+
+    const pSigns = el('p', 'type-extra-block is-signs');
     pSigns.appendChild(el('strong', null, 'Dấu hiệu: '));
     pSigns.appendChild(document.createTextNode(item.signs));
-    card.appendChild(pSigns);
+    extra.appendChild(pSigns);
 
-    const pHarm = el('p', 'type-detail');
+    const pHarm = el('p', 'type-extra-block is-harm');
     pHarm.appendChild(el('strong', null, 'Tác hại: '));
     pHarm.appendChild(document.createTextNode(item.harm));
-    card.appendChild(pHarm);
+    extra.appendChild(pHarm);
 
-    if (item.source) {
-      const pSource = el('p', 'type-detail');
-      pSource.appendChild(el('strong', null, 'Nguồn ảnh: '));
-      pSource.appendChild(document.createTextNode(item.source));
-      card.appendChild(pSource);
-    }
-
-    const ref = el('a', 'ref-link', `Nguồn: ${item.refName}`);
+    const ref = el('a', 'ref-link');
     ref.href = item.refUrl;
     ref.target = '_blank';
     ref.rel = 'noopener noreferrer';
-    card.appendChild(ref);
+    ref.appendChild(el('span', null, `Nguồn: ${item.refName}`));
+    ref.appendChild(svgIcon('externalLink', 15));
+    extra.appendChild(ref);
 
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') !== 'true';
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      extra.hidden = !isOpen;
+      card.classList.toggle('is-open', isOpen);
+      toggleLabel.textContent = isOpen ? 'Thu gọn' : 'Xem chi tiết';
+    });
+
+    card.appendChild(extra);
     grid.appendChild(card);
   }
 }
@@ -629,30 +681,128 @@ function setupFilters() {
       for (const b of buttons) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       }
+      let visibleIdx = 0;
       for (const card of document.querySelectorAll('.type-card')) {
-        card.hidden = group !== 'all' && card.dataset.group !== group;
+        const show = group === 'all' || card.dataset.group === group;
+        card.hidden = !show;
+        card.classList.remove('is-filtering');
+        if (show) {
+          card.classList.add('is-visible');
+          void card.offsetWidth;
+          card.style.animationDelay = `${Math.min(visibleIdx, 8) * 35}ms`;
+          card.classList.add('is-filtering');
+          card.addEventListener(
+            'animationend',
+            () => {
+              card.classList.remove('is-filtering');
+              card.style.animationDelay = '';
+            },
+            { once: true }
+          );
+          visibleIdx += 1;
+        }
+      }
+      if (window.LTVMotion && typeof window.LTVMotion.refreshAOS === 'function') {
+        window.LTVMotion.refreshAOS();
       }
     });
   }
 }
 
+async function copyTextToClipboard(text) {
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    ta.remove();
+  }
+  return copied;
+}
+
+function flashCopiedButton(btn) {
+  if (!btn) return;
+  btn.classList.add('is-copied');
+  if (btn._copyTimer) clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    btn.classList.remove('is-copied');
+    btn._copyTimer = null;
+  }, 1800);
+}
+
+function renderHotlineNoteLines(noteEl, rawNote) {
+  if (!noteEl) return;
+  const lines = String(rawNote || '')
+    .split(/\s+[–—-]\s+|\r?\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  noteEl.replaceChildren();
+  if (lines.length === 0) {
+    noteEl.hidden = true;
+    return;
+  }
+  lines.forEach((line, idx) => {
+    const formatted = idx > 0 ? line.charAt(0).toUpperCase() + line.slice(1) : line;
+    const span = document.createElement('span');
+    span.className = 'hotline-note-line';
+    span.textContent = formatted;
+    noteEl.appendChild(span);
+  });
+  noteEl.hidden = false;
+}
+
 function setupHotlineAndInbox(cfg) {
   const hotlineBtn = document.getElementById('hotline-btn');
   const hotlineNote = document.getElementById('hotline-note');
+  const hotlineMetaBox = document.getElementById('hotline-meta-box');
+  const hotlineNumberText = document.getElementById('hotline-number-text');
+  const copyHotlineBtn = document.getElementById('copy-hotline-btn');
+  const copyHotlineStatus = document.getElementById('copy-hotline-status');
+
   if (cfg?.hotline?.verified && cfg.hotline.number) {
     const telNum = cfg.hotline.tel || String(cfg.hotline.number).replace(/[^0-9+]/g, '');
     hotlineBtn.href = `tel:${telNum}`;
     hotlineBtn.removeAttribute('aria-disabled');
-    hotlineBtn.textContent = `${cfg.hotline.label}: ${cfg.hotline.number}`;
-    if (hotlineNote) {
-      hotlineNote.textContent = cfg.hotline.note || '';
-      hotlineNote.hidden = !cfg.hotline.note;
+    hotlineBtn.textContent = cfg.hotline.label;
+    renderHotlineNoteLines(hotlineNote, cfg.hotline.note);
+    if (hotlineMetaBox && hotlineNumberText && copyHotlineBtn) {
+      hotlineNumberText.textContent = cfg.hotline.number;
+      hotlineMetaBox.hidden = false;
+      copyHotlineBtn.onclick = async () => {
+        const copied = await copyTextToClipboard(cfg.hotline.number);
+        if (copied) flashCopiedButton(copyHotlineBtn);
+        if (copyHotlineStatus) {
+          copyHotlineStatus.textContent = copied
+            ? `Đã sao chép số đường dây nóng: ${cfg.hotline.number}`
+            : `Số đường dây nóng: ${cfg.hotline.number}`;
+          copyHotlineStatus.hidden = false;
+        }
+      };
     }
   } else {
     hotlineBtn.removeAttribute('href');
     hotlineBtn.setAttribute('aria-disabled', 'true');
     hotlineBtn.textContent = 'Đường dây nóng đang được cập nhật';
     if (hotlineNote) hotlineNote.hidden = true;
+    if (hotlineMetaBox) hotlineMetaBox.hidden = true;
+    if (copyHotlineStatus) copyHotlineStatus.hidden = true;
   }
 
   const inboxBtn = document.getElementById('inbox-btn');
@@ -681,38 +831,16 @@ function setupHotlineAndInbox(cfg) {
     if (cfg?.inbox?.verified && email) {
       inboxEmailText.textContent = email;
       inboxMetaBox.hidden = false;
-      copyInboxBtn.addEventListener('click', async () => {
-        let copied = false;
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          try {
-            await navigator.clipboard.writeText(email);
-            copied = true;
-          } catch {
-            copied = false;
-          }
-        }
-        if (!copied) {
-          const ta = document.createElement('textarea');
-          ta.value = email;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch {
-            copied = false;
-          }
-          ta.remove();
-        }
+      copyInboxBtn.onclick = async () => {
+        const copied = await copyTextToClipboard(email);
+        if (copied) flashCopiedButton(copyInboxBtn);
         if (copyInboxStatus) {
           copyInboxStatus.textContent = copied
             ? `Đã sao chép địa chỉ email: ${email}`
             : `Địa chỉ email: ${email}`;
           copyInboxStatus.hidden = false;
         }
-      });
+      };
     } else {
       inboxMetaBox.hidden = true;
       if (copyInboxStatus) copyInboxStatus.hidden = true;
@@ -914,7 +1042,9 @@ function setupCardBuilder() {
 
   shareBtn.addEventListener('click', () => {
     redraw();
-    spawnSparkles(shareBtn);
+    if (!window.LTVMotion || typeof window.LTVMotion.burstConfetti !== 'function' || !window.LTVMotion.burstConfetti(shareBtn)) {
+      spawnSparkles(shareBtn);
+    }
     if (shareStatus) {
       shareStatus.textContent = 'Đã tải xuống ảnh thiệp cam kết về máy.';
       shareStatus.hidden = false;
@@ -948,7 +1078,7 @@ async function init() {
   }
   const assistantQaCount = document.getElementById('assistant-qa-count');
   if (assistantQaCount) {
-    assistantQaCount.textContent = `${qa.length} câu hỏi – đáp`;
+    assistantQaCount.textContent = `${qa.length} câu hỏi thường gặp`;
   }
 
   const typeGroupMap = new Map(types.map((t) => [t.id, t.group]));
@@ -974,6 +1104,10 @@ async function init() {
   renderTypes(types);
   setupFilters();
   setupHotlineAndInbox(cfg);
+  if (window.LTVMotion) {
+    if (typeof window.LTVMotion.refreshAOS === 'function') window.LTVMotion.refreshAOS();
+    if (typeof window.LTVMotion.animateCounters === 'function') window.LTVMotion.animateCounters();
+  }
 }
 
 init();

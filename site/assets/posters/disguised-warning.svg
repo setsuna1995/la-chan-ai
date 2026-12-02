@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bgWarn" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="55%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FFF1F2"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="180" y1="70" x2="430" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="395" y1="150" x2="520" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="24" fill="url(#bgWarn)"/>
+  <circle cx="115" cy="95" r="78" fill="#DBEAFE" opacity="0.7"/>
+  <circle cx="535" cy="310" r="95" fill="#FDE68A" opacity="0.45"/>
+  <circle cx="485" cy="82" r="52" fill="#FFE4E6" opacity="0.65"/>
+
+  <!-- Suspicious disguised items: colorful drink pouch, candy bag, vape pen -->
+  <g transform="translate(106 136) rotate(-7)">
+    <rect x="0" y="18" width="96" height="128" rx="18" fill="#FB7185" stroke="#0F172A" stroke-width="4"/>
+    <path d="M16 18 L24 0 H72 L80 18 Z" fill="#F43F5E" stroke="#0F172A" stroke-width="4"/>
+    <circle cx="48" cy="78" r="24" fill="#FEF08A"/>
+    <circle cx="48" cy="78" r="11" fill="#F97316"/>
+    <rect x="24" y="114" width="48" height="10" rx="5" fill="#FFFFFF" opacity="0.88"/>
+  </g>
+
+  <g transform="translate(218 158) rotate(5)">
+    <rect x="0" y="0" width="94" height="114" rx="16" fill="#FBBF24" stroke="#0F172A" stroke-width="4"/>
+    <rect x="14" y="22" width="66" height="42" rx="10" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="34" cy="43" r="10" fill="#EC4899"/>
+    <circle cx="58" cy="43" r="10" fill="#8B5CF6"/>
+    <rect x="18" y="78" width="58" height="10" rx="5" fill="#0F172A" opacity="0.16"/>
+  </g>
+
+  <g transform="translate(342 122) rotate(14)">
+    <rect x="0" y="22" width="38" height="136" rx="12" fill="#38BDF8" stroke="#0F172A" stroke-width="4"/>
+    <rect x="9" y="0" width="20" height="24" rx="5" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+    <rect x="11" y="54" width="16" height="34" rx="8" fill="#E0F2FE"/>
+    <circle cx="19" cy="126" r="6" fill="#0F172A"/>
+  </g>
+
+  <!-- Magnifying glass inspecting -->
+  <g>
+    <circle cx="268" cy="186" r="88" fill="#FFFFFF" fill-opacity="0.58" stroke="url(#lensGrad)" stroke-width="14"/>
+    <circle cx="268" cy="186" r="70" stroke="#93C5FD" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M196 254 L142 308" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
+    <path d="M196 254 L142 308" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Amber warning badge inside lens -->
+  <g transform="translate(240 154)">
+    <path d="M28 6 L54 52 H2 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 22 V35" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="28" cy="43" r="3" fill="#0F172A"/>
+  </g>
+
+  <!-- Protective shield on the right -->
+  <g transform="translate(418 164)">
+    <path d="M56 4 L106 24 V66 C106 102 82 126 56 138 C30 126 6 102 6 66 V24 Z" fill="url(#shieldGrad)" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M36 68 L50 82 L78 50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M120 70 L125 84 L139 89 L125 94 L120 108 L115 94 L101 89 L115 84 Z" fill="#F59E0B"/>
+  <path d="M524 88 L528 99 L539 103 L528 107 L524 118 L520 107 L509 103 L520 99 Z" fill="#2563EB"/>
+  <circle cx="404" cy="96" r="7" fill="#10B981"/>
+  <circle cx="556" cy="204" r="6" fill="#F43F5E"/>
+</svg>

@@ -21,7 +21,7 @@ test('tên rỗng dùng mặc định bạn thân / mình', () => {
     'Gửi bạn thân',
     'Tụi mình cùng nói không với ma túy!',
     '– mình',
-    'LTV – Lá chắn AI · Trường Trung học phổ thông Lương Thế Vinh'
+    'LTV – Lá chắn AI · Trường THPT Lương Thế Vinh'
   ]);
 });
 
@@ -66,7 +66,7 @@ test('drawCard vẽ qua fillText và giới hạn bề rộng <= 920px', () => {
   assert.equal(canvas.height, 1350);
   const allRendered = fillTexts.map((t) => t.text).join(' ');
   assert.ok(allRendered.includes('Tụi mình cùng nói không với ma túy!'));
-  assert.ok(allRendered.includes('Trường Trung học phổ thông Lương Thế Vinh'));
+  assert.ok(allRendered.includes('Trường THPT Lương Thế Vinh'));
   for (const entry of fillTexts) {
     assert.ok(ctx.measureText(entry.text).width <= 920, `Dòng quá rộng: ${entry.text}`);
   }

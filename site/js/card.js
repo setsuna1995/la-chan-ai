@@ -183,7 +183,7 @@ export function cardLines(from, to) {
     `Gửi ${safeTo}`,
     'Tụi mình cùng nói không với ma túy!',
     `– ${safeFrom}`,
-    'LTV – Lá chắn AI · Trường Trung học phổ thông Lương Thế Vinh'
+    'LTV – Lá chắn AI · Trường THPT Lương Thế Vinh'
   ];
 }
 

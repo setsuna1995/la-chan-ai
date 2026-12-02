@@ -11,7 +11,10 @@ const BANNED_SAFETY_PHRASES = [
   'yên tâm sử dụng'
 ];
 
-const EXPECTED_SCHOOL_NAME = 'Trường Trung học phổ thông Lương Thế Vinh';
+const EXPECTED_SCHOOL_NAMES = new Set([
+  'Trường THPT Lương Thế Vinh',
+  'Trường Trung học phổ thông Lương Thế Vinh'
+]);
 
 function checkForbiddenText(text, contextLabel, errors) {
   const lower = String(text || '').toLowerCase();
@@ -129,8 +132,8 @@ export function validateConfig(cfg) {
   if (!cfg || typeof cfg !== 'object') {
     return ['config.json phải là object'];
   }
-  if (cfg.schoolName !== EXPECTED_SCHOOL_NAME) {
-    errors.push(`schoolName phải là "${EXPECTED_SCHOOL_NAME}"`);
+  if (!EXPECTED_SCHOOL_NAMES.has(cfg.schoolName)) {
+    errors.push('schoolName phải là "Trường THPT Lương Thế Vinh"');
   }
   if (typeof cfg.siteUrl !== 'string' || !cfg.siteUrl.startsWith('https://')) {
     errors.push('siteUrl phải bắt đầu bằng https://');

@@ -95,6 +95,7 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
             ".qa-tab-btn",
             ".qa-trigger",
             ".filter-btn",
+            ".type-detail-toggle",
             "#hotline-btn",
             "#share-card-btn",
         ):
@@ -104,7 +105,29 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
             assert box["height"] >= 44, f"{selector} height={box['height']} < 44"
             assert box["width"] >= 44, f"{selector} width={box['width']} < 44"
 
-        # Kho câu hỏi – đáp theo chủ đề: lọc tab & mở accordion
+        # Các câu hỏi thường gặp (mục riêng #sec-qa): tiêu đề, lọc tab & mở accordion
+        assert page.locator("#title-qa").inner_text().strip() == "Các câu hỏi thường gặp"
+        assert page.locator("#sec-qa #qa-library").count() == 1
+        assert page.locator("#sec-assistant #qa-library").count() == 0
+        assert page.locator(".nav-link[href='#sec-qa']").count() == 1
+
+        # Kiểm tra thuộc tính AOS và delay hợp lệ (bội số 50)
+        aos_info = page.evaluate("""() => {
+            const els = [...document.querySelectorAll('[data-aos]')];
+            const delays = els.map(el => el.getAttribute('data-aos-delay')).filter(Boolean);
+            return { count: els.length, badDelays: delays.filter(d => Number(d) % 50 !== 0) };
+        }""")
+        assert aos_info["count"] > 0
+        assert aos_info["badDelays"] == [], f"Delay AOS không hợp lệ: {aos_info['badDelays']}"
+
+        # Áp phích tuyên truyền tải đầy đủ ảnh
+        posters = page.locator("img.poster-img")
+        assert posters.count() == 3
+        for i in range(3):
+            p_img = posters.nth(i)
+            p_img.scroll_into_view_if_needed()
+            assert p_img.evaluate("el => el.complete && el.naturalWidth > 0"), f"Poster {i} chưa tải"
+
         for tab_name in ("phap-luat", "tinh-huong"):
             tab_btn = page.locator(f".qa-tab-btn[data-tab='{tab_name}']")
             tab_btn.click()
@@ -151,10 +174,11 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         page.locator("#query-form button[type='submit']").click()
         assert page.get_by_text(FALLBACK_TEXT).is_visible()
 
-        # Lưới 17 thẻ + ảnh minh họa tải đầy đủ + không nhãn nháp + link Nguồn + lọc 4 nhóm
+        # Lưới 17 thẻ + ảnh minh họa tải đầy đủ + bỏ Nguồn ảnh + chi tiết thu gọn/mở rộng + lọc 4 nhóm
         cards = page.locator(".type-card")
         assert cards.count() == 17
         assert page.get_by_text("Nháp – chờ đề cương BTC").count() == 0
+        assert page.get_by_text("Nguồn ảnh:").count() == 0
         photos = page.locator(".type-card img.type-photo")
         assert photos.count() == 17
         for i in range(17):
@@ -164,6 +188,16 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
 
         first_ref = cards.first.locator("a.ref-link")
         assert (first_ref.get_attribute("href") or "").startswith("https://")
+        assert not first_ref.is_visible()
+
+        first_toggle = cards.first.locator(".type-detail-toggle")
+        assert first_toggle.get_attribute("aria-expanded") == "false"
+        first_toggle.click()
+        assert first_toggle.get_attribute("aria-expanded") == "true"
+        assert first_ref.is_visible()
+        first_toggle.click()
+        assert first_toggle.get_attribute("aria-expanded") == "false"
+        assert not first_ref.is_visible()
 
         page.locator(".filter-btn[data-group='ban-tong-hop']").click()
         assert page.locator(".type-card:visible").count() == 1
@@ -188,23 +222,63 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         page.wait_for_timeout(350)
         page.locator("#sec-card").screenshot(path=str(SCREENS_DIR / "03-thiep.png"))
 
-        # Đường dây nóng & hộp thư Bộ Công an đã kích hoạt
+        # Đường dây nóng & hộp thư Bộ Công an đã kích hoạt + sao chép nhanh icon 44x44
         hotline = page.locator("#hotline-btn")
         assert hotline.get_attribute("aria-disabled") is None
         assert hotline.get_attribute("href") == "tel:0769040404"
-        assert "0769.04.04.04" in hotline.inner_text()
+        assert hotline.evaluate("el => getComputedStyle(el).textAlign") == "center"
+        assert page.locator("#hotline-number-text").inner_text().strip() == "0769.04.04.04"
+        copy_hotline_btn = page.locator("#copy-hotline-btn")
+        assert copy_hotline_btn.is_visible()
+        ch_box = copy_hotline_btn.bounding_box()
+        assert ch_box is not None and ch_box["width"] >= 44 and ch_box["height"] >= 44
+        copy_hotline_btn.click()
+        page.locator("#copy-hotline-status").wait_for(state="visible", timeout=3000)
+        assert page.locator("#copy-hotline-status").is_visible()
+        assert copy_hotline_btn.evaluate("el => el.classList.contains('is-copied')")
 
         inbox = page.locator("#inbox-btn")
         assert inbox.is_visible()
         assert inbox.get_attribute("href") == "mailto:tiepnhantogiactoipham@mps.gov.vn"
+        assert inbox.evaluate("el => getComputedStyle(el).textAlign") == "center"
         assert page.locator("#inbox-email-text").inner_text() == "tiepnhantogiactoipham@mps.gov.vn"
-        page.locator("#copy-inbox-btn").click()
+        copy_inbox_btn = page.locator("#copy-inbox-btn")
+        assert copy_inbox_btn.is_visible()
+        ci_box = copy_inbox_btn.bounding_box()
+        assert ci_box is not None and ci_box["width"] >= 44 and ci_box["height"] >= 44
+        copy_inbox_btn.click()
         page.locator("#copy-inbox-status").wait_for(state="visible", timeout=3000)
         assert page.locator("#copy-inbox-status").is_visible()
+        assert copy_inbox_btn.evaluate("el => el.classList.contains('is-copied')")
         page.locator("#sec-hotline").screenshot(path=str(SCREENS_DIR / "04-duong-day-nong.png"))
 
         # Chân trang
         assert page.get_by_text("Nội dung tham khảo, không thay thế cơ quan chức năng.").is_visible()
+
+        # Cuộn mượt khi bấm nav pill + nút lên đầu trang (>= 44x44)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
+        page.locator(".nav-link[href='#sec-types']").click()
+        page.wait_for_timeout(950)
+        assert page.locator("#sec-types .type-card.aos-animate").count() >= 1
+        page.locator(".nav-link[href='#sec-hotline']").click()
+        page.wait_for_timeout(950)
+        assert page.evaluate("window.scrollY") > 500
+        back_top = page.locator("#back-to-top")
+        assert back_top.evaluate("el => el.classList.contains('is-shown')")
+        back_box = back_top.bounding_box()
+        assert back_box is not None and back_box["width"] >= 44 and back_box["height"] >= 44
+        back_top.click()
+        page.wait_for_timeout(800)
+        assert page.evaluate("window.scrollY") < 100
+
+        # Kiểm tra không cuộn ngang trên tablet (768px) và desktop (1280px)
+        for vp in ({"width": 768, "height": 1024}, {"width": 1280, "height": 900}):
+            page.set_viewport_size(vp)
+            assert not page.evaluate(
+                "document.documentElement.scrollWidth > window.innerWidth"
+            ), f"Trang bị cuộn ngang ở viewport {vp['width']}px"
+
         browser.close()
 
 

@@ -3,7 +3,7 @@
     "label": "Đường dây nóng C04 – Bộ Công an (24/7)",
     "number": "0769.04.04.04",
     "tel": "0769040404",
-    "note": "Tiếp nhận 24/7 qua điện thoại, Zalo và tin nhắn – bảo mật tuyệt đối danh tính người cung cấp tin.",
+    "note": "Tiếp nhận 24/7 qua điện thoại, Zalo và SMS – bảo mật tuyệt đối danh tính người cung cấp tin.",
     "verified": true
   },
   "inbox": {
@@ -13,5 +13,5 @@
     "verified": true
   },
   "siteUrl": "https://lachanai-ltv.thpt-ltv.workers.dev/",
-  "schoolName": "Trường Trung học phổ thông Lương Thế Vinh"
+  "schoolName": "Trường THPT Lương Thế Vinh"
 }
