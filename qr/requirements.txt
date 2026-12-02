@@ -1,0 +1,5 @@
+segno>=1.6
+zxing-cpp>=2.2
+Pillow>=10.0
+playwright>=1.40
+pytest>=8.0

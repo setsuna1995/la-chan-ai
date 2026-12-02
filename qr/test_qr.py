@@ -1,0 +1,76 @@
+from pathlib import Path
+
+from PIL import Image, ImageFilter
+import zxingcpp
+
+from make_qr import make_qr
+
+ROOT = Path(__file__).resolve().parent.parent
+LOGO = ROOT / "site" / "assets" / "logo.jpg"
+TEST_URL = "https://example.github.io/la-chan-ai/"
+
+
+def _decode_first(img: Image.Image) -> str:
+    results = zxingcpp.read_barcodes(img)
+    assert results, "Không giải mã được mã QR"
+    return results[0].text
+
+
+def _perspective_coeffs(
+    dst_pts: list[tuple[float, float]], src_pts: list[tuple[float, float]]
+) -> tuple[float, ...]:
+    matrix: list[list[float]] = []
+    for (x, y), (sx, sy) in zip(dst_pts, src_pts):
+        matrix.append([x, y, 1, 0, 0, 0, -sx * x, -sx * y, sx])
+        matrix.append([0, 0, 0, x, y, 1, -sy * x, -sy * y, sy])
+    n = 8
+    for i in range(n):
+        piv = max(range(i, n), key=lambda r: abs(matrix[r][i]))
+        matrix[i], matrix[piv] = matrix[piv], matrix[i]
+        for j in range(i + 1, n):
+            factor = matrix[j][i] / matrix[i][i]
+            for k in range(i, n + 1):
+                matrix[j][k] -= factor * matrix[i][k]
+    res = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        res[i] = (matrix[i][n] - sum(matrix[i][j] * res[j] for j in range(i + 1, n))) / matrix[i][i]
+    return tuple(res)
+
+
+def test_qr_generation_and_robustness(tmp_path: Path) -> None:
+    out_dir = tmp_path / "out"
+    res = make_qr(TEST_URL, str(LOGO), str(out_dir))
+
+    svg_path = Path(res["svg"])
+    png_path = Path(res["png"])
+    assert svg_path.exists()
+    assert png_path.exists()
+    assert res["logo_ratio"] <= 0.20, f"Logo chiếm {res['logo_ratio']:.3f} > 0.20"
+
+    img = Image.open(png_path).convert("RGB")
+    assert img.size == (4000, 4000)
+
+    # 1. Giải mã ảnh gốc 4000px
+    assert _decode_first(img) == TEST_URL
+
+    # 2. Thu nhỏ còn 300px
+    small = img.resize((300, 300), Image.Resampling.LANCZOS)
+    assert _decode_first(small) == TEST_URL
+
+    # 3. Làm mờ Gaussian bán kính 3 trên bản 1000px
+    blurred = img.resize((1000, 1000), Image.Resampling.LANCZOS).filter(
+        ImageFilter.GaussianBlur(radius=3)
+    )
+    assert _decode_first(blurred) == TEST_URL
+
+    # 4. Biến dạng phối cảnh ~15 độ (giả lập nhìn chéo lên màn LED)
+    base = img.resize((1000, 1000), Image.Resampling.LANCZOS)
+    src = [(0.0, 0.0), (1000.0, 0.0), (1000.0, 1000.0), (0.0, 1000.0)]
+    dst = [(110.0, 80.0), (890.0, 110.0), (960.0, 940.0), (40.0, 910.0)]
+    skewed = base.transform(
+        (1000, 1000),
+        Image.Transform.PERSPECTIVE,
+        _perspective_coeffs(dst, src),
+        fillcolor=(255, 255, 255),
+    )
+    assert _decode_first(skewed) == TEST_URL
