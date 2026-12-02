@@ -105,8 +105,12 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
             assert box["width"] >= 44, f"{selector} width={box['width']} < 44"
 
         # Kho câu hỏi – đáp theo chủ đề: lọc tab & mở accordion
-        page.locator(".qa-tab-btn[data-tab='ung-xu']").click()
-        assert page.locator(".qa-tab-btn[data-tab='ung-xu']").get_attribute("aria-pressed") == "true"
+        for tab_name in ("phap-luat", "tinh-huong"):
+            tab_btn = page.locator(f".qa-tab-btn[data-tab='{tab_name}']")
+            tab_btn.click()
+            assert tab_btn.get_attribute("aria-pressed") == "true"
+            assert page.locator(".qa-trigger").count() >= 1
+
         first_trigger = page.locator(".qa-trigger").first
         first_trigger.click()
         assert first_trigger.get_attribute("aria-expanded") == "true"
@@ -117,8 +121,10 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         assert page.locator("#qa-live-suggest").is_visible()
         assert page.locator(".qa-live-item").count() >= 1
 
-        # Dải băng thử nghiệm & nhãn nháp
-        assert page.get_by_text("Bản thử nghiệm – nội dung đang chờ nhà trường duyệt.").is_visible()
+        # Không còn dải băng thử nghiệm hay nhãn nháp
+        assert page.locator("#preview-banner").count() == 0
+        assert page.get_by_text("Bản thử nghiệm – nội dung đang chờ nhà trường duyệt.").count() == 0
+        assert page.get_by_text("Đang chờ trường xác nhận số").count() == 0
 
         # Ô trống -> gợi ý nhập + quick chips
         page.locator("#query-input").fill("   ")
@@ -145,14 +151,21 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         page.locator("#query-form button[type='submit']").click()
         assert page.get_by_text(FALLBACK_TEXT).is_visible()
 
-        # Lưới 17 thẻ + nhãn nháp + link Nguồn + lọc nhóm
+        # Lưới 17 thẻ + ảnh minh họa tải đầy đủ + không nhãn nháp + link Nguồn + lọc 4 nhóm
         cards = page.locator(".type-card")
         assert cards.count() == 17
-        assert page.get_by_text("Nháp – chờ đề cương BTC").count() == 17
+        assert page.get_by_text("Nháp – chờ đề cương BTC").count() == 0
+        photos = page.locator(".type-card img.type-photo")
+        assert photos.count() == 17
+        for i in range(17):
+            img = photos.nth(i)
+            img.scroll_into_view_if_needed()
+            assert img.evaluate("el => el.complete && el.naturalWidth > 0"), f"Ảnh thứ {i} chưa tải"
+
         first_ref = cards.first.locator("a.ref-link")
         assert (first_ref.get_attribute("href") or "").startswith("https://")
 
-        page.locator(".filter-btn[data-group='tem-giay']").click()
+        page.locator(".filter-btn[data-group='ban-tong-hop']").click()
         assert page.locator(".type-card:visible").count() == 1
         page.locator(".filter-btn[data-group='all']").click()
         assert page.locator(".type-card:visible").count() == 17
@@ -175,13 +188,19 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         page.wait_for_timeout(350)
         page.locator("#sec-card").screenshot(path=str(SCREENS_DIR / "03-thiep.png"))
 
-        # Đường dây nóng chưa xác minh -> aria-disabled=true, không có href tel:; hộp thư ẩn
+        # Đường dây nóng & hộp thư Bộ Công an đã kích hoạt
         hotline = page.locator("#hotline-btn")
-        assert hotline.get_attribute("aria-disabled") == "true"
-        href = hotline.get_attribute("href")
-        assert href is None or not href.startswith("tel:")
-        assert page.get_by_text("Đang chờ trường xác nhận số").is_visible()
-        assert not page.locator("#inbox-btn").is_visible()
+        assert hotline.get_attribute("aria-disabled") is None
+        assert hotline.get_attribute("href") == "tel:0769040404"
+        assert "0769.04.04.04" in hotline.inner_text()
+
+        inbox = page.locator("#inbox-btn")
+        assert inbox.is_visible()
+        assert inbox.get_attribute("href") == "mailto:tiepnhantogiactoipham@mps.gov.vn"
+        assert page.locator("#inbox-email-text").inner_text() == "tiepnhantogiactoipham@mps.gov.vn"
+        page.locator("#copy-inbox-btn").click()
+        page.locator("#copy-inbox-status").wait_for(state="visible", timeout=3000)
+        assert page.locator("#copy-inbox-status").is_visible()
         page.locator("#sec-hotline").screenshot(path=str(SCREENS_DIR / "04-duong-day-nong.png"))
 
         # Chân trang

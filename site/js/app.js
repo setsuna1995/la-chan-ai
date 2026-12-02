@@ -1,15 +1,18 @@
 import { findAnswer, FALLBACK_TEXT, normalize } from './match.js';
-import { computePreview } from './validate.js';
 import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
 
+const GROUP_LABELS = {
+  'tu-nhien': 'Tự nhiên',
+  'ban-tong-hop': 'Bán tổng hợp',
+  'tong-hop': 'Tổng hợp',
+  'nup-bong': 'Núp bóng & Điện tử'
+};
+
 const GROUP_ICONS = {
-  'do-uong': './assets/icons/do-uong.svg',
-  'banh-keo': './assets/icons/banh-keo.svg',
-  'thuoc-la': './assets/icons/thuoc-la.svg',
-  'thao-moc': './assets/icons/thao-moc.svg',
-  'tem-giay': './assets/icons/tem-giay.svg',
-  'thuoc-vien': './assets/icons/thuoc-vien.svg',
-  'bot': './assets/icons/bot.svg'
+  'tu-nhien': './assets/icons/thao-moc.svg',
+  'ban-tong-hop': './assets/icons/bot.svg',
+  'tong-hop': './assets/icons/thuoc-vien.svg',
+  'nup-bong': './assets/icons/do-uong.svg'
 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -50,25 +53,24 @@ const ICON_SHAPES = {
 };
 
 const QA_CATEGORIES = {
-  'do-uong-bot': { id: 'do-uong-bot', label: 'Đồ uống & Bột' },
-  'banh-keo-tem': { id: 'banh-keo-tem', label: 'Bánh kẹo & Tem' },
-  'thuoc-thao-moc': { id: 'thuoc-thao-moc', label: 'Thuốc lá & Thảo mộc' },
-  'ung-xu': { id: 'ung-xu', label: 'Ứng xử & Tự vệ' }
+  'nhan-dien': { id: 'nhan-dien', label: 'Nhận diện ma túy' },
+  'phap-luat': { id: 'phap-luat', label: 'Pháp luật & Xử phạt' },
+  'tinh-huong': { id: 'tinh-huong', label: 'Tình huống thực tế' }
 };
 
 const FEATURED_QA_IDS = [
-  'keo-deo-1',
   'nuoc-vui-1',
   'pod-chill-1',
   'tem-giay-1',
-  'tinh-huong-bi-moi-1',
+  'pdf-th-2',
+  'pl-luat-2025-1',
   'tinh-huong-lo-dung-1'
 ];
 
 const FALLBACK_RECOVERY_IDS = [
   'tinh-huong-kiem-tra-1',
   'tinh-huong-bi-moi-1',
-  'tinh-huong-bao-tin-1'
+  'tinh-huong-duong-day-nong-1'
 ];
 
 function svgIcon(name, size = 18) {
@@ -100,14 +102,12 @@ function el(tag, className, text) {
   return node;
 }
 
-function getQaCategory(item, typeGroupMap) {
-  const group = item?.typeId ? typeGroupMap.get(item.typeId) : null;
-  if (group === 'do-uong' || group === 'bot') return QA_CATEGORIES['do-uong-bot'];
-  if (group === 'banh-keo' || group === 'tem-giay') return QA_CATEGORIES['banh-keo-tem'];
-  if (group === 'thuoc-la' || group === 'thao-moc' || group === 'thuoc-vien') {
-    return QA_CATEGORIES['thuoc-thao-moc'];
+function getQaCategory(item) {
+  if (item?.category && QA_CATEGORIES[item.category]) {
+    return QA_CATEGORIES[item.category];
   }
-  return QA_CATEGORIES['ung-xu'];
+  if (item?.typeId) return QA_CATEGORIES['nhan-dien'];
+  return QA_CATEGORIES['tinh-huong'];
 }
 
 function createCategoryTag(cat) {
@@ -443,10 +443,9 @@ function setupQaLibrary(qa, typeGroupMap) {
 
   const tabs = [
     { id: 'featured', label: 'Nổi bật' },
-    { id: 'do-uong-bot', label: 'Đồ uống & Bột' },
-    { id: 'banh-keo-tem', label: 'Bánh kẹo & Tem' },
-    { id: 'thuoc-thao-moc', label: 'Thuốc lá & Thảo mộc' },
-    { id: 'ung-xu', label: 'Ứng xử & Tự vệ' },
+    { id: 'nhan-dien', label: 'Nhận diện ma túy' },
+    { id: 'phap-luat', label: 'Pháp luật & Xử phạt' },
+    { id: 'tinh-huong', label: 'Tình huống thực tế' },
     { id: 'all', label: `Tất cả (${qa.length})` }
   ];
 
@@ -565,26 +564,29 @@ function renderTypes(types) {
     card.id = `type-${item.id}`;
     card.dataset.group = item.group;
 
-    const head = el('div', 'type-head');
     if (item.image) {
+      const media = el('div', 'type-media');
       const img = el('img', 'type-photo');
       img.src = item.image;
-      img.alt = item.name;
-      head.appendChild(img);
-    } else {
+      img.alt = `Hình minh họa ${item.name}`;
+      img.loading = 'lazy';
+      media.appendChild(img);
+      card.appendChild(media);
+    }
+
+    const head = el('div', 'type-head');
+    if (!item.image) {
       const icon = el('img', 'type-icon');
-      icon.src = GROUP_ICONS[item.group] || GROUP_ICONS['do-uong'];
+      icon.src = GROUP_ICONS[item.group] || GROUP_ICONS['nup-bong'];
       icon.alt = '';
       icon.setAttribute('aria-hidden', 'true');
       head.appendChild(icon);
     }
 
-    const titleWrap = el('div');
-    titleWrap.appendChild(el('h3', 'type-name', item.name));
-    if (item.draft) {
-      titleWrap.appendChild(el('span', 'draft-badge', 'Nháp – chờ đề cương BTC'));
+    head.appendChild(el('h3', 'type-name', item.name));
+    if (GROUP_LABELS[item.group]) {
+      head.appendChild(el('span', 'type-group-pill', GROUP_LABELS[item.group]));
     }
-    head.appendChild(titleWrap);
     card.appendChild(head);
 
     const pDisguise = el('p', 'type-detail');
@@ -636,23 +638,85 @@ function setupFilters() {
 
 function setupHotlineAndInbox(cfg) {
   const hotlineBtn = document.getElementById('hotline-btn');
+  const hotlineNote = document.getElementById('hotline-note');
   if (cfg?.hotline?.verified && cfg.hotline.number) {
-    hotlineBtn.href = `tel:${cfg.hotline.number}`;
+    const telNum = cfg.hotline.tel || String(cfg.hotline.number).replace(/[^0-9+]/g, '');
+    hotlineBtn.href = `tel:${telNum}`;
     hotlineBtn.removeAttribute('aria-disabled');
     hotlineBtn.textContent = `${cfg.hotline.label}: ${cfg.hotline.number}`;
+    if (hotlineNote) {
+      hotlineNote.textContent = cfg.hotline.note || '';
+      hotlineNote.hidden = !cfg.hotline.note;
+    }
   } else {
     hotlineBtn.removeAttribute('href');
     hotlineBtn.setAttribute('aria-disabled', 'true');
-    hotlineBtn.textContent = 'Đang chờ trường xác nhận số';
+    hotlineBtn.textContent = 'Đường dây nóng đang được cập nhật';
+    if (hotlineNote) hotlineNote.hidden = true;
   }
 
   const inboxBtn = document.getElementById('inbox-btn');
+  const inboxMetaBox = document.getElementById('inbox-meta-box');
+  const inboxEmailText = document.getElementById('inbox-email-text');
+  const copyInboxBtn = document.getElementById('copy-inbox-btn');
+  const copyInboxStatus = document.getElementById('copy-inbox-status');
+
   if (cfg?.inbox?.verified && cfg.inbox.url) {
     inboxBtn.href = cfg.inbox.url;
     inboxBtn.textContent = cfg.inbox.label;
     inboxBtn.hidden = false;
+    if (String(cfg.inbox.url).startsWith('mailto:')) {
+      inboxBtn.removeAttribute('target');
+      inboxBtn.removeAttribute('rel');
+    } else {
+      inboxBtn.target = '_blank';
+      inboxBtn.rel = 'noopener noreferrer';
+    }
   } else {
     inboxBtn.hidden = true;
+  }
+
+  const email = cfg?.inbox?.email || (String(cfg?.inbox?.url || '').startsWith('mailto:') ? String(cfg.inbox.url).slice(7) : '');
+  if (inboxMetaBox && inboxEmailText && copyInboxBtn) {
+    if (cfg?.inbox?.verified && email) {
+      inboxEmailText.textContent = email;
+      inboxMetaBox.hidden = false;
+      copyInboxBtn.addEventListener('click', async () => {
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          ta.remove();
+        }
+        if (copyInboxStatus) {
+          copyInboxStatus.textContent = copied
+            ? `Đã sao chép địa chỉ email: ${email}`
+            : `Địa chỉ email: ${email}`;
+          copyInboxStatus.hidden = false;
+        }
+      });
+    } else {
+      inboxMetaBox.hidden = true;
+      if (copyInboxStatus) copyInboxStatus.hidden = true;
+    }
   }
 }
 
@@ -852,24 +916,11 @@ function setupCardBuilder() {
     redraw();
     spawnSparkles(shareBtn);
     if (shareStatus) {
-      shareStatus.textContent = 'Đã tạo ảnh thiệp cam kết, bạn có thể gửi ngay cho bạn thân.';
+      shareStatus.textContent = 'Đã tải xuống ảnh thiệp cam kết về máy.';
       shareStatus.hidden = false;
     }
-    canvas.toBlob(async (blob) => {
+    canvas.toBlob((blob) => {
       if (!blob) return;
-      const file = new File([blob], 'thiep-cam-ket.png', { type: 'image/png' });
-      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            title: 'Thiệp cam kết LTV – Lá chắn AI',
-            text: 'Tụi mình cùng nói không với ma túy!',
-            files: [file]
-          });
-          return;
-        } catch {
-          // Người dùng hủy chia sẻ hoặc trình duyệt từ chối -> chuyển sang tải ảnh
-        }
-      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -891,8 +942,14 @@ async function init() {
     fetch('./data/config.json').then((r) => r.json())
   ]);
 
-  const banner = document.getElementById('preview-banner');
-  banner.hidden = !computePreview(qa, types, cfg);
+  const heroQaCount = document.getElementById('hero-qa-count');
+  if (heroQaCount) {
+    heroQaCount.textContent = `${qa.length} tình huống`;
+  }
+  const assistantQaCount = document.getElementById('assistant-qa-count');
+  if (assistantQaCount) {
+    assistantQaCount.textContent = `${qa.length} câu hỏi – đáp`;
+  }
 
   const typeGroupMap = new Map(types.map((t) => [t.id, t.group]));
 

@@ -1,14 +1,17 @@
 {
   "hotline": {
-    "label": "Đường dây nóng",
-    "number": "",
-    "verified": false
+    "label": "Đường dây nóng C04 – Bộ Công an (24/7)",
+    "number": "0769.04.04.04",
+    "tel": "0769040404",
+    "note": "Tiếp nhận 24/7 qua điện thoại, Zalo và tin nhắn – bảo mật tuyệt đối danh tính người cung cấp tin.",
+    "verified": true
   },
   "inbox": {
-    "label": "Hộp thư tâm lý ẩn danh",
-    "url": "",
-    "verified": false
+    "label": "Gửi hộp thư tố giác – Bộ Công an",
+    "email": "tiepnhantogiactoipham@mps.gov.vn",
+    "url": "mailto:tiepnhantogiactoipham@mps.gov.vn",
+    "verified": true
   },
-  "siteUrl": "https://example.github.io/la-chan-ai/",
+  "siteUrl": "https://lachanai-ltv.thpt-ltv.workers.dev/",
   "schoolName": "Trường Trung học phổ thông Lương Thế Vinh"
 }

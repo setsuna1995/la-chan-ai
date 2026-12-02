@@ -1,11 +1,8 @@
 const VALID_GROUPS = new Set([
-  'do-uong',
-  'banh-keo',
-  'thuoc-la',
-  'thao-moc',
-  'tem-giay',
-  'thuoc-vien',
-  'bot'
+  'tu-nhien',
+  'ban-tong-hop',
+  'tong-hop',
+  'nup-bong'
 ]);
 
 const BANNED_SAFETY_PHRASES = [
@@ -145,7 +142,11 @@ export function validateConfig(cfg) {
   }
   if (!cfg.inbox || typeof cfg.inbox.verified !== 'boolean' || !cfg.inbox.label) {
     errors.push('inbox thiếu label hoặc verified');
-  } else if (cfg.inbox.verified && !String(cfg.inbox.url || '').startsWith('https://')) {
+  } else if (
+    cfg.inbox.verified &&
+    !String(cfg.inbox.url || '').startsWith('https://') &&
+    !String(cfg.inbox.url || '').startsWith('mailto:')
+  ) {
     errors.push('inbox đã verified nhưng url không hợp lệ');
   }
   return errors;

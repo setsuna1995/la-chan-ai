@@ -12,7 +12,7 @@ import {
 const DATA_DIR = path.resolve('site/data');
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, name), 'utf8'));
 
-test('dữ liệu thật trong site/data/*.json hợp lệ 100%', () => {
+test('dữ liệu thật trong site/data/*.json hợp lệ 100% và đã hoàn thiện (không ở chế độ thử nghiệm)', () => {
   const types = readJson('types.json');
   const qa = readJson('qa.json');
   const cfg = readJson('config.json');
@@ -20,7 +20,7 @@ test('dữ liệu thật trong site/data/*.json hợp lệ 100%', () => {
   assert.deepEqual(validateTypes(types), []);
   assert.deepEqual(validateQA(qa, types), []);
   assert.deepEqual(validateConfig(cfg), []);
-  assert.equal(computePreview(qa, types, cfg), true);
+  assert.equal(computePreview(qa, types, cfg), false);
 });
 
 test('bắt từ cấm khẳng định an toàn trong qa', () => {
@@ -113,4 +113,15 @@ test('computePreview chỉ trả false khi tất cả đã duyệt và xác minh
   const unverifiedHotline = structuredClone(cfg);
   unverifiedHotline.hotline.verified = false;
   assert.equal(computePreview(qa, types, unverifiedHotline), true);
+
+  const mailtoCfg = {
+    ...readJson('config.json'),
+    inbox: {
+      label: 'Gửi hộp thư tố giác – Bộ Công an',
+      email: 'tiepnhantogiactoipham@mps.gov.vn',
+      url: 'mailto:tiepnhantogiactoipham@mps.gov.vn',
+      verified: true
+    }
+  };
+  assert.deepEqual(validateConfig(mailtoCfg), []);
 });

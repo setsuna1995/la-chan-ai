@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Trang tra cứu nhanh dấu hiệu ma túy núp bóng, 17 nhóm cần nhận diện, thiệp cam kết bạn thân và đường dây nóng hỗ trợ học sinh.">
+  <meta name="description" content="Trang tra cứu nhanh dấu hiệu ma túy, 17 loại ma túy kèm hình ảnh minh họa, kiến thức pháp luật, thiệp cam kết bạn thân và đường dây nóng Bộ Công an.">
   <meta name="theme-color" content="#1D4ED8">
   <link rel="icon" href="./assets/logo.jpg" type="image/jpeg">
   <title>Trường Trung học phổ thông Lương Thế Vinh (LTV) – Lá chắn AI</title>
@@ -154,16 +154,6 @@
 
     .skip-link:focus-visible {
       left: 16px;
-    }
-
-    .preview-banner {
-      background-color: #FEF9C3;
-      color: #713F12;
-      border-bottom: 1px solid rgba(180, 83, 9, 0.35);
-      padding: 10px 16px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.9rem;
     }
 
     /* Top campaign ribbon + navigation */
@@ -1233,24 +1223,27 @@
       color: #1E40AF;
     }
 
+    .qa-cat-tag[data-cat="nhan-dien"],
     .qa-cat-tag[data-cat="do-uong-bot"] {
       background-color: #E0F2FE;
       color: #075985;
     }
 
+    .qa-cat-tag[data-cat="phap-luat"],
     .qa-cat-tag[data-cat="banh-keo-tem"] {
-      background-color: #FFEDD5;
-      color: #9A3412;
+      background-color: #EDE9FE;
+      color: #5B21B6;
+    }
+
+    .qa-cat-tag[data-cat="tinh-huong"],
+    .qa-cat-tag[data-cat="ung-xu"] {
+      background-color: #D1FAE5;
+      color: #065F46;
     }
 
     .qa-cat-tag[data-cat="thuoc-thao-moc"] {
       background-color: #E2E8F0;
       color: #1E293B;
-    }
-
-    .qa-cat-tag[data-cat="ung-xu"] {
-      background-color: #D1FAE5;
-      color: #065F46;
     }
 
     .qa-cat-tag[data-cat="fallback"] {
@@ -1647,20 +1640,14 @@
       flex-shrink: 0;
     }
 
-    .filter-btn[data-group="do-uong"] { background-color: #EFF6FF; border-color: rgba(29, 78, 216, 0.2); }
-    .filter-btn[data-group="do-uong"] .filter-dot { background-color: #1D4ED8; }
-    .filter-btn[data-group="banh-keo"] { background-color: #FFFBEB; border-color: rgba(217, 119, 6, 0.22); }
-    .filter-btn[data-group="banh-keo"] .filter-dot { background-color: #D97706; }
-    .filter-btn[data-group="thuoc-la"] { background-color: #F0F9FF; border-color: rgba(2, 132, 199, 0.22); }
-    .filter-btn[data-group="thuoc-la"] .filter-dot { background-color: #0284C7; }
-    .filter-btn[data-group="thao-moc"] { background-color: #ECFDF5; border-color: rgba(5, 150, 105, 0.22); }
-    .filter-btn[data-group="thao-moc"] .filter-dot { background-color: #059669; }
-    .filter-btn[data-group="tem-giay"] { background-color: #FFF1F2; border-color: rgba(225, 29, 72, 0.22); }
-    .filter-btn[data-group="tem-giay"] .filter-dot { background-color: #E11D48; }
-    .filter-btn[data-group="thuoc-vien"] { background-color: #FEF2F2; border-color: rgba(200, 30, 43, 0.22); }
-    .filter-btn[data-group="thuoc-vien"] .filter-dot { background-color: #C81E2B; }
-    .filter-btn[data-group="bot"] { background-color: #F0FDFA; border-color: rgba(13, 148, 136, 0.22); }
-    .filter-btn[data-group="bot"] .filter-dot { background-color: #0D9488; }
+    .filter-btn[data-group="tu-nhien"] { background-color: #ECFDF5; border-color: rgba(5, 150, 105, 0.22); }
+    .filter-btn[data-group="tu-nhien"] .filter-dot { background-color: #059669; }
+    .filter-btn[data-group="ban-tong-hop"] { background-color: #FFFBEB; border-color: rgba(217, 119, 6, 0.22); }
+    .filter-btn[data-group="ban-tong-hop"] .filter-dot { background-color: #D97706; }
+    .filter-btn[data-group="tong-hop"] { background-color: #FFF1F2; border-color: rgba(225, 29, 72, 0.22); }
+    .filter-btn[data-group="tong-hop"] .filter-dot { background-color: #E11D48; }
+    .filter-btn[data-group="nup-bong"] { background-color: #EFF6FF; border-color: rgba(29, 78, 216, 0.2); }
+    .filter-btn[data-group="nup-bong"] .filter-dot { background-color: #1D4ED8; }
 
     .filter-btn[aria-pressed="true"] .filter-dot {
       background-color: #FFFFFF;
@@ -1709,13 +1696,10 @@
       }
     }
 
-    .type-card[data-group="do-uong"] { border-top-color: #1D4ED8; }
-    .type-card[data-group="banh-keo"] { border-top-color: #D97706; }
-    .type-card[data-group="thuoc-la"] { border-top-color: #0284C7; }
-    .type-card[data-group="thao-moc"] { border-top-color: #059669; }
-    .type-card[data-group="tem-giay"] { border-top-color: #E11D48; }
-    .type-card[data-group="thuoc-vien"] { border-top-color: #C81E2B; }
-    .type-card[data-group="bot"] { border-top-color: #0D9488; }
+    .type-card[data-group="tu-nhien"] { border-top-color: #059669; }
+    .type-card[data-group="ban-tong-hop"] { border-top-color: #D97706; }
+    .type-card[data-group="tong-hop"] { border-top-color: #E11D48; }
+    .type-card[data-group="nup-bong"] { border-top-color: #1D4ED8; }
 
     .type-card[hidden] {
       display: none;
@@ -1727,11 +1711,46 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
     }
 
+    .type-media {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: #F8FAFC;
+    }
+
+    .type-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
     .type-head {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
+    .type-group-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background-color: var(--action-tint);
+      color: #1E40AF;
+    }
+
+    .type-card[data-group="tu-nhien"] .type-group-pill { background-color: #ECFDF5; color: #065F46; }
+    .type-card[data-group="ban-tong-hop"] .type-group-pill { background-color: #FFFBEB; color: #92400E; }
+    .type-card[data-group="tong-hop"] .type-group-pill { background-color: #FFF1F2; color: #9F1239; }
+    .type-card[data-group="nup-bong"] .type-group-pill { background-color: #EFF6FF; color: #1E40AF; }
 
     .type-icon {
       width: 44px;
@@ -1743,40 +1762,12 @@
       flex-shrink: 0;
     }
 
-    .type-card[data-group="banh-keo"] .type-icon { background-color: #FEF3C7; }
-    .type-card[data-group="thuoc-la"] .type-icon { background-color: #E0F2FE; }
-    .type-card[data-group="thao-moc"] .type-icon { background-color: #D1FAE5; }
-    .type-card[data-group="tem-giay"] .type-icon { background-color: #FFE4E6; }
-    .type-card[data-group="thuoc-vien"] .type-icon { background-color: #FEE2E2; }
-    .type-card[data-group="bot"] .type-icon { background-color: #CCFBF1; }
-
-    .type-photo {
-      width: 54px;
-      height: 54px;
-      border-radius: var(--r-sm);
-      object-fit: cover;
-      border: 1px solid var(--line);
-      flex-shrink: 0;
-    }
-
     .type-name {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       line-height: 1.35;
       color: var(--ink);
       font-weight: 700;
-    }
-
-    .draft-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background-color: #FEF9C3;
-      color: #713F12;
-      border: 1px solid rgba(180, 83, 9, 0.28);
-      font-size: 0.78rem;
-      font-weight: 600;
     }
 
     .type-detail {
@@ -2334,6 +2325,46 @@
       min-height: 52px;
     }
 
+    .hotline-note {
+      margin: 10px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .inbox-meta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+
+    .inbox-email-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .btn-copy-email {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .copy-status {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #065F46;
+    }
+
     /* Footer */
     .site-footer {
       position: relative;
@@ -2428,10 +2459,6 @@
   </style>
 </head>
 <body>
-  <div id="preview-banner" class="preview-banner" hidden>
-    Bản thử nghiệm – nội dung đang chờ nhà trường duyệt.
-  </div>
-
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
@@ -2485,7 +2512,7 @@
             </div>
             <h1 id="hero-title" class="hero-title">Lá chắn trí tuệ nhân tạo – Đồng hành cùng học sinh</h1>
             <p class="hero-lead">
-              Tra cứu nhanh dấu hiệu ma túy núp bóng, nhận diện 17 dạng ngụy trang phổ biến và kết nối hỗ trợ ngay trên điện thoại.
+              Tra cứu nhanh dấu hiệu ma túy, nhận diện 17 loại kèm hình ảnh minh họa, kiến thức pháp luật và kết nối đường dây nóng Bộ Công an ngay trên điện thoại.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#sec-assistant">
@@ -2495,7 +2522,7 @@
                   <path d="m12 5 7 7-7 7"/>
                 </svg>
               </a>
-              <a class="btn btn-secondary" href="#sec-types">Xem 17 loại núp bóng</a>
+              <a class="btn btn-secondary" href="#sec-types">Xem 17 loại ma túy</a>
             </div>
           </div>
 
@@ -2515,14 +2542,14 @@
                   </span>
                   <span class="stat-num">17 loại</span>
                 </span>
-                <span class="stat-label">Núp bóng cần tránh</span>
+                <span class="stat-label">Kèm ảnh minh họa</span>
               </li>
               <li class="hero-fact-row is-emerald">
                 <span class="fact-left">
                   <span class="fact-dot" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                   </span>
-                  <span class="stat-num">64 tình huống</span>
+                  <span id="hero-qa-count" class="stat-num">90+ tình huống</span>
                 </span>
                 <span class="stat-label">Tra cứu tức thì</span>
               </li>
@@ -2569,7 +2596,7 @@
           <div class="search-wrap">
             <div class="search-label-row">
               <label for="query-input" class="search-label">Gõ tên món đồ lạ hoặc tình huống bạn muốn hỏi</label>
-              <span class="qa-count-pill">64 câu hỏi – đáp</span>
+              <span id="assistant-qa-count" class="qa-count-pill">Kho câu hỏi – đáp</span>
             </div>
             <form id="query-form" class="search-form" novalidate>
               <div class="search-input-wrap">
@@ -2665,47 +2692,35 @@
                 <rect x="14" y="14" width="7" height="7" rx="1"/>
               </svg>
             </span>
-            <h2 id="title-types" class="section-title">17 loại núp bóng cần nhận diện</h2>
+            <h2 id="title-types" class="section-title">17 loại ma túy cần nhận diện</h2>
           </div>
-          <span class="qa-count-pill">7 nhóm nguy cơ</span>
+          <span class="qa-count-pill">4 nhóm phân loại</span>
         </div>
         <p class="section-desc">
-          Lọc theo nhóm để xem hình thức ngụy trang, dấu hiệu nhận biết, tác hại và nguồn cảnh báo chính thống.
+          Lọc theo nhóm để xem hình ảnh minh họa thực tế, đặc điểm nhận biết, tác hại và nguồn tài liệu chính thống.
         </p>
 
         <div class="types-toolbar">
-          <div id="filter-row" class="filter-row" role="group" aria-label="Lọc theo nhóm sản phẩm">
+          <div id="filter-row" class="filter-row" role="group" aria-label="Lọc theo nhóm ma túy">
             <button type="button" class="filter-btn" data-group="all" aria-pressed="true">
               <span class="filter-dot" aria-hidden="true"></span>
               <span>Tất cả (17)</span>
             </button>
-            <button type="button" class="filter-btn" data-group="do-uong" aria-pressed="false">
+            <button type="button" class="filter-btn" data-group="tu-nhien" aria-pressed="false">
               <span class="filter-dot" aria-hidden="true"></span>
-              <span>Đồ uống</span>
+              <span>Tự nhiên (6)</span>
             </button>
-            <button type="button" class="filter-btn" data-group="banh-keo" aria-pressed="false">
+            <button type="button" class="filter-btn" data-group="ban-tong-hop" aria-pressed="false">
               <span class="filter-dot" aria-hidden="true"></span>
-              <span>Bánh kẹo</span>
+              <span>Bán tổng hợp (1)</span>
             </button>
-            <button type="button" class="filter-btn" data-group="thuoc-la" aria-pressed="false">
+            <button type="button" class="filter-btn" data-group="tong-hop" aria-pressed="false">
               <span class="filter-dot" aria-hidden="true"></span>
-              <span>Thuốc lá điện tử</span>
+              <span>Tổng hợp (5)</span>
             </button>
-            <button type="button" class="filter-btn" data-group="thao-moc" aria-pressed="false">
+            <button type="button" class="filter-btn" data-group="nup-bong" aria-pressed="false">
               <span class="filter-dot" aria-hidden="true"></span>
-              <span>Thảo mộc</span>
-            </button>
-            <button type="button" class="filter-btn" data-group="tem-giay" aria-pressed="false">
-              <span class="filter-dot" aria-hidden="true"></span>
-              <span>Tem giấy</span>
-            </button>
-            <button type="button" class="filter-btn" data-group="thuoc-vien" aria-pressed="false">
-              <span class="filter-dot" aria-hidden="true"></span>
-              <span>Thuốc viên</span>
-            </button>
-            <button type="button" class="filter-btn" data-group="bot" aria-pressed="false">
-              <span class="filter-dot" aria-hidden="true"></span>
-              <span>Bột hòa tan</span>
+              <span>Núp bóng &amp; Điện tử (5)</span>
             </button>
           </div>
         </div>
@@ -2842,18 +2857,16 @@
               <div class="studio-step">
                 <div class="step-head">
                   <span class="step-badge is-coral" aria-hidden="true">4</span>
-                  <span class="field-label">Lưu ảnh hoặc gửi trực tiếp</span>
+                  <span class="field-label">Tải ảnh thiệp về máy</span>
                 </div>
                 <div class="card-cta-wrap">
                   <button id="share-card-btn" class="btn btn-primary" type="button">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                      <circle cx="18" cy="5" r="3"/>
-                      <circle cx="6" cy="12" r="3"/>
-                      <circle cx="18" cy="19" r="3"/>
-                      <path d="m8.59 13.51 6.83 3.98"/>
-                      <path d="m15.41 6.51-6.82 3.98"/>
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    <span>Chia sẻ thiệp cam kết</span>
+                    <span>Tải xuống thiệp cam kết</span>
                   </button>
                   <p id="card-share-status" class="card-share-status" role="status" aria-live="polite" hidden></p>
                 </div>
@@ -2899,17 +2912,23 @@
                     </svg>
                   </span>
                 </span>
-                <h2 id="title-hotline" class="section-title">Một chạm gọi đường dây nóng</h2>
+                <h2 id="title-hotline" class="section-title">Đường dây nóng &amp; Hộp thư Bộ Công an</h2>
               </div>
             </div>
             <p class="section-desc">
-              Nếu bạn thấy dấu hiệu bất thường hoặc đang gặp áp lực từ bạn bè, hãy kết nối ngay với thầy cô và người lớn tin cậy.
+              Nếu bạn phát hiện dấu hiệu nghi vấn ma túy hoặc bị rủ rê, ép buộc, hãy báo cho thầy cô, bố mẹ hoặc liên hệ trực tiếp đường dây nóng 24/7 của Cục Cảnh sát điều tra tội phạm về ma túy (C04) – Bộ Công an và hộp thư tố giác tội phạm.
             </p>
+            <p id="hotline-note" class="hotline-note">Tiếp nhận 24/7 qua điện thoại, Zalo và tin nhắn – bảo mật tuyệt đối danh tính người cung cấp tin.</p>
           </div>
 
           <div class="hotline-panel">
-            <a id="hotline-btn" class="btn btn-danger" role="button" aria-disabled="true">Đang chờ trường xác nhận số</a>
-            <a id="inbox-btn" class="btn btn-secondary" hidden target="_blank" rel="noopener noreferrer">Gửi hộp thư tâm lý ẩn danh</a>
+            <a id="hotline-btn" class="btn btn-danger" href="tel:0769040404">Gọi đường dây nóng C04: 0769.04.04.04</a>
+            <a id="inbox-btn" class="btn btn-secondary" href="mailto:tiepnhantogiactoipham@mps.gov.vn">Gửi hộp thư tố giác – Bộ Công an</a>
+            <div id="inbox-meta-box" class="inbox-meta-box">
+              <span id="inbox-email-text" class="inbox-email-text">tiepnhantogiactoipham@mps.gov.vn</span>
+              <button id="copy-inbox-btn" class="btn btn-ghost btn-copy-email" type="button">Sao chép email</button>
+            </div>
+            <p id="copy-inbox-status" class="copy-status" role="status" aria-live="polite" hidden></p>
           </div>
         </div>
       </div>
@@ -2925,7 +2944,7 @@
         </div>
         <div class="footer-links">
           <a href="#sec-assistant">Hỏi trợ lý</a>
-          <a href="#sec-types">17 loại núp bóng</a>
+          <a href="#sec-types">17 loại ma túy</a>
           <a href="#sec-card">Gửi thiệp cam kết</a>
           <a href="#sec-hotline">Đường dây nóng</a>
         </div>
