@@ -613,25 +613,6 @@ a, button, input {
   animation-delay: -1.5s;
 }
 
-.hero-ornament {
-  position: absolute;
-  right: 16px;
-  bottom: 12px;
-  width: 112px;
-  height: 112px;
-  color: rgba(29, 78, 216, 0.1);
-  pointer-events: none;
-  z-index: 0;
-  display: none;
-  animation: floatSlow 10s ease-in-out infinite;
-}
-
-@media (min-width: 860px) {
-  .hero-ornament {
-    display: block;
-  }
-}
-
 /* Hero */
 .hero {
   position: relative;
@@ -1509,14 +1490,6 @@ a, button, input {
   align-items: flex-start;
   gap: 10px;
   font-size: 0.9375rem;
-}
-
-.hint-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--sky);
-  flex-shrink: 0;
-  margin-top: 2px;
 }
 
 /* Answer card */
@@ -3693,3 +3666,71 @@ a, button, input {
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .back-to-top { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
+
+/* Dải minh họa: tâm xoay/phóng cho anime.js; ẩn trước khi vào (chỉ khi JS chuyển động chạy) */
+.ill-art :is(.pop, .float, .magnifier, .twinkle path, .burst) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ill-art .wave-l { transform-box: fill-box; transform-origin: 0% 100%; }
+.ill-art .wave-r { transform-box: fill-box; transform-origin: 100% 100%; }
+
+.js-band-motion .ill-band .ill-copy > *,
+.js-band-motion .ill-art .pop,
+.js-band-motion .ill-stat {
+  opacity: 0;
+}
+
+/* ===== Ảnh minh họa bổ sung ===== */
+.hero-art svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto 12px;
+  overflow: visible;
+}
+
+@media (min-width: 860px) {
+  .hero-art svg { max-width: 300px; }
+}
+
+.ab-art {
+  margin: -4px -4px 0;
+  padding: 10px 8px 4px;
+  border-radius: var(--r-md);
+  background: #F3F8FF;
+}
+
+.ab-art svg {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 110px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.hint-art {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.tone-rose { background: #FFF5F6; }
+.tone-rose .ill-kicker { color: var(--danger); }
+.tone-rose .ill-dot-a { background: rgba(225, 29, 72, 0.07); }
+.ill-art .phone { transform-box: fill-box; transform-origin: center; }
+
+.fallback-art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.fallback-art svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+.hint-box { align-items: center; }

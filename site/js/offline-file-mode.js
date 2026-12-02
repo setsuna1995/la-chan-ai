@@ -997,6 +997,35 @@ function svgIcon(name, size = 18) {
   return svg;
 }
 
+// Hình minh họa cho câu trả lời dự phòng: biển dừng + điện thoại (nhắc "đừng thử, hãy báo").
+const FALLBACK_ART_SHAPES = [
+  ['ellipse', { cx: '110', cy: '112', rx: '90', ry: '6', fill: '#FFE4E6' }],
+  ['path', { d: 'M48 18 h28 l20 20 v28 l-20 20 h-28 l-20 -20 v-28 z', fill: '#C81E2B', stroke: '#0F172A', 'stroke-width': '2.4', 'stroke-linejoin': 'round' }],
+  ['rect', { x: '40', y: '46', width: '44', height: '12', rx: '4', fill: '#FFFFFF' }],
+  ['path', { d: 'M62 86 v24', stroke: '#0F172A', 'stroke-width': '4', 'stroke-linecap': 'round' }],
+  ['rect', { x: '128', y: '20', width: '52', height: '92', rx: '10', fill: '#0F172A' }],
+  ['rect', { x: '134', y: '30', width: '40', height: '72', rx: '5', fill: '#FFF1F2' }],
+  ['circle', { cx: '154', cy: '58', r: '14', fill: '#C81E2B' }],
+  ['path', { d: 'M148 55 q6 9 12 6', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '3', 'stroke-linecap': 'round' }],
+  ['rect', { x: '142', y: '82', width: '24', height: '6', rx: '3', fill: '#F59E0B' }],
+  ['path', { d: 'M192 40 a20 20 0 0 1 0 34', fill: 'none', stroke: '#E11D48', 'stroke-width': '4', 'stroke-linecap': 'round' }],
+  ['path', { d: 'M202 30 a34 34 0 0 1 0 54', fill: 'none', stroke: '#E11D48', 'stroke-width': '4', 'stroke-linecap': 'round' }]
+];
+
+function fallbackArt() {
+  const wrap = el('div', 'fallback-art');
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 220 120');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [tag, attrs] of FALLBACK_ART_SHAPES) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    svg.appendChild(node);
+  }
+  wrap.appendChild(svg);
+  return wrap;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -1201,6 +1230,7 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null) {
   box.appendChild(head);
 
   const body = el('div', 'qa-answer-body');
+  body.appendChild(fallbackArt());
   if (res.status === 'suggest' && Array.isArray(res.suggestions) && res.suggestions.length > 0) {
     const suggestWrap = el('div');
     suggestWrap.appendChild(el('p', 'qa-sub-heading', 'Có phải bạn muốn hỏi:'));

@@ -184,8 +184,8 @@
       '.studio-step',
       '.hotline-box',
       '.hotline-visual-chip',
-      '.ill-band',
-      '.ill-stats',
+      // Dải minh họa do anime.js lo (setupBands); AOS chỉ là phương án dự phòng khi thiếu anime.js.
+      ...(window.anime ? [] : ['.ill-band', '.ill-stats']),
       '.ab-card',
       '.ab-steps-wrap'
     ];
@@ -341,10 +341,104 @@
     return true;
   }
 
+
+  // ===== Dải minh họa (anime.js 3.2.2) =====
+  // Vào một lần khi 25% dải hiện ra, rồi các vòng lặp nhẹ. Tắt hết khi giảm chuyển động.
+  function setupBands() {
+    const A = window.anime;
+    const bands = [...document.querySelectorAll('[data-band]')];
+    if (!A || bands.length === 0 || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    document.documentElement.classList.add('js-band-motion');
+    // Giấu sẵn đường nối để nó không hiện rồi mới biến mất lúc bắt đầu vẽ.
+    document.querySelectorAll('.ill-art .draw').forEach((path) => {
+      const len = A.setDashoffset(path);
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+    });
+
+    function enterBand(band) {
+      const tl = A.timeline({ easing: 'easeOutCubic' });
+      const draw = band.querySelectorAll('.draw');
+      if (draw.length) {
+        tl.add({ targets: draw, strokeDashoffset: [A.setDashoffset, 0], duration: 1350, easing: 'easeInOutSine' });
+      }
+      tl.add({
+        targets: band.querySelectorAll('.ill-art .pop'),
+        opacity: [0, 1],
+        scale: [0.6, 1],
+        duration: 930,
+        delay: A.stagger(165),
+        easing: 'easeOutBack'
+      }, draw.length ? '-=1050' : 0)
+        .add({
+          targets: band.querySelectorAll('.ill-copy > *'),
+          opacity: [0, 1],
+          translateY: [20, 0],
+          duration: 840,
+          delay: A.stagger(120)
+        }, '-=780');
+    }
+
+    function enterStats(sec) {
+      A({
+        targets: sec.querySelectorAll('.ill-stat'),
+        opacity: [0, 1],
+        translateY: [16, 0],
+        duration: 780,
+        delay: A.stagger(135),
+        easing: 'easeOutCubic'
+      });
+      sec.querySelectorAll('.ill-num').forEach((el, i) => {
+        const match = (el.textContent || '').trim().match(/^(\d+)(.*)$/);
+        if (!match) return;
+        const end = Number(match[1]);
+        const suffix = match[2];
+        const counter = { v: 0 };
+        el.textContent = `0${suffix}`;
+        A({
+          targets: counter,
+          v: end,
+          round: 1,
+          duration: 1650,
+          delay: 225 + i * 135,
+          easing: 'easeOutExpo',
+          update: () => { el.textContent = `${counter.v}${suffix}`; }
+        });
+      });
+    }
+
+    const seen = new WeakSet();
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || seen.has(entry.target)) continue;
+        seen.add(entry.target);
+        io.unobserve(entry.target);
+        if (entry.target.dataset.band === 'stats') enterStats(entry.target);
+        else enterBand(entry.target);
+      }
+    }, { threshold: 0.25 });
+    bands.forEach((el) => io.observe(el));
+
+    const loop = (opts) => A({ direction: 'alternate', loop: true, easing: 'easeInOutSine', ...opts });
+    loop({ targets: '.ill-art .float', translateY: [-5, 5], duration: 2550, delay: A.stagger(330) });
+    loop({ targets: '.ill-art .magnifier', translateX: [0, 180], translateY: [0, 26, 0], duration: 5400, easing: 'easeInOutQuad' });
+    loop({ targets: '.ill-art .twinkle path', scale: [0.7, 1.2], opacity: [0.5, 1], duration: 1350, delay: A.stagger(450) });
+    loop({ targets: '.ill-art .wave-l', rotate: [0, -8], duration: 1050 });
+    loop({ targets: '.ill-art .wave-r', rotate: [0, 8], duration: 1050 });
+    loop({ targets: '.ill-art .burst', scale: [0.8, 1.15], opacity: [0.4, 1], duration: 1050 });
+    loop({ targets: '.ill-art .waves path', opacity: [0.15, 1], duration: 1200, delay: A.stagger(240) });
+    // Điện thoại rung một nhịp rồi nghỉ, khoảng 3,5 giây một lần.
+    A.timeline({ loop: true })
+      .add({ targets: '.ill-art .phone', rotate: [0, -6, 6, -4, 4, 0], duration: 1050, easing: 'easeInOutSine' })
+      .add({ duration: 2400 });
+  }
+
   function boot() {
     setupSmoothAnchors();
     setupScrollChrome();
     setupScrollSpy();
+    setupBands();
     refreshAOS();
   }
 
