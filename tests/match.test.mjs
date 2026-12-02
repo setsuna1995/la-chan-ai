@@ -88,3 +88,23 @@ test('tokenize lọc stop-words nhưng giữ nguyên khi toàn stop-words', () =
   assert.deepEqual(tokenize('bạn em cho cái kẹo gấu'), ['keo', 'gau']);
   assert.deepEqual(tokenize('cái gì vậy'), ['cai', 'gi', 'vay']);
 });
+
+// Dữ liệu thật: site/data/qa.json. Gõ "sirô" (dạng ngụy trang nêu trong signs của nuoc-vui-1)
+// trước đây rơi vào fallback dù câu trả lời nước vui có nhắc sirô.
+test('dữ liệu thật: "sirô"/"siro" khớp câu nước vui, không rơi vào fallback', async () => {
+  const fs = await import('node:fs');
+  const realQA = JSON.parse(fs.readFileSync(new URL('../site/data/qa.json', import.meta.url), 'utf8'));
+  for (const q of ['sirô', 'siro', 'nước sirô lạ']) {
+    const res = findAnswer(q, realQA);
+    assert.equal(res.status, 'match', `"${q}" => ${res.status}`);
+    assert.equal(res.item.id, 'nuoc-vui-1', `"${q}" => ${res.item?.id}`);
+  }
+});
+
+test('dữ liệu thật: thêm "siro" không làm lệch các truy vấn khác', async () => {
+  const fs = await import('node:fs');
+  const realQA = JSON.parse(fs.readFileSync(new URL('../site/data/qa.json', import.meta.url), 'utf8'));
+  assert.equal(findAnswer('trà sữa', realQA).item?.id === 'nuoc-vui-1', false);
+  assert.equal(findAnswer('thuốc lá điện tử', realQA).item?.id === 'nuoc-vui-1', false);
+  assert.equal(findAnswer('kẹo lạ màu tím', realQA).status, 'suggest');
+});
