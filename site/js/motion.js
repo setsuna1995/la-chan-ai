@@ -183,7 +183,11 @@
       '.card-panel',
       '.studio-step',
       '.hotline-box',
-      '.hotline-visual-chip'
+      '.hotline-visual-chip',
+      '.ill-band',
+      '.ill-stats',
+      '.ab-card',
+      '.ab-steps-wrap'
     ];
     for (const sel of fadeUpSelectors) {
       document.querySelectorAll(sel).forEach((el, idx) => {

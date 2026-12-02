@@ -1076,6 +1076,9 @@ async function init() {
   if (heroQaCount) {
     heroQaCount.textContent = `${qa.length} tình huống`;
   }
+  for (const node of document.querySelectorAll('[data-qa-total]')) {
+    node.textContent = String(qa.length);
+  }
   const assistantQaCount = document.getElementById('assistant-qa-count');
   if (assistantQaCount) {
     assistantQaCount.textContent = `${qa.length} câu hỏi thường gặp`;
