@@ -43,9 +43,20 @@ def test_qr_generation_and_robustness(tmp_path: Path) -> None:
 
     svg_path = Path(res["svg"])
     png_path = Path(res["png"])
+    poster_path = Path(res["poster"])
+    tile_paths = [Path(p) for p in res["tiles"]]
+
     assert svg_path.exists()
     assert png_path.exists()
+    assert poster_path.exists()
+    assert len(tile_paths) == 6
+    assert all(p.exists() for p in tile_paths)
     assert res["logo_ratio"] <= 0.20, f"Logo chiếm {res['logo_ratio']:.3f} > 0.20"
+
+    svg_text = svg_path.read_text(encoding="utf-8")
+    assert "qr-grad" in svg_text
+    assert "youth-torch" in svg_text
+    assert "green-shield" in svg_text
 
     img = Image.open(png_path).convert("RGB")
     assert img.size == (4000, 4000)
@@ -74,3 +85,21 @@ def test_qr_generation_and_robustness(tmp_path: Path) -> None:
         fillcolor=(255, 255, 255),
     )
     assert _decode_first(skewed) == TEST_URL
+
+    # 5. Poster sân khấu (Slide 7 & 8 LED) giải mã được
+    poster_img = Image.open(poster_path).convert("RGB")
+    assert poster_img.size == (2400, 3000)
+    assert _decode_first(poster_img) == TEST_URL
+
+    # 6. Ghép lại 6 mảnh biển cầm tay (lưới 3x2) giải mã được
+    tiles = [Image.open(p).convert("RGB") for p in tile_paths]
+    total_w = tiles[0].width + tiles[1].width + tiles[2].width
+    total_h = tiles[0].height + tiles[3].height
+    stitched = Image.new("RGB", (total_w, total_h), (255, 255, 255))
+    x_offsets = [0, tiles[0].width, tiles[0].width + tiles[1].width]
+    for idx, tile in enumerate(tiles):
+        col = idx % 3
+        row = idx // 3
+        stitched.paste(tile, (x_offsets[col], 0 if row == 0 else tiles[0].height))
+    assert stitched.size == (4000, 4000)
+    assert _decode_first(stitched) == TEST_URL

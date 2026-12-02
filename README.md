@@ -39,7 +39,7 @@ pytest tests/test_prose_vi.py
 
 ## Sinh lại mã QR nghệ thuật
 
-Bất cứ khi nào bạn thay đổi đường dẫn trang hoặc thay ảnh logo trường, hãy chạy hai lệnh sau để cập nhật lại tệp vectơ và tệp ảnh khổ lớn trong thư mục đầu ra `qr/out` nhé.
+Bất cứ khi nào bạn thay đổi đường dẫn trang hoặc thay ảnh logo trường, hãy chạy hai lệnh sau để cập nhật lại toàn bộ tệp vectơ (`qr/out/qr-ltv.svg`), bản in (`qr/out/qr-ltv-4000.png`), áp phích màn hình (`qr/out/qr-ltv-poster.png`) và bộ sáu mảnh ghép cho sáu biển cầm tay trong thư mục đầu ra `qr/out/tiles` nhé.
 
 ```bash
 python qr/make_qr.py
@@ -48,10 +48,10 @@ pytest qr/
 
 ## Kiểm tra mã QR trên màn hình phát sáng (LED) sân khấu
 
-- [ ] Dùng tệp ảnh khổ lớn `qr/out/qr-ltv-4000.png` (hoặc tệp vectơ `qr/out/qr-ltv.svg`) chèn vào slide trình chiếu, giữ nguyên khoảng viền trắng xung quanh mã.
+- [ ] Dùng tệp ảnh áp phích `qr/out/qr-ltv-poster.png` hoặc tệp ảnh khổ lớn `qr/out/qr-ltv-4000.png` (hay tệp vectơ `qr/out/qr-ltv.svg`) chèn vào trang trình chiếu số 7 và số 8, giữ nguyên khoảng viền trắng xung quanh mã.
+- [ ] In sáu mảnh `qr/out/tiles/bien-1.png` tới `qr/out/tiles/bien-6.png` lên mặt sau của sáu biển cầm tay theo thứ tự hàng trên (từ trái sang phải: 1, 2, 3) và hàng dưới (4, 5, 6) để ghép thành một mã QR lớn ở trung tâm sân khấu.
 - [ ] Thử quét bằng camera mặc định của ít nhất ba điện thoại khác nhau (gồm cả máy iPhone, Android và thiết bị đời cũ).
 - [ ] Đứng tại hàng ghế cuối hội trường trong điều kiện ánh sáng sân khấu thật, hướng camera lên màn hình LED và xác nhận mở đúng trang trong vài giây.
-- [ ] Sáu biển cầm tay trên sân khấu chỉ mang tính minh họa; mã để khán giả quét là mã hiển thị trên màn hình LED.
 
 ## Bộ kiểm thử tự động
 
