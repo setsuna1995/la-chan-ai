@@ -93,7 +93,7 @@ tool-web-ltv/
   - Đầy đủ `aria-label`, trạng thái `:focus-visible` rõ ràng cho điều hướng bàn phím, tôn trọng `prefers-reduced-motion: reduce`, hiệu ứng chuyển trạng thái CSS `150–200ms`, không cuộn ngang trên các kích thước `375px`, `768px`, `1024px`, `1440px`.
 
 ### 6. Mã QR nghệ thuật ổn định trên Windows (`qr/make_qr.py`)
-- **Bản chính (tạo bằng code):** Dùng `segno.make(url, error='h')` với viền trắng (quiet zone) 4 module. Tự vẽ SVG (`qr/out/qr-ltv.svg`): mỗi module là chấm tròn bán kính `0.42`; ba ô định vị bo góc màu `#1D3C8E` với tâm màu `#F5A623`; xóa trắng các module vùng trung tâm và nhúng logo trường chính thức `site/assets/logo.jpg` vào giữa SVG dưới dạng `data:image/jpeg;base64,...` (bo khung trắng gọn, diện tích chiếm `<= 20%` diện tích mã).
+- **Bản chính (tạo bằng code):** Dùng `segno.make(url, error='h')` với viền trắng (quiet zone) 4 module. Tự vẽ SVG (`qr/out/qr-ltv.svg`): mỗi module là chấm tròn bán kính `0.45`; ba ô định vị bo góc màu `#1D3C8E` với tâm màu `#B91C1C` (đỏ đậm từ logo trường để giữ độ tương phản cao khi thu nhỏ); xóa trắng các module vùng trung tâm và nhúng logo trường chính thức `site/assets/logo.jpg` vào giữa SVG dưới dạng `data:image/jpeg;base64,...` (bo khung trắng viền `#F5A623`, diện tích chiếm `<= 20%` diện tích mã).
 - **Render PNG 4000px bằng Playwright Chromium:** Xuất `qr/out/qr-ltv-4000.png` thông qua Playwright Chromium thay cho `cairosvg` để tránh lỗi thiếu thư viện native `libcairo-2.dll` trên Windows, đảm bảo ảnh SVG được rasterize sắc nét cho Slide 7–8 và bản in.
 - **Bản vẽ AI (tùy chọn, đội tự tạo):** Nếu đội muốn ảnh QR do AI vẽ (kiểu ControlNet), đội tự tạo bằng công cụ bên ngoài và chỉ dùng khi vượt qua tiêu chí kiểm tra thực tế; nếu không đạt thì dùng bản chính.
 - **Tiêu chí kiểm tra:** Giải mã tự động bằng `zxing-cpp` (bản gốc, thu nhỏ 300px, làm mờ Gaussian bán kính 3 trên bản 1000px, biến dạng phối cảnh 15°) và kiểm tra thực tế bằng camera mặc định của ít nhất 3 điện thoại (iPhone và Android, có máy đời cũ) từ hàng ghế cuối hội trường nhìn lên màn LED trong điều kiện ánh sáng sân khấu. 6 biển cầm tay chỉ mang tính biểu tượng; mã để khán giả quét là mã trên LED.
@@ -110,7 +110,7 @@ tool-web-ltv/
 ## Kiểm thử 4 lớp & Triển khai
 1. `node --test tests/` — kiểm thử logic thuần (`match.js`, `validate.js`, `card.js`).
 2. `pytest tests/test_prose_vi.py` — kiểm tra văn phong, chính tả, xưng hô tiếng Việt bằng `vietnamese-humanizer`.
-3. `npx playwright test` — smoke test giao diện mobile `375×812` (0 request mạng ngoài, so khớp, gợi ý `suggest`, chống XSS trên thiệp, fallback tải PNG, trạng thái `preview`/`approved`, vùng chạm/không cuộn ngang) và chụp 4 khu vực vào `docs/screens/`.
+3. `pytest tests/test_e2e.py` — smoke test giao diện mobile `375×812` bằng Python Playwright (0 request mạng ngoài, so khớp, gợi ý `suggest`, chống XSS trên thiệp, fallback tải PNG, trạng thái `preview`/`approved`, vùng chạm/không cuộn ngang) và chụp 4 khu vực vào `docs/screens/`.
 4. `pytest qr/` — kiểm tra độ bền giải mã QR nghệ thuật bằng `zxing-cpp` và `Pillow`.
 
 Triển khai lên GitHub Pages từ thư mục `site/` để có URL cố định gắn vào `config.json -> siteUrl` và sinh lại mã QR.
