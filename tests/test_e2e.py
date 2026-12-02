@@ -145,9 +145,12 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
 
         page.locator("#from-name").fill("Minh")
         page.locator("#to-name").fill("Danh")
+        page.locator(".theme-btn[data-theme='sunset']").click()
+        assert page.locator(".theme-btn[data-theme='sunset']").get_attribute("aria-pressed") == "true"
         with page.expect_download() as download_info:
             page.locator("#share-card-btn").click()
         assert download_info.value.suggested_filename == "thiep-cam-ket.png"
+        page.wait_for_timeout(350)
         page.locator("#sec-card").screenshot(path=str(SCREENS_DIR / "03-thiep.png"))
 
         # Đường dây nóng chưa xác minh -> aria-disabled=true, không có href tel:; hộp thư ẩn

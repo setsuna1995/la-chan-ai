@@ -198,17 +198,75 @@ function setupHotlineAndInbox(cfg) {
   }
 }
 
+function spawnConfetti(anchor) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  const rect = anchor.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const palette = ['#2563EB', '#10B981', '#FACC15', '#EC4899', '#7C3AED', '#F97316'];
+
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+
+  for (let i = 0; i < 24; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+    const dist = 60 + Math.random() * 110;
+    piece.style.left = `${originX}px`;
+    piece.style.top = `${originY}px`;
+    piece.style.backgroundColor = palette[i % palette.length];
+    piece.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    piece.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+    piece.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
+    layer.appendChild(piece);
+  }
+  setTimeout(() => layer.remove(), 950);
+}
+
+function setupRevealObserver() {
+  const targets = document.querySelectorAll('.section-card, .type-card');
+  if (
+    typeof IntersectionObserver !== 'function' ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ) {
+    for (const t of targets) t.classList.add('is-visible');
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+  );
+  for (const t of targets) {
+    t.classList.add('reveal');
+    observer.observe(t);
+  }
+}
+
 function setupCardBuilder() {
   const fromInput = document.getElementById('from-name');
   const toInput = document.getElementById('to-name');
   const canvas = document.getElementById('card-canvas');
   const shareBtn = document.getElementById('share-card-btn');
+  const themeBtns = document.querySelectorAll('.theme-btn');
 
+  let activeTheme = 'wave';
   const logo = new Image();
   let logoReady = false;
   const redraw = () => {
     const lines = cardLines(fromInput.value, toInput.value);
-    drawCard(canvas, lines, logoReady ? logo : null);
+    drawCard(canvas, lines, logoReady ? logo : null, activeTheme);
   };
   logo.onload = () => {
     logoReady = true;
@@ -217,11 +275,25 @@ function setupCardBuilder() {
   logo.src = './assets/logo.jpg';
   redraw();
 
+  for (const btn of themeBtns) {
+    btn.addEventListener('click', () => {
+      activeTheme = btn.dataset.theme || 'wave';
+      for (const b of themeBtns) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      }
+      redraw();
+      canvas.classList.remove('is-pop');
+      void canvas.offsetWidth;
+      canvas.classList.add('is-pop');
+    });
+  }
+
   fromInput.addEventListener('input', redraw);
   toInput.addEventListener('input', redraw);
 
   shareBtn.addEventListener('click', () => {
     redraw();
+    spawnConfetti(shareBtn);
     canvas.toBlob(async (blob) => {
       if (!blob) return;
       const file = new File([blob], 'thiep-cam-ket.png', { type: 'image/png' });
@@ -277,6 +349,7 @@ async function init() {
   setupFilters();
   setupHotlineAndInbox(cfg);
   setupCardBuilder();
+  setupRevealObserver();
 }
 
 init();
