@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+import os
 from pathlib import Path
 
 from PIL import Image
@@ -373,8 +374,9 @@ def make_qr(
 
 def main() -> None:
     cfg = json.loads((ROOT / "site" / "data" / "config.json").read_text(encoding="utf-8"))
+    target_url = os.environ.get("SITE_URL") or cfg["siteUrl"]
     result = make_qr(
-        url=cfg["siteUrl"],
+        url=target_url,
         logo_path=str(ROOT / "site" / "assets" / "logo.jpg"),
         out_dir=str(ROOT / "qr" / "out"),
     )
