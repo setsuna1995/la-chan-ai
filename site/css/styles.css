@@ -180,7 +180,7 @@ a, button, input {
 [data-aos].is-faded-past {
   opacity: 0.12 !important;
   transform: translate3d(0, -24px, 0) !important;
-  transition: opacity 420ms var(--ease), transform 420ms var(--ease) !important;
+  transition: opacity 630ms var(--ease), transform 630ms var(--ease) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -639,39 +639,39 @@ a, button, input {
   background: #F3F8FF;
   border-bottom: 1px solid var(--line);
   padding: 24px 0 28px;
-  animation: heroSettle 360ms var(--ease-enter);
+  animation: heroSettle 540ms var(--ease-enter);
 }
 
 .hero-eyebrow {
-  animation: heroItemIn 620ms var(--ease-enter) 40ms both;
+  animation: heroItemIn 930ms var(--ease-enter) 60ms both;
 }
 
 .hero-title {
-  animation: heroItemIn 640ms var(--ease-enter) 120ms both;
+  animation: heroItemIn 960ms var(--ease-enter) 180ms both;
 }
 
 .hero-lead {
-  animation: heroItemIn 640ms var(--ease-enter) 200ms both;
+  animation: heroItemIn 960ms var(--ease-enter) 300ms both;
 }
 
 .hero-actions {
-  animation: heroItemIn 640ms var(--ease-enter) 280ms both;
+  animation: heroItemIn 960ms var(--ease-enter) 420ms both;
 }
 
 .hero-panel {
-  animation: heroItemIn 680ms var(--ease-enter) 320ms both;
+  animation: heroItemIn 1020ms var(--ease-enter) 480ms both;
 }
 
 .hero-fact-row:nth-child(1) {
-  animation: heroItemIn 520ms var(--ease-enter) 400ms both;
+  animation: heroItemIn 780ms var(--ease-enter) 600ms both;
 }
 
 .hero-fact-row:nth-child(2) {
-  animation: heroItemIn 520ms var(--ease-enter) 490ms both;
+  animation: heroItemIn 780ms var(--ease-enter) 735ms both;
 }
 
 .hero-fact-row:nth-child(3) {
-  animation: heroItemIn 520ms var(--ease-enter) 580ms both;
+  animation: heroItemIn 780ms var(--ease-enter) 870ms both;
 }
 
 @media (min-width: 860px) {
@@ -980,7 +980,7 @@ a, button, input {
 }
 
 .page-section.is-arrived .section-icon-box {
-  animation: sectionArrive 650ms var(--ease-enter);
+  animation: sectionArrive 975ms var(--ease-enter);
 }
 
 .page-section.is-arrived .section-title {
@@ -993,7 +993,7 @@ a, button, input {
 .page-section.is-arrived .types-toolbar,
 .page-section.is-arrived .card-panel,
 .page-section.is-arrived .hotline-box {
-  animation: sectionSurfaceGlow 950ms var(--ease-enter);
+  animation: sectionSurfaceGlow 1425ms var(--ease-enter);
 }
 
 .page-section > .wrap {
@@ -1374,7 +1374,7 @@ a, button, input {
   background-color: #FFFFFF;
   box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
   overflow: hidden;
-  animation: detailReveal 180ms var(--ease-enter);
+  animation: detailReveal 270ms var(--ease-enter);
 }
 
 .qa-live-head {
@@ -2151,7 +2151,7 @@ a, button, input {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  animation: detailReveal 200ms var(--ease-enter);
+  animation: detailReveal 300ms var(--ease-enter);
 }
 
 .qa-panel-actions {
@@ -2311,7 +2311,7 @@ a, button, input {
 }
 
 .type-card.is-filtering {
-  animation: cardPopIn 260ms var(--ease-enter) both;
+  animation: cardPopIn 390ms var(--ease-enter) both;
 }
 
 .type-card.is-highlighted {
@@ -2473,23 +2473,23 @@ a, button, input {
   gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  animation: detailReveal 240ms var(--ease-enter);
+  animation: detailReveal 360ms var(--ease-enter);
 }
 
 .type-extra .type-extra-block {
-  animation: detailReveal 280ms var(--ease-enter) both;
+  animation: detailReveal 420ms var(--ease-enter) both;
 }
 
 .type-extra .type-extra-block:nth-child(2) {
-  animation-delay: 60ms;
+  animation-delay: 90ms;
 }
 
 .type-extra .ref-link {
-  animation: detailReveal 280ms var(--ease-enter) 110ms both;
+  animation: detailReveal 420ms var(--ease-enter) 165ms both;
 }
 
 .qa-item.is-entering {
-  animation: cardPopIn 340ms var(--ease-enter) both;
+  animation: cardPopIn 510ms var(--ease-enter) both;
 }
 
 .type-extra-block {
@@ -3012,7 +3012,7 @@ a, button, input {
 }
 
 #card-canvas.is-pop {
-  animation: cardSwap 220ms var(--ease);
+  animation: cardSwap 330ms var(--ease);
 }
 
 .sparkle-layer {
@@ -3028,7 +3028,7 @@ a, button, input {
   width: 9px;
   height: 9px;
   border-radius: 3px;
-  animation: sparkleBurst 720ms var(--ease-enter) forwards;
+  animation: sparkleBurst 1080ms var(--ease-enter) forwards;
 }
 
 /* Hotline */
@@ -3250,7 +3250,7 @@ a, button, input {
 
 .btn-icon-copy.is-copied .icon-check {
   display: block;
-  animation: cardPopIn 220ms var(--ease-enter);
+  animation: cardPopIn 330ms var(--ease-enter);
 }
 
 .copy-status {

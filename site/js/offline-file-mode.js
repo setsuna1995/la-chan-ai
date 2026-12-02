@@ -1383,7 +1383,7 @@ function setupQaLibrary(qa, typeGroupMap) {
       ].filter(Boolean).join(' ');
       const card = el('article', cardClass);
       if (animate) {
-        card.style.animationDelay = `${Math.min(idx, 6) * 40}ms`;
+        card.style.animationDelay = `${Math.min(idx, 6) * 60}ms`;
         card.addEventListener(
           'animationend',
           () => {
@@ -1586,7 +1586,7 @@ function setupFilters() {
         if (show) {
           card.classList.add('is-visible');
           void card.offsetWidth;
-          card.style.animationDelay = `${Math.min(visibleIdx, 8) * 35}ms`;
+          card.style.animationDelay = `${Math.min(visibleIdx, 8) * 50}ms`;
           card.classList.add('is-filtering');
           card.addEventListener(
             'animationend',
@@ -1779,7 +1779,7 @@ function spawnSparkles(anchor) {
     dot.style.setProperty('--rot', `${Math.round(Math.random() * 360 - 180)}deg`);
     layer.appendChild(dot);
   }
-  setTimeout(() => layer.remove(), 760);
+  setTimeout(() => layer.remove(), 1150);
 }
 
 const CARD_ARTWORKS = {

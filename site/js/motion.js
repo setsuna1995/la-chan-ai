@@ -69,7 +69,7 @@
     section.classList.remove('is-arrived');
     void section.offsetWidth;
     section.classList.add('is-arrived');
-    setTimeout(() => section.classList.remove('is-arrived'), 1100);
+    setTimeout(() => section.classList.remove('is-arrived'), 1500);
   }
 
   function smoothScrollToElement(target, options = {}) {
@@ -194,7 +194,7 @@
         if (!el.hasAttribute('data-aos')) {
           el.setAttribute('data-aos', 'fade-up');
           if (sel === '.studio-step') {
-            el.setAttribute('data-aos-delay', String((idx % 3) * 100));
+            el.setAttribute('data-aos-delay', String((idx % 3) * 150));
           }
         }
       });
@@ -203,21 +203,21 @@
     document.querySelectorAll('.poster-card').forEach((card, idx) => {
       if (!card.hasAttribute('data-aos')) {
         card.setAttribute('data-aos', 'fade-up');
-        card.setAttribute('data-aos-delay', String((idx % 3) * 100));
+        card.setAttribute('data-aos-delay', String((idx % 3) * 150));
       }
     });
 
     document.querySelectorAll('.qa-item').forEach((item, idx) => {
       if (!item.classList.contains('is-entering') && !item.hasAttribute('data-aos')) {
         item.setAttribute('data-aos', 'fade-up');
-        item.setAttribute('data-aos-delay', String(Math.min(idx, 5) * 50));
+        item.setAttribute('data-aos-delay', String(Math.min(idx, 5) * 100));
       }
     });
 
     document.querySelectorAll('.type-card').forEach((card, idx) => {
       if (!card.hasAttribute('data-aos')) {
         card.setAttribute('data-aos', 'fade-up');
-        card.setAttribute('data-aos-delay', String((idx % 3) * 100));
+        card.setAttribute('data-aos-delay', String((idx % 3) * 150));
       }
     });
   }
@@ -252,7 +252,7 @@
     if (!aosInitialized) {
       aosInitialized = true;
       window.AOS.init({
-        duration: 680,
+        duration: 1000,
         easing: 'ease-out-cubic',
         once: false,
         mirror: true,
@@ -285,7 +285,7 @@
       .filter(Boolean);
 
     if (targets.length === 0) return;
-    const duration = 720;
+    const duration = 1100;
     const startTime = performance.now();
 
     function tick(now) {
