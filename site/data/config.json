@@ -1,0 +1,14 @@
+{
+  "hotline": {
+    "label": "Đường dây nóng",
+    "number": "",
+    "verified": false
+  },
+  "inbox": {
+    "label": "Hộp thư tâm lý ẩn danh",
+    "url": "",
+    "verified": false
+  },
+  "siteUrl": "https://example.github.io/la-chan-ai/",
+  "schoolName": "Trường Trung học phổ thông Lương Thế Vinh"
+}

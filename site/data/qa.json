@@ -1,0 +1,549 @@
+[
+  {
+    "id": "nuoc-vui-1",
+    "typeId": "nuoc-vui",
+    "keywords": ["nuoc vui", "nuoc bien", "nuoc vui ve", "nuoc suong", "ghb", "nuoc dau"],
+    "question": "Nước vui hoặc nước biển là gì và vì sao nguy hiểm?",
+    "signs": "Thường là chai nhựa nhỏ hoặc gói bột in hình sặc sỡ, chữ nước ngoài mập mờ, không có tem phụ tiếng Việt.",
+    "action": "Bạn đừng nếm thử dù được rủ uống cho vui. Hãy giữ khoảng cách và báo thầy cô hoặc bố mẹ nếu thấy có người mời chào quanh trường.",
+    "reviewed": false
+  },
+  {
+    "id": "nuoc-vui-2",
+    "typeId": "nuoc-vui",
+    "keywords": ["uong nham nuoc vui", "nuoc bien say", "choang sau khi uong nuoc la"],
+    "question": "Bạn bè uống chai nước lạ giống nước vui rồi chóng mặt thì xử trí thế nào?",
+    "signs": "Người uống có thể lờ đờ, buồn nôn, tim đập nhanh, nói sảng hoặc mất thăng bằng rất nhanh.",
+    "action": "Bạn gọi ngay thầy cô, nhân viên y tế trường hoặc người lớn gần nhất để đưa đi cấp cứu, đồng thời giữ lại vỏ chai cho bác sĩ kiểm tra.",
+    "reviewed": false
+  },
+  {
+    "id": "nuoc-xoai-1",
+    "typeId": "nuoc-xoai",
+    "keywords": ["nuoc xoai", "crispy fruit", "mango", "bot trai cay", "nuoc ep xoai la"],
+    "question": "Gói nước xoài hay Crispy Fruit bán trên mạng có phải nước trái cây bình thường không?",
+    "signs": "Gói bột in hình xoài hoặc nho bắt mắt nhưng không bán ở siêu thị uy tín, giá cao bất thường và không rõ nhà sản xuất.",
+    "action": "Bạn không mua, không nhận dùng thử và không chia sẻ link bán các gói bột trôi nổi này cho bạn bè.",
+    "reviewed": false
+  },
+  {
+    "id": "nuoc-xoai-2",
+    "typeId": "nuoc-xoai",
+    "keywords": ["goi bot pha nuoc mango", "nuoc xoai pha nuoc ngot", "nuoc trai cay chill"],
+    "question": "Thấy bạn lấy gói bột chữ Mango pha vào nước ngọt để mời cả nhóm thì nên làm gì?",
+    "signs": "Bột hòa tan đổi màu nước nhanh, mùi thơm gắt và người mời nói uống vào sẽ rất phiêu hoặc tỉnh táo.",
+    "action": "Bạn từ chối dứt khoát, khuyên cả nhóm không uống và báo thầy cô chủ nhiệm nếu sự việc diễn ra gần lớp học.",
+    "reviewed": false
+  },
+  {
+    "id": "co-my-1",
+    "typeId": "co-my",
+    "keywords": ["co my", "tobaco", "thao moc hut", "la kho tam hoa chat", "adb butinaca"],
+    "question": "Cỏ Mỹ hoặc gói Tobaco có gây nghiện không?",
+    "signs": "Thảo mộc khô vụn đựng trong túi zip nhiều màu, khi đốt có mùi khét hắc hóa chất chứ không giống lá cây khô thông thường.",
+    "action": "Cỏ Mỹ chứa cần sa tổng hợp cực độc, bạn tuyệt đối không hút thử dù chỉ một hơi và hãy báo người lớn khi phát hiện.",
+    "reviewed": false
+  },
+  {
+    "id": "co-my-2",
+    "typeId": "co-my",
+    "keywords": ["ban hut co my", "bi ao giac khi hut thao moc", "mui co my"],
+    "question": "Người hút cỏ Mỹ thường có biểu hiện gì bất thường?",
+    "signs": "Mắt đỏ ngầu, tim đập dồn dập, cười nói vô cớ, hoảng loạn hoặc co giật ngay sau khi hút.",
+    "action": "Bạn không đứng gần hít khói thụ động, gọi ngay người lớn hoặc cơ sở y tế hỗ trợ nếu thấy bạn mình có dấu hiệu kích động.",
+    "reviewed": false
+  },
+  {
+    "id": "banh-luoi-1",
+    "typeId": "banh-luoi",
+    "keywords": ["banh luoi", "lazy cakes", "banh can sa", "banh brownie la", "banh ngot la"],
+    "question": "Bánh lười (Lazy Cakes) khác gì bánh ngọt thông thường?",
+    "signs": "Bánh nâu giống brownie, bao bì in hình ngộ nghĩnh hoặc chữ nước ngoài lạ, thường được rao bán lén giúp ngủ sâu và xả stress.",
+    "action": "Bạn không ăn bánh không rõ nguồn gốc do người lạ hoặc bạn trên mạng gửi tặng. Hãy hỏi bố mẹ hoặc thầy cô nếu nghi ngờ.",
+    "reviewed": false
+  },
+  {
+    "id": "banh-luoi-2",
+    "typeId": "banh-luoi",
+    "keywords": ["an banh buon ngu met la", "banh ngot gay ao giac", "banh tron can sa"],
+    "question": "Vì sao người ăn phải bánh lười hay bị mệt lả và nằm một chỗ?",
+    "signs": "Tinh chất cần sa trong bánh ngấm chậm qua đường tiêu hóa, khiến người ăn buồn ngủ nặng, mất định hướng và khó thở.",
+    "action": "Nếu thấy ai ăn bánh lạ rồi lịm dần, bạn cần báo ngay người lớn hoặc gọi cấp cứu y tế, đừng để người đó ngủ một mình.",
+    "reviewed": false
+  },
+  {
+    "id": "pod-chill-1",
+    "typeId": "pod-chill",
+    "keywords": ["pod chill", "thuoc la dien tu", "vape chill", "pod khong mui", "tinh dau chill"],
+    "question": "Pod chill quảng cáo là tinh dầu thảo mộc thư giãn có đáng tin không?",
+    "signs": "Thiết bị giống cây bút, thỏi son hoặc USB, người bán quảng cáo không mùi, không nghiện và giúp tỉnh táo học bài.",
+    "action": "Bạn đừng tin lời quảng cáo trên mạng. Pod chill thường pha chất gây mê hoặc ma túy tổng hợp rất nguy hiểm, hãy tránh xa hoàn toàn.",
+    "reviewed": false
+  },
+  {
+    "id": "pod-chill-2",
+    "typeId": "pod-chill",
+    "keywords": ["hut pod bi co giat", "ban ru hut pod chill", "dau pod gia re"],
+    "question": "Thấy bạn hút pod xong bị cứng đờ tay chân hoặc ngất xỉu thì phải làm sao?",
+    "signs": "Người hút đột ngột sùi bọt mép, co giật, mắt trợn ngược hoặc ngã khuỵu xuống sàn sau vài hơi.",
+    "action": "Bạn đặt bạn nằm nghiêng ở nơi thoáng, kêu gọi thầy cô và y tế trường lập tức, không tự ý cho uống nước hay bỏ mặc bạn.",
+    "reviewed": false
+  },
+  {
+    "id": "thuoc-la-chill-1",
+    "typeId": "thuoc-la-chill",
+    "keywords": ["thuoc la chill", "fresh bomb", "dieu thuoc la la", "thuoc la cuoi"],
+    "question": "Thuốc lá chill là gì và khác thuốc lá thường ở điểm nào?",
+    "signs": "Điếu thuốc có mùi thơm ngọt nhân tạo hoặc mùi hóa chất hắc, bao thuốc in hình bắt mắt với giá cao bất thường.",
+    "action": "Bạn tuyệt đối không hút thử dù bị khích bác. Thuốc lá chill tẩm ma túy tổng hợp gây nghiện và loạn thần rất nhanh.",
+    "reviewed": false
+  },
+  {
+    "id": "thuoc-la-chill-2",
+    "typeId": "thuoc-la-chill",
+    "keywords": ["ban moi dieu thuoc chill", "thuoc la tam ma tuy", "hut dieu thuoc bi choang"],
+    "question": "Nếu bạn cùng bàn rủ ra góc sân thử một điếu thuốc lá lạ thì mình nên nói gì?",
+    "signs": "Điếu thuốc được giấu kỹ, người mời nói chỉ thử cho biết cảm giác thư giãn chứ không sao đâu.",
+    "action": "Bạn từ chối thẳng và rời đi ngay, đồng thời nhắc nhẹ bạn mình về nguy cơ chứa chất cấm hoặc báo thầy cô để giúp bạn kịp thời.",
+    "reviewed": false
+  },
+  {
+    "id": "ca-phe-1",
+    "typeId": "ca-phe",
+    "keywords": ["white coffee", "ca phe trang", "goi ca phe la", "coffee house ma tuy"],
+    "question": "Gói cà phê hòa tan White Coffee cảnh báo ma túy trông như thế nào?",
+    "signs": "Bao bì giống hệt gói cà phê hòa tan thông thường nhưng bán qua tay, hội nhóm kín thay vì siêu thị hay tạp hóa uy tín.",
+    "action": "Bạn chỉ uống cà phê do gia đình chuẩn bị hoặc mua tại cửa hàng rõ nguồn gốc, đừng uống gói cà phê lạ người khác pha sẵn.",
+    "reviewed": false
+  },
+  {
+    "id": "ca-phe-2",
+    "typeId": "ca-phe",
+    "keywords": ["uong ca phe goi bi ao giac", "ca phe pha ma tuy", "ca phe chali"],
+    "question": "Tại sao gói cà phê giả danh lại nguy hiểm hơn cả cà phê thường?",
+    "signs": "Bên trong trộn nhiều loại ma túy tổng hợp như thuốc lắc (MDMA), Ketamine, Methamphetamine khiến người uống bị sốc rất nhanh.",
+    "action": "Không thử, không tò mò pha uống. Nếu lỡ uống thấy tim đập loạn hoặc hoa mắt, bạn phải báo người lớn đưa đi khám ngay.",
+    "reviewed": false
+  },
+  {
+    "id": "tra-ca-phe-meth-1",
+    "typeId": "tra-ca-phe-meth",
+    "keywords": ["tra giam can", "dong trung ha thao gia", "tra chali", "ca phe meth", "tra tinh tao"],
+    "question": "Trà giảm cân hay gói đông trùng hạ thảo rao bán trôi nổi có nguy cơ gì?",
+    "signs": "Quảng cáo giảm cân siêu tốc hoặc thức khuya ôn thi không mệt, bao bì thiếu số đăng ký của cơ quan y tế.",
+    "action": "Bạn không tự mua trà giảm cân hay nước tăng lực lạ qua mạng. Hãy trao đổi với bố mẹ nếu muốn chăm sóc sức khỏe.",
+    "reviewed": false
+  },
+  {
+    "id": "tra-ca-phe-meth-2",
+    "typeId": "tra-ca-phe-meth",
+    "keywords": ["tra on thi khong buon ngu", "tra chong buon ngu la", "nuoc tang luc la"],
+    "question": "Có loại trà nào giúp thức đêm ôn thi mà người bán bảo uống là tỉnh ngay không?",
+    "signs": "Sản phẩm dạng gói bột không nhãn tiếng Việt, hứa hẹn tỉnh táo tức thì và không cần ngủ suốt nhiều ngày.",
+    "action": "Bạn đừng dùng vì sản phẩm đó có thể pha chất kích thích như Methamphetamine gây suy kiệt và loạn thần.",
+    "reviewed": false
+  },
+  {
+    "id": "happy-5-1",
+    "typeId": "happy-5",
+    "keywords": ["happy 5", "erimin", "erimin 5", "lavol", "thuoc so 5", "thuoc ngu la"],
+    "question": "Viên thuốc có tên Happy 5 hay Erimin 5 là thuốc gì?",
+    "signs": "Viên nén nhỏ thường dập số 5 hoặc bọc vỉ chữ nước ngoài, bị chào mời như thuốc ngủ hay thuốc giảm căng thẳng.",
+    "action": "Đây là chất hướng thần Nimetazepam bị kiểm soát nghiêm ngặt. Bạn không bao giờ tự uống thuốc không có đơn bác sĩ và sự đồng ý của bố mẹ.",
+    "reviewed": false
+  },
+  {
+    "id": "happy-5-2",
+    "typeId": "happy-5",
+    "keywords": ["ban cho vien thuoc giam stress", "vien thuoc ngu khong don", "thuoc an than la"],
+    "question": "Đang căng thẳng trước kỳ thi mà được bạn đưa cho viên thuốc lạ bảo uống cho dễ ngủ thì sao?",
+    "signs": "Viên thuốc tách rời khỏi hộp, không có nhãn hiệu hay hướng dẫn sử dụng, được giới thiệu giúp bình tĩnh ngay.",
+    "action": "Bạn từ chối ngay và tâm sự với bố mẹ, thầy cô hoặc chuyên viên tâm lý trường để được hỗ trợ lành mạnh.",
+    "reviewed": false
+  },
+  {
+    "id": "cbd-gia-1",
+    "typeId": "cbd-gia",
+    "keywords": ["cbd", "tinh dau cbd", "lo nho giot cbd", "cbd thien nhien"],
+    "question": "Tinh dầu cần sa (CBD) quảng cáo chiết xuất thiên nhiên có vô hại như lời đồn không?",
+    "signs": "Lọ nhỏ giọt tối màu bán lén qua mạng xã hội với lời khẳng định không gây nghiện và không lên kết quả xét nghiệm.",
+    "action": "Nhiều mẫu tinh dầu cần sa (CBD) trôi nổi bị giám định có chứa cần sa tổng hợp. Bạn tuyệt đối không mua dùng hoặc nhỏ vào đồ uống.",
+    "reviewed": false
+  },
+  {
+    "id": "cbd-gia-2",
+    "typeId": "cbd-gia",
+    "keywords": ["nho tinh dau vao nuoc ngot", "tinh dau nho mieng", "ong hut tinh dau"],
+    "question": "Thấy người khác nhỏ giọt tinh dầu từ lọ tối màu vào nước ngọt rồi mời uống thì mình làm gì?",
+    "signs": "Lọ không tem nhãn, người pha che giấu thao tác hoặc nói đây chỉ là hương liệu cho thơm nước.",
+    "action": "Bạn không uống ly nước đó, viện cớ rời khỏi chỗ ngồi và báo người lớn tin cậy nếu thấy có dấu hiệu dụ dỗ.",
+    "reviewed": false
+  },
+  {
+    "id": "tem-giay-1",
+    "typeId": "tem-giay",
+    "keywords": ["tem giay", "bua luoi", "tem thu", "lsd", "mieng dan luoi"],
+    "question": "Tem giấy hay bùa lưỡi là gì mà lại trông giống miếng dán đồ chơi?",
+    "signs": "Mảnh giấy vuông nhỏ khoảng 1,5 cm in hình hoạt hình, ngôi sao hoặc họa tiết bắt mắt, dùng để ngậm dưới lưỡi.",
+    "action": "Tem giấy tẩm chất gây ảo giác (LSD) tác động cực mạnh lên thần kinh. Bạn tuyệt đối không chạm vào hay đặt lên lưỡi và báo ngay cho thầy cô.",
+    "reviewed": false
+  },
+  {
+    "id": "tem-giay-2",
+    "typeId": "tem-giay",
+    "keywords": ["hinh dan nho ngam luoi", "mieng giay hoat hinh la", "tem thu gay ao giac"],
+    "question": "Nếu thấy mảnh giấy in hình hoạt hình giống tem giấy rơi ở khu vực cổng trường thì làm gì?",
+    "signs": "Tờ giấy chia nhiều ô vuông nhỏ xíu bọc trong túi nilon hoặc giấy bạc, không giống tem bưu chính bình thường.",
+    "action": "Bạn không cầm trực tiếp bằng tay trần và không ngậm thử, hãy gọi bảo vệ trường hoặc thầy cô đến kiểm tra xử lý.",
+    "reviewed": false
+  },
+  {
+    "id": "keo-deo-1",
+    "typeId": "keo-deo",
+    "keywords": ["keo gau", "keo deo", "keo nguoi", "keo dang", "keo thc", "keo vui"],
+    "question": "Kẹo gấu, kẹo dẻo hoặc kẹo lạ không nhãn mác có nguy cơ chứa ma túy không?",
+    "signs": "Kẹo dẻo màu sắc sặc sỡ đựng trong túi zip trơn hoặc bao bì có ký hiệu nhỏ như hoạt chất cần sa (THC), \"cannabis\".",
+    "action": "Bạn không ăn kẹo lạ từ người không quen biết hay hàng rong không rõ nguồn gốc, hãy đưa cho bố mẹ kiểm tra nếu được tặng.",
+    "reviewed": false
+  },
+  {
+    "id": "keo-deo-2",
+    "typeId": "keo-deo",
+    "keywords": ["keo deo hinh gau", "keo ngam la", "keo an vat co mui hac"],
+    "question": "Kẹo dẻo chứa ma túy có mùi vị khác kẹo thường không?",
+    "signs": "Một số viên có vị hơi đắng hoặc mùi hắc lạ, nhưng nhiều loại được tẩm hương trái cây ngọt gắt để che lấp hoàn toàn.",
+    "action": "Không thể phân biệt chỉ bằng mắt hay nếm thử. Bạn chỉ ăn bánh kẹo có bao bì nguyên vẹn và nguồn gốc rõ ràng.",
+    "reviewed": false
+  },
+  {
+    "id": "so-co-la-1",
+    "typeId": "so-co-la",
+    "keywords": ["so co la", "socola", "chocolate", "chill max", "socola bay", "tom and jerry"],
+    "question": "Thanh sô-cô-la Chill Max hay sô-cô-la bay rao bán trên mạng có phải đồ ăn vặt không?",
+    "signs": "Thanh sô-cô-la bọc giấy bạc in chữ Chill Max hoặc hình hoạt hình lạ, bán kín trên mạng với giá rất cao.",
+    "action": "Đây là chiêu trò ngụy trang ma túy rất phổ biến. Bạn không mua, không ăn thử và báo cho người lớn nếu thấy bạn bè truyền tay.",
+    "reviewed": false
+  },
+  {
+    "id": "so-co-la-2",
+    "typeId": "so-co-la",
+    "keywords": ["ban tang so co la la", "socola khong nhan", "an socola bi choang"],
+    "question": "Được người quen trên mạng hẹn gặp tặng thanh sô-cô-la bọc giấy bạc trơn thì xử trí sao?",
+    "signs": "Sản phẩm không có hạn sử dụng, không tem nhập khẩu, người tặng nhấn mạnh ăn xong sẽ thấy lâng lâng dễ chịu.",
+    "action": "Bạn từ chối nhận và không đi gặp riêng người lạ quen qua mạng. Hãy báo ngay cho bố mẹ biết sự việc.",
+    "reviewed": false
+  },
+  {
+    "id": "nam-thuc-than-1",
+    "typeId": "nam-thuc-than",
+    "keywords": ["nam thuc than", "nam ao giac", "nam ma thuat", "magic mushroom", "psilocybin"],
+    "question": "Nấm thức thần là gì mà lại bị xếp vào danh mục chất ma túy?",
+    "signs": "Loại nấm thân mảnh mũ hình chóp có màu nâu vàng khi sấy khô, phần thịt nấm chuyển xanh lam lúc bị cắt hoặc dập.",
+    "action": "Hoạt chất Psilocybin trong nấm thức thần gây ảo giác mạnh và bị cấm tuyệt đối. Bạn không tò mò thử ăn hay uống trà nấm lạ.",
+    "reviewed": false
+  },
+  {
+    "id": "nam-thuc-than-2",
+    "typeId": "nam-thuc-than",
+    "keywords": ["nam kho ham tra", "nam gay trip", "bad trip", "nam la trong tui"],
+    "question": "Người bán nói ăn nấm khô để trải nghiệm cảm giác kỳ ảo có nguy hiểm không?",
+    "signs": "Dùng từ lóng như đi trip hoặc mở rộng tâm trí để che giấu tác hại gây hoảng loạn và mất kiểm soát hành vi.",
+    "action": "Những cơn hoảng loạn do nấm gây ra có thể kéo dài và dẫn tới hành động tự làm hại bản thân. Bạn phải tránh xa và cảnh báo bạn bè.",
+    "reviewed": false
+  },
+  {
+    "id": "bot-hoa-qua-1",
+    "typeId": "bot-hoa-qua-mdma",
+    "keywords": ["bot hoa qua", "bot trai cay", "bot mdma", "thuoc lac bot", "bot pha nuoc"],
+    "question": "Bột nước trái cây pha thuốc lắc (MDMA) trông giống gói bột giải khát bình thường đến mức nào?",
+    "signs": "Đóng thành gói nhỏ mùi dâu, cam, nho dễ tan trong nước lạnh nhưng bao bì in nhòe, không có ngày sản xuất chuẩn.",
+    "action": "Bạn không pha uống các gói bột không rõ xuất xứ do người lạ đưa tại quán ăn, quán karaoke hay tiệc sinh nhật.",
+    "reviewed": false
+  },
+  {
+    "id": "bot-hoa-qua-2",
+    "typeId": "bot-hoa-qua-mdma",
+    "keywords": ["keo lac", "thuoc lac", "mdma", "bot trang vi ngot"],
+    "question": "Nếu vô tình uống nước pha bột thuốc lắc (MDMA) thì cơ thể phản ứng ra sao?",
+    "signs": "Cơ thể nóng bừng đột ngột, vã mồ hôi, nghiến chặt răng, khát nước dữ dội và tim đập rất nhanh.",
+    "action": "Bạn báo ngay cho người lớn xung quanh để đưa đi cấp cứu kịp thời và thông báo rõ vừa uống loại nước nghi vấn gì.",
+    "reviewed": false
+  },
+  {
+    "id": "tra-sua-pha-1",
+    "typeId": "tra-sua-pha",
+    "keywords": ["tra sua", "tra sua la", "nuoc ngot mo nap", "ly nuoc de quen", "tra sua pha"],
+    "question": "Ly trà sữa đã mở nắp hoặc không rõ người mua có nên uống không?",
+    "signs": "Nắp ly bị bóc màng bọc, chai nước mất vòng niêm phong hoặc để ngoài tầm mắt trong thời gian dài.",
+    "action": "Bạn bỏ qua ly nước đó ngay, chỉ uống đồ còn nguyên tem niêm phong và do chính mình hoặc người thân đáng tin mua về.",
+    "reviewed": false
+  },
+  {
+    "id": "tra-sua-pha-2",
+    "typeId": "tra-sua-pha",
+    "keywords": ["nguoi la moi tra sua", "shipper la tang tra sua", "ly tra sua mien phi"],
+    "question": "Có người lạ ngoài cổng trường tặng miễn phí trà sữa hoặc nước ngọt thì xử lý thế nào?",
+    "signs": "Đồ uống đựng trong ly nhựa không thương hiệu rõ ràng, người tặng hỏi thăm chuyện riêng hoặc giục uống ngay tại chỗ.",
+    "action": "Bạn lịch sự từ chối, không cầm đồ uống từ người lạ và báo ngay cho bảo vệ trường hoặc thầy cô.",
+    "reviewed": false
+  },
+  {
+    "id": "ketamine-1",
+    "typeId": "ketamine-do-uong",
+    "keywords": ["ketamine", "ke", "bot trang pha nuoc", "nuoc ngot co can", "sting pha ke"],
+    "question": "Bột Ketamine pha vào nước ngọt có ga có dễ nhận ra bằng mắt thường không?",
+    "signs": "Ketamine tan nhanh trong nước có ga, đôi khi chỉ để lại chút cặn mịn dưới đáy ly hoặc vị hơi đắng nhẹ khó nhận biết.",
+    "action": "Bạn đừng rời mắt khỏi ly nước của mình khi đi tụ tập đông người và tuyệt đối không uống nước do người mới quen rót sẵn.",
+    "reviewed": false
+  },
+  {
+    "id": "ketamine-2",
+    "typeId": "ketamine-do-uong",
+    "keywords": ["uong nuoc bi te chan tay", "mat kiem soat van dong", "ke pha coca"],
+    "question": "Dấu hiệu sớm khi nghi có người lén bỏ Ketamine vào đồ uống là gì?",
+    "signs": "Tay chân đột nhiên nặng trĩu, tê cứng, mắt mờ, nói ngọng hoặc cảm giác như tách rời khỏi cơ thể.",
+    "action": "Bạn nhờ ngay bạn thân đi cùng dìu ra chỗ sáng, gọi bố mẹ hoặc thầy cô đến đón và kiểm tra y tế lập tức.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-bi-moi-1",
+    "keywords": ["bi moi", "ru re", "ban be moi", "tu choi", "ne tranh"],
+    "question": "Bạn bè rủ thử đồ lạ và nói chỉ một lần không sao đâu thì mình từ chối thế nào?",
+    "signs": "Người rủ thường chê bạn nhát gan, khẳng định món đó không gây nghiện hoặc hứa giữ bí mật giúp bạn.",
+    "action": "Bạn giữ giọng bình tĩnh, nói thẳng mình không thích và rời khỏi nhóm ngay. Bạn thật sự tốt sẽ tôn trọng quyết định của bạn.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-bi-moi-2",
+    "keywords": ["cach tu choi", "noi khong voi ma tuy", "ap luc nhom", "bi che nhat"],
+    "question": "Sợ mất lòng bạn thân khi từ chối thử thuốc lá điện tử hoặc đồ uống lạ thì làm sao?",
+    "signs": "Tâm lý ngại bị cô lập khiến nhiều bạn miễn cưỡng cầm thử dù trong lòng thấy bất an.",
+    "action": "Bạn có thể viện lý do sức khỏe, bố mẹ đang đợi hoặc đổi sang hoạt động khác như đi ăn, chơi thể thao. Sức khỏe của bạn quan trọng nhất.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-lo-dung-1",
+    "keywords": ["lo dung", "lo an nham", "lo hut thu", "da thu mot lan", "so hai"],
+    "question": "Nếu lỡ ăn nhầm hoặc thử một lần vì tò mò thì mình cần làm gì ngay?",
+    "signs": "Bạn có thể thấy lo lắng, sợ bị trách mắng nên muốn giấu kín, dẫn đến nguy cơ bị lôi kéo tiếp hoặc chậm cấp cứu.",
+    "action": "Bạn dừng ngay lập tức và nói thật với bố mẹ, thầy cô hoặc gọi đường dây nóng để được bảo vệ. Người lớn sẽ giúp bạn trước khi quá muộn.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-lo-dung-2",
+    "keywords": ["bi doa tong tien", "ep dung tiep", "bi khong che", "quay video"],
+    "question": "Bị người xấu quay clip lúc lỡ thử rồi đe dọa ép dùng tiếp thì phải xử lý ra sao?",
+    "signs": "Đối tượng xấu dùng lời đe dọa gửi clip cho trường hoặc gia đình để buộc bạn mua hàng hoặc lôi kéo người khác.",
+    "action": "Bạn không làm theo yêu cầu của họ, lưu lại tin nhắn làm bằng chứng và báo ngay cho bố mẹ cùng nhà trường để được bảo vệ kịp thời.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "keywords": ["ban co dau hieu la", "ban than thay doi", "giup ban", "nghi ban dung ma tuy"],
+    "question": "Thấy bạn thân dạo này hay lờ đờ ban ngày, thức khuya và xin tiền bất thường thì nên làm gì?",
+    "signs": "Bạn học sút giảm đột ngột, hay cáu gắt vô cớ, lén lút ra ngoài gặp người lạ hoặc giấu hộp pod, gói bột nhỏ trong cặp.",
+    "action": "Bạn đừng trêu chọc hay xa lánh, hãy trò chuyện riêng nhẹ nhàng để khuyên bạn dừng lại và cùng báo thầy cô chủ nhiệm hỗ trợ.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "keywords": ["ban bi ngat", "ban co giat", "cap cuu", "so cuu ngo doc"],
+    "question": "Bạn cùng lớp đột ngột ngã gục hoặc hoảng loạn sau khi dùng đồ lạ thì làm gì trong lúc chờ bác sĩ?",
+    "signs": "Khó thở, vã mồ hôi lạnh, la hét vì ảo giác hoặc lơ mơ gọi không thưa.",
+    "action": "Bạn kêu gọi thầy cô và y tế trường ngay, giữ khoảng thoáng xung quanh, đặt bạn nằm nghiêng nếu buồn nôn và giữ lại mẫu bao bì đồ uống.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-mua-online-1",
+    "keywords": ["mua qua mang", "zalo", "telegram", "facebook", "ship cod", "hang xach tay"],
+    "question": "Những lời rao bán hàng xách tay tăng lực trong nhóm kín Zalo, Telegram có đáng tin không?",
+    "signs": "Tài khoản ẩn danh giao hàng qua shipper, không địa chỉ cửa hàng, dùng từ lóng như đồ chill, kẹo vui, nước dâu.",
+    "action": "Đây là kênh phát tán ma túy núp bóng phổ biến nhất hiện nay. Bạn thoát khỏi nhóm kín và tuyệt đối không đặt mua.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-mua-online-2",
+    "keywords": ["quang cao khong gay nghien", "khong len test", "thao moc thien nhien"],
+    "question": "Người bán khẳng định hút thử không gây nghiện và không lên que thử thì có thật không?",
+    "signs": "Lời chào hàng nhắm vào tâm lý chủ quan của học sinh, cố tình đánh tráo khái niệm giữa thảo mộc và hóa chất tổng hợp.",
+    "action": "Đó là lời nói dối nguy hiểm. Nhiều chất ma túy thế hệ mới gây nghiện và ngộ độc nặng ngay từ những lần đầu tiếp xúc.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-tiec-tung-1",
+    "keywords": ["sinh nhat", "quan karaoke", "tu tap", "ly nuoc da rot", "do uong la"],
+    "question": "Đi sinh nhật hoặc tụ tập ở quán hát, cần chú ý gì để tránh bị bỏ chất lạ vào đồ uống?",
+    "signs": "Không gian tối, ồn ào, nhiều ly nước đặt lẫn lộn hoặc có người lạ bước vào mời nước đã khui nắp.",
+    "action": "Bạn tự mở nắp chai nước mới, luôn giữ ly nước trong tầm mắt và đi cùng nhóm bạn thân đáng tin cậy khi ra về.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-cong-truong-1",
+    "keywords": ["cong truong", "hang rong", "nguoi la cho qua", "do an vat cong truong"],
+    "question": "Đồ ăn vặt giá rẻ không nhãn mác bán quanh cổng trường có tiềm ẩn rủi ro không?",
+    "signs": "Gói kẹo, nước uống màu sặc sỡ không ghi tên cơ sở sản xuất, hạn sử dụng mờ nhạt hoặc chữ nước ngoài không tem phụ.",
+    "action": "Bạn không mua đồ ăn vặt trôi nổi không rõ xuất xứ và báo cho thầy cô nếu thấy có người lạ phát đồ ăn miễn phí trước cổng trường.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-kiem-tra-1",
+    "keywords": ["phan biet bang mat", "nhin co biet khong", "ngui co biet khong", "kiem tra an toan"],
+    "question": "Mình có thể nhìn màu sắc hoặc ngửi mùi để chắc chắn một món đồ có pha chất lạ hay không?",
+    "signs": "Các chất ma túy thế hệ mới thường được pha hương liệu thơm ngọt và đóng gói giống hệt thực phẩm thật.",
+    "action": "Không thể kết luận bằng mắt thường hay vị giác. Nếu món đồ thiếu nguồn gốc rõ ràng hoặc có dấu hiệu khả nghi, bạn đừng thử.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-bao-tin-1",
+    "keywords": ["bao thay co", "bao bo me", "duong day nong", "hop thu tam ly", "to giac"],
+    "question": "Phát hiện có người bán hoặc tàng trữ đồ nghi là ma túy núp bóng thì báo cho ai?",
+    "signs": "Thấy giao dịch lén lút túi zip, pod lạ, gói bột hoặc kẹo không nhãn quanh khu vực học đường.",
+    "action": "Bạn không tự đối đầu với người bán. Hãy báo ngay cho thầy cô, bố mẹ, công an địa phương hoặc gọi đường dây nóng trên trang này.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-phap-luat-1",
+    "keywords": ["phap luat", "bi phat", "vi pham", "tang tru", "mua ban ho"],
+    "question": "Cầm giúp hoặc nhận ship hộ gói đồ chứa ma túy núp bóng để lấy tiền công có bị xử lý không?",
+    "signs": "Người lạ nhờ nhận bưu phẩm, cất hộ túi nhỏ hoặc giao cho người khác kèm tiền thù lao hấp dẫn.",
+    "action": "Bạn tuyệt đối không nhận giữ hay giao hộ đồ vật không rõ bên trong vì hành vi vận chuyển, tàng trữ chất cấm đều bị xử lý nghiêm.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-bong-cuoi-1",
+    "keywords": ["bong cuoi", "khi cuoi", "n2o", "hit bong"],
+    "question": "Bóng cười (khí N2O) rủ hút trong tiệc vui có ảnh hưởng gì đến học sinh không?",
+    "signs": "Quả bóng cao su bơm khí từ bình kim loại, người hít cười mất kiểm soát rồi choáng váng, tê bì tay chân.",
+    "action": "Khí N2O gây tổn thương thần kinh, thiếu máu não và dễ dẫn tới lệ thuộc. Bạn không hít bóng cười dưới bất kỳ hình thức nào.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-can-sa-1",
+    "typeId": null,
+    "keywords": ["can sa", "tai ma", "bo can", "hut bo", "thc"],
+    "question": "Cần sa truyền thống và tinh dầu cần sa có tác hại gì lên não bộ tuổi học trò?",
+    "signs": "Điếu cuốn tay có mùi khét đặc trưng hoặc tinh dầu vàng sánh đựng trong ống thủy tinh, ống hút điện tử.",
+    "action": "Hoạt chất gây ảo giác trong cần sa (THC) làm suy giảm trí nhớ, mất động lực học tập và dễ gây rối loạn tâm thần ở tuổi đang phát triển. Bạn hãy nói không tuyệt đối.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-ma-tuy-da-1",
+    "keywords": ["ma tuy da", "hang da", "methamphetamine", "dap da"],
+    "question": "Ma túy đá (Methamphetamine) thường ẩn mình trong những dạng đồ dùng nào?",
+    "signs": "Ngoài dạng tinh thể trắng giống muối hạt, ma túy đá còn bị nghiền trộn vào gói cà phê, trà giảm cân hoặc nước uống pha sẵn.",
+    "action": "Chất này gây loạn thần, hoang tưởng bị hại và phá hủy tế bào thần kinh. Bạn tránh xa mọi gói đồ uống không rõ nhãn mác.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-thuoc-lac-1",
+    "keywords": ["thuoc lac", "vien keo", "keo dong tien", "keo vuong mien", "ecstasy"],
+    "question": "Viên thuốc lắc hình logo bắt mắt có phải kẹo ngậm không?",
+    "signs": "Viên nén nhiều màu in hình vương miện, mặt cười hoặc nhân vật hoạt hình, thường dùng trong quán bar hoặc tiệc đêm.",
+    "action": "Đây là ma túy tổng hợp dạng thuốc lắc (MDMA) cực kỳ nguy hiểm. Bạn không bao giờ cầm hay nuốt thử bất kỳ viên nén lạ nào.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-tam-ly-1",
+    "keywords": ["so bi treu", "ngai hoi", "ap luc hoc tap", "buon chan", "tam ly"],
+    "question": "Đang buồn chán hoặc áp lực điểm số, mình nên tìm ai chia sẻ thay vì tìm đồ kích thích?",
+    "signs": "Cảm giác bế tắc, mất ngủ kéo dài khiến bạn dễ bị cám dỗ bởi những lời rủ rê giải sầu tức thời.",
+    "action": "Bạn hãy chia sẻ với bố mẹ, bạn thân, thầy cô hoặc gửi tâm sự qua hộp thư tâm lý ẩn danh của trường khi mục này được mở.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-phu-huynh-1",
+    "keywords": ["phu huynh", "bo me", "con cai", "dau hieu hoc sinh", "kiem tra cap sach"],
+    "question": "Bố mẹ cần để ý những dấu hiệu nào để sớm phát hiện con bị dụ dùng đồ lạ?",
+    "signs": "Con thay đổi giờ giấc sinh hoạt, kết quả học tụt nhanh, hay dùng tiền mặt nhiều bất thường hoặc giấu gói bột, đầu pod lạ.",
+    "action": "Gia đình nên lắng nghe bình tĩnh, giữ kết nối gần gũi với con và phối hợp cùng thầy cô chủ nhiệm để bảo vệ con sớm nhất.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-dong-doi-1",
+    "keywords": ["thiep cam ket", "gui ban than", "noi khong", "chien dich", "la chan ai"],
+    "question": "Ý nghĩa của việc gửi thiệp cam kết cho bạn thân trên trang này là gì?",
+    "signs": "Một lời nhắc nhẹ giữa hai người bạn thân giúp cả hai có thêm điểm tựa tinh thần để cùng từ chối cám dỗ.",
+    "action": "Bạn có thể tạo thiệp ở mục Gửi thiệp cam kết ngay trên trang và chia sẻ qua Zalo hoặc Messenger cho người bạn mình quý mến.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-bao-mat-1",
+    "keywords": ["luu du lieu", "bao mat", "an danh", "co bi lo khong", "hoi rieng tu"],
+    "question": "Khi mình gõ câu hỏi hoặc tạo thiệp trên trang này thì thông tin có bị gửi đi đâu không?",
+    "signs": "Nhiều bạn ngại hỏi vì sợ câu hỏi của mình bị lưu lại hoặc gửi về máy chủ bên ngoài.",
+    "action": "Trang chạy hoàn toàn trên điện thoại của bạn, không gửi câu hỏi hay tên của bạn lên mạng và không lưu tài khoản.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-fentanyl-1",
+    "keywords": ["fentanyl", "ma tuy cuc doc", "bot trang cuc doc"],
+    "question": "Vì sao gần đây báo chí cảnh báo nhiều về chất Fentanyl trộn vào đồ lạ?",
+    "signs": "Fentanyl là chất giảm đau gây nghiện cực mạnh, không mùi vị khi bị trộn lén vào viên thuốc giả hoặc bột khác.",
+    "action": "Chỉ một lượng rất nhỏ cũng đủ gây ngừng thở và tử vong. Bạn tuyệt đối không dùng thuốc hoặc bột không rõ nguồn gốc.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-shisha-1",
+    "keywords": ["shisha", "hut shisha", "shisha dien tu", "huong lieu shisha"],
+    "question": "Hút shisha hoặc shisha điện tử ở quán cà phê có rủi ro dính chất ma túy không?",
+    "signs": "Bình hút hoặc tinh dầu pha trộn hương trái cây tại quán tự phát, không kiểm soát được thành phần bên trong bình.",
+    "action": "Nhiều cơ sở lén trộn chất kích thích vào hương liệu để giữ khách. Bạn nên tránh xa shisha và môi trường nhiều khói độc hại.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-la-khat-1",
+    "keywords": ["la khat", "khat", "la xanh nhai", "cathinone"],
+    "question": "Lá khát là gì và có tác hại giống thảo mộc thông thường không?",
+    "signs": "Cành lá tươi hoặc sấy khô dùng nhai trực tiếp hoặc hãm nước uống, chứa hoạt chất cathinone kích thích thần kinh mạnh.",
+    "action": "Cathinone nằm trong danh mục chất ma túy bị cấm tại Việt Nam. Bạn không nhai hay uống nước hãm từ các loại lá lạ.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-snus-1",
+    "keywords": ["snus", "tui ngam nicotine", "keo ngam nicotine", "tui ngam moi"],
+    "question": "Túi ngậm nướu hoặc kẹo ngậm gắn mác giúp tỉnh táo học tập có đáng lo ngại không?",
+    "signs": "Hộp tròn nhỏ chứa các túi bột trắng đặt dưới môi trên, dễ bị trộn hàm lượng nicotine cao hoặc chất kích thích trôi nổi.",
+    "action": "Sản phẩm gây nghiện nhanh, tổn thương nướu và tim mạch tuổi học sinh. Bạn không nên dùng thử các loại túi ngậm lạ.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-thuoc-nho-mat-1",
+    "keywords": ["thuoc nho mat la", "nuoc nho mui la", "dung dich nho giot"],
+    "question": "Có nên dùng thử lọ dung dịch nhỏ mắt hoặc nhỏ mũi không nhãn mác để thư giãn không?",
+    "signs": "Lọ nhựa nhỏ chiết tay không hộp giấy, không đơn thuốc, được quảng cáo làm dịu mắt hoặc dễ ngủ tức thì.",
+    "action": "Bạn tuyệt đối không nhỏ bất kỳ dung dịch không rõ nguồn gốc nào vào mắt, mũi hoặc miệng vì nguy cơ nhiễm độc cấp rất cao.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-my-pham-1",
+    "keywords": ["son moi chill", "nuoc hoa kich thich", "xit phong la"],
+    "question": "Các sản phẩm gắn mác xịt thư giãn hay tinh dầu hít giúp ngủ ngon trên mạng có rủi ro gì?",
+    "signs": "Bình xịt hoặc lọ hít cỡ nhỏ quảng cáo hít một hơi là quên hết mệt mỏi, bán kín qua tài khoản ảo.",
+    "action": "Nhiều dung môi hít gây tổn thương não và ngạt thở đột ngột. Bạn không hít thử hơi khí từ bình xịt hoặc lọ lạ.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-do-an-nhap-1",
+    "keywords": ["banh keo xach tay", "banh my thc", "do an co la can sa", "nhan thc"],
+    "question": "Làm sao nhận biết bánh kẹo xách tay nước ngoài có chứa thành phần cần sa?",
+    "signs": "Trên bao bì thường có hình chiếc lá nhiều thùy hoặc các chữ như hoạt chất cần sa (THC), \"Cannabis\", \"Marijuana\", \"Hemp extract\".",
+    "action": "Nếu thấy các ký hiệu này hoặc không đọc được thành phần trên bao bì, bạn tuyệt đối không ăn và báo ngay cho bố mẹ.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-duong-day-nong-1",
+    "keywords": ["so dien thoai khan cap", "goi ai khi can", "can giup do ngay", "so hotline"],
+    "question": "Khi cần hỗ trợ gấp về tình huống nghi ma túy núp bóng thì gọi vào đâu?",
+    "signs": "Bạn đang gặp tình huống bị ép buộc, phát hiện đồ nghi vấn hoặc có người gặp triệu chứng ngộ độc cấp.",
+    "action": "Bạn bấm nút gọi đường dây nóng ngay dưới trang (khi trường đã xác nhận số), báo trực tiếp thầy cô, bố mẹ hoặc gọi cấp cứu 115 và công an 113.",
+    "reviewed": false
+  },
+  {
+    "id": "tinh-huong-gioi-thieu-1",
+    "keywords": ["la chan ai", "trang nay lam gi", "tro ly canh bao", "huong dan su dung"],
+    "question": "Trang \"LTV – Lá chắn AI\" hỗ trợ những gì cho học sinh?",
+    "signs": "Bạn muốn tra nhanh dấu hiệu một món đồ lạ, xem 17 dạng ngụy trang phổ biến hoặc gửi lời nhắc cam kết với bạn thân.",
+    "action": "Bạn chỉ cần gõ tên món đồ vào ô tìm kiếm, lướt danh sách 17 loại núp bóng hoặc chạm nút đường dây nóng khi cần người lớn giúp đỡ.",
+    "reviewed": false
+  }
+]
