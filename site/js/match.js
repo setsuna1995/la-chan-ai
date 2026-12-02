@@ -64,19 +64,18 @@ function tokenMatches(kwTok, queryTokens) {
   return false;
 }
 
-function scoreItem(normQuery, queryTokens, item) {
+function scoreItem(normQuery, rawQueryTokens, item) {
   const keywords = Array.isArray(item.keywords) ? item.keywords : [];
   let best = { score: 0, exactPhrase: false, kwLen: 0 };
 
   for (const kw of keywords) {
     const normKw = normalize(kw);
     if (!normKw) continue;
-    let kwTokens = tokenize(kw);
-    if (kwTokens.length === 0) kwTokens = normKw.split(' ');
+    const kwTokens = normKw.split(' ');
 
     let matched = 0;
     for (const kwTok of kwTokens) {
-      if (tokenMatches(kwTok, queryTokens)) matched += 1;
+      if (tokenMatches(kwTok, rawQueryTokens)) matched += 1;
     }
     const score = matched / kwTokens.length;
     const exactPhrase = normQuery.includes(normKw);
@@ -102,14 +101,14 @@ export function findAnswer(query, qa) {
   if (!normQuery) {
     return { status: 'empty' };
   }
-  const queryTokens = tokenize(query);
+  const rawQueryTokens = normQuery.split(' ');
   const items = Array.isArray(qa) ? qa : [];
 
   const ranked = items
     .map((item, index) => ({
       item,
       index,
-      ...scoreItem(normQuery, queryTokens, item)
+      ...scoreItem(normQuery, rawQueryTokens, item)
     }))
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;

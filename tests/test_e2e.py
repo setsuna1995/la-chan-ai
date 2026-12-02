@@ -1,0 +1,178 @@
+import functools
+import http.server
+import json
+import shutil
+import socketserver
+import threading
+from pathlib import Path
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "site"
+APPROVED_DIR = ROOT / "tests" / "fixtures" / "approved"
+SCREENS_DIR = ROOT / "docs" / "screens"
+FALLBACK_TEXT = (
+    "Mình chưa có thông tin về món này. Đừng thử. "
+    "Hãy báo thầy cô/bố mẹ hoặc gọi đường dây nóng."
+)
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        return
+
+
+def _start_server(directory: Path) -> tuple[socketserver.TCPServer, str]:
+    handler = functools.partial(_QuietHandler, directory=str(directory))
+    server = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, f"http://127.0.0.1:{port}"
+
+
+@pytest.fixture(scope="module")
+def live_url() -> str:
+    server, url = _start_server(SITE_DIR)
+    try:
+        yield url
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@pytest.fixture()
+def approved_url(tmp_path: Path) -> str:
+    copied = tmp_path / "site"
+    shutil.copytree(SITE_DIR, copied)
+    for name in ("qa.json", "types.json", "config.json"):
+        shutil.copy2(APPROVED_DIR / name, copied / "data" / name)
+    server, url = _start_server(copied)
+    try:
+        yield url
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
+    SCREENS_DIR.mkdir(parents=True, exist_ok=True)
+    external_requests: list[str] = []
+    dialogs: list[str] = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(
+            viewport={"width": 375, "height": 812},
+            accept_downloads=True,
+        )
+        page = context.new_page()
+        page.on(
+            "request",
+            lambda req: (
+                external_requests.append(req.url)
+                if not req.url.startswith(live_url) and not req.url.startswith("data:")
+                else None
+            ),
+        )
+        page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
+
+        page.goto(live_url, wait_until="networkidle")
+        assert not external_requests, f"Có request ra ngoài: {external_requests}"
+
+        # Không cuộn ngang
+        has_h_scroll = page.evaluate(
+            "document.documentElement.scrollWidth > window.innerWidth"
+        )
+        assert not has_h_scroll, "Trang bị cuộn ngang ở viewport 375px"
+
+        # Kiểm tra kích thước vùng chạm >= 44px cho các điều khiển chính
+        for selector in ("nav a", ".chip-btn", ".filter-btn", "#hotline-btn", "#share-card-btn"):
+            loc = page.locator(selector).first
+            box = loc.bounding_box()
+            assert box is not None, f"Không tìm thấy {selector}"
+            assert box["height"] >= 44, f"{selector} height={box['height']} < 44"
+            assert box["width"] >= 44, f"{selector} width={box['width']} < 44"
+
+        # Dải băng thử nghiệm & nhãn nháp
+        assert page.get_by_text("Bản thử nghiệm – nội dung đang chờ nhà trường duyệt.").is_visible()
+
+        # Ô trống -> gợi ý nhập + quick chips
+        page.locator("#query-input").fill("   ")
+        page.locator("#query-form button[type='submit']").click()
+        assert page.locator("#assistant-hint").is_visible()
+        assert page.locator(".chip-btn").count() >= 4
+
+        # Câu dài tự nhiên -> khớp khối "Dấu hiệu nghi vấn"
+        page.locator("#query-input").fill("bạn em cho cái kẹo gấu lạ lắm có sao không")
+        page.locator("#query-form button[type='submit']").click()
+        assert page.locator("#assistant-result").get_by_text("Dấu hiệu nghi vấn", exact=True).is_visible()
+        page.locator("#sec-assistant").screenshot(path=str(SCREENS_DIR / "01-tro-ly.png"))
+
+        # Câu khớp lưng chừng -> suggest
+        page.locator("#query-input").fill("bánh ngọt có vấn đề")
+        page.locator("#query-form button[type='submit']").click()
+        assert page.get_by_text(FALLBACK_TEXT).is_visible()
+        suggest_btns = page.locator(".suggest-btn")
+        assert 1 <= suggest_btns.count() <= 3
+
+        # Vô nghĩa -> fallback
+        page.locator("#query-input").fill("máy giặt")
+        page.locator("#query-form button[type='submit']").click()
+        assert page.get_by_text(FALLBACK_TEXT).is_visible()
+
+        # Lưới 17 thẻ + nhãn nháp + link Nguồn + lọc nhóm
+        cards = page.locator(".type-card")
+        assert cards.count() == 17
+        assert page.get_by_text("Nháp – chờ đề cương BTC").count() == 17
+        first_ref = cards.first.locator("a.ref-link")
+        assert (first_ref.get_attribute("href") or "").startswith("https://")
+
+        page.locator(".filter-btn[data-group='tem-giay']").click()
+        assert page.locator(".type-card:visible").count() == 1
+        page.locator(".filter-btn[data-group='all']").click()
+        assert page.locator(".type-card:visible").count() == 17
+        page.locator("#sec-types").screenshot(path=str(SCREENS_DIR / "02-17-loai.png"))
+
+        # Chống XSS trên thiệp + fallback tải PNG
+        page.evaluate("Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true })")
+        page.locator("#from-name").fill("<img src=x onerror=alert(1)>")
+        page.locator("#to-name").fill("Bạn Thân")
+        assert page.locator("img[src='x']").count() == 0
+        assert not dialogs
+
+        page.locator("#from-name").fill("Minh")
+        page.locator("#to-name").fill("Danh")
+        with page.expect_download() as download_info:
+            page.locator("#share-card-btn").click()
+        assert download_info.value.suggested_filename == "thiep-cam-ket.png"
+        page.locator("#sec-card").screenshot(path=str(SCREENS_DIR / "03-thiep.png"))
+
+        # Đường dây nóng chưa xác minh -> aria-disabled=true, không có href tel:; hộp thư ẩn
+        hotline = page.locator("#hotline-btn")
+        assert hotline.get_attribute("aria-disabled") == "true"
+        href = hotline.get_attribute("href")
+        assert href is None or not href.startswith("tel:")
+        assert page.get_by_text("Đang chờ trường xác nhận số").is_visible()
+        assert not page.locator("#inbox-btn").is_visible()
+        page.locator("#sec-hotline").screenshot(path=str(SCREENS_DIR / "04-duong-day-nong.png"))
+
+        # Chân trang
+        assert page.get_by_text("Nội dung tham khảo, không thay thế cơ quan chức năng.").is_visible()
+        browser.close()
+
+
+def test_approved_fixture_hides_preview_banner(approved_url: str) -> None:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 375, "height": 812})
+        page.goto(approved_url, wait_until="networkidle")
+
+        assert page.locator("#preview-banner").count() == 0 or not page.locator("#preview-banner").is_visible()
+        assert page.get_by_text("Nháp – chờ đề cương BTC").count() == 0
+        href = page.locator("#hotline-btn").get_attribute("href") or ""
+        assert href.startswith("tel:")
+        assert page.locator("#inbox-btn").is_visible()
+        browser.close()
