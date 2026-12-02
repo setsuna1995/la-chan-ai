@@ -1,6 +1,6 @@
-import { findAnswer, FALLBACK_TEXT } from './match.js';
+import { findAnswer, FALLBACK_TEXT, normalize } from './match.js';
 import { computePreview } from './validate.js';
-import { cardLines, drawCard } from './card.js';
+import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
 
 const GROUP_ICONS = {
   'do-uong': './assets/icons/do-uong.svg',
@@ -12,11 +12,168 @@ const GROUP_ICONS = {
   'bot': './assets/icons/bot.svg'
 };
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const ICON_SHAPES = {
+  question: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['path', { d: 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3' }],
+    ['path', { d: 'M12 17h.01' }]
+  ],
+  alert: [
+    ['path', { d: 'm10.29 3.86-8.4 14.53A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.71-2.61l-8.4-14.53a2 2 0 0 0-3.42 0z' }],
+    ['path', { d: 'M12 9v4' }],
+    ['path', { d: 'M12 17h.01' }]
+  ],
+  shieldCheck: [
+    ['path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' }],
+    ['path', { d: 'm9 12 2 2 4-4' }]
+  ],
+  phone: [
+    ['path', { d: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z' }]
+  ],
+  card: [
+    ['rect', { x: '3', y: '4', width: '18', height: '16', rx: '2' }],
+    ['path', { d: 'M7 9h10' }],
+    ['path', { d: 'M7 13h6' }]
+  ],
+  chevronRight: [
+    ['path', { d: 'm9 18 6-6-6-6' }]
+  ],
+  chevronDown: [
+    ['path', { d: 'm6 9 6 6 6-6' }]
+  ],
+  refresh: [
+    ['path', { d: 'M3 12a9 9 0 1 0 3-6.7L3 8' }],
+    ['path', { d: 'M3 3v5h5' }]
+  ]
+};
+
+const QA_CATEGORIES = {
+  'do-uong-bot': { id: 'do-uong-bot', label: 'Đồ uống & Bột' },
+  'banh-keo-tem': { id: 'banh-keo-tem', label: 'Bánh kẹo & Tem' },
+  'thuoc-thao-moc': { id: 'thuoc-thao-moc', label: 'Thuốc lá & Thảo mộc' },
+  'ung-xu': { id: 'ung-xu', label: 'Ứng xử & Tự vệ' }
+};
+
+const FEATURED_QA_IDS = [
+  'keo-deo-1',
+  'nuoc-vui-1',
+  'pod-chill-1',
+  'tem-giay-1',
+  'tinh-huong-bi-moi-1',
+  'tinh-huong-lo-dung-1'
+];
+
+const FALLBACK_RECOVERY_IDS = [
+  'tinh-huong-kiem-tra-1',
+  'tinh-huong-bi-moi-1',
+  'tinh-huong-bao-tin-1'
+];
+
+function svgIcon(name, size = 18) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2.2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const shapes = ICON_SHAPES[name] || [];
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    svg.appendChild(node);
+  }
+  return svg;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined && text !== null) node.textContent = text;
   return node;
+}
+
+function getQaCategory(item, typeGroupMap) {
+  const group = item?.typeId ? typeGroupMap.get(item.typeId) : null;
+  if (group === 'do-uong' || group === 'bot') return QA_CATEGORIES['do-uong-bot'];
+  if (group === 'banh-keo' || group === 'tem-giay') return QA_CATEGORIES['banh-keo-tem'];
+  if (group === 'thuoc-la' || group === 'thao-moc' || group === 'thuoc-vien') {
+    return QA_CATEGORIES['thuoc-thao-moc'];
+  }
+  return QA_CATEGORIES['ung-xu'];
+}
+
+function createCategoryTag(cat) {
+  const tag = el('span', 'qa-cat-tag', cat.label);
+  tag.dataset.cat = cat.id;
+  return tag;
+}
+
+function createAnswerBlocks(item) {
+  const blocks = el('div', 'qa-blocks');
+
+  const signsWrap = el('div', 'answer-block is-signs');
+  const signsHead = el('div', 'answer-block-head');
+  const signsIcon = el('span', 'answer-block-icon');
+  signsIcon.appendChild(svgIcon('alert', 16));
+  signsHead.appendChild(signsIcon);
+  signsHead.appendChild(el('span', 'answer-label', 'Dấu hiệu nghi vấn'));
+  signsWrap.appendChild(signsHead);
+  signsWrap.appendChild(el('p', 'answer-text', item.signs));
+  blocks.appendChild(signsWrap);
+
+  const actionWrap = el('div', 'answer-block is-action');
+  const actionHead = el('div', 'answer-block-head');
+  const actionIcon = el('span', 'answer-block-icon');
+  actionIcon.appendChild(svgIcon('shieldCheck', 16));
+  actionHead.appendChild(actionIcon);
+  actionHead.appendChild(el('span', 'answer-label', 'Việc nên làm'));
+  actionWrap.appendChild(actionHead);
+  actionWrap.appendChild(el('p', 'answer-text', item.action));
+  blocks.appendChild(actionWrap);
+
+  return blocks;
+}
+
+function createActionButton(tag, className, iconName, label) {
+  const btn = el(tag, className);
+  btn.appendChild(svgIcon(iconName, 18));
+  btn.appendChild(el('span', null, label));
+  return btn;
+}
+
+function getRelatedItems(item, qa, typeGroupMap) {
+  const cat = getQaCategory(item, typeGroupMap);
+  const sameType = item.typeId
+    ? qa.filter((q) => q.id !== item.id && q.typeId === item.typeId)
+    : [];
+  const sameCat = qa.filter(
+    (q) => q.id !== item.id && q.typeId !== item.typeId && getQaCategory(q, typeGroupMap).id === cat.id
+  );
+  return [...sameType, ...sameCat].slice(0, 3);
+}
+
+function hideLiveSuggest() {
+  const box = document.getElementById('qa-live-suggest');
+  if (box) {
+    box.hidden = true;
+    box.replaceChildren();
+  }
+}
+
+function syncChipStates(query) {
+  const normQuery = normalize(query);
+  for (const chip of document.querySelectorAll('.chip-btn')) {
+    const isActive = Boolean(normQuery) && normalize(chip.dataset.query || '') === normQuery;
+    chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  }
 }
 
 function scrollToTypeCard(typeId) {
@@ -29,73 +186,374 @@ function scrollToTypeCard(typeId) {
   setTimeout(() => target.classList.remove('is-highlighted'), 2000);
 }
 
-function renderAssistant(query, qa) {
+function renderAssistant(query, qa, typeGroupMap, forcedItem = null) {
   const hint = document.getElementById('assistant-hint');
   const container = document.getElementById('assistant-result');
+  const input = document.getElementById('query-input');
+  const clearBtn = document.getElementById('query-clear-btn');
+
+  hideLiveSuggest();
+  syncChipStates(query);
+  if (clearBtn) {
+    clearBtn.hidden = !String(query || '').trim();
+  }
   container.replaceChildren();
 
-  const res = findAnswer(query, qa);
+  const res = forcedItem ? { status: 'match', item: forcedItem } : findAnswer(query, qa);
   if (res.status === 'empty') {
     hint.hidden = false;
     return;
   }
   hint.hidden = true;
 
+  const resetQuery = () => {
+    input.value = '';
+    renderAssistant('', qa, typeGroupMap);
+    input.focus();
+  };
+
   if (res.status === 'match') {
+    const cat = getQaCategory(res.item, typeGroupMap);
     const box = el('div', 'answer-box');
-    box.appendChild(el('h3', 'answer-question', res.item.question));
 
-    const signsWrap = el('div', 'answer-block is-signs');
-    signsWrap.appendChild(el('span', 'answer-label', 'Dấu hiệu nghi vấn'));
-    signsWrap.appendChild(el('span', null, res.item.signs));
-    box.appendChild(signsWrap);
+    const head = el('div', 'qa-answer-head');
+    const meta = el('div', 'qa-answer-meta');
+    meta.appendChild(createCategoryTag(cat));
+    meta.appendChild(el('span', 'qa-badge-sub', 'Câu trả lời nhanh'));
+    head.appendChild(meta);
 
-    const actionWrap = el('div', 'answer-block is-action');
-    actionWrap.appendChild(el('span', 'answer-label', 'Việc nên làm'));
-    actionWrap.appendChild(el('span', null, res.item.action));
-    box.appendChild(actionWrap);
+    const qRow = el('div', 'qa-question-row');
+    const qBadge = el('span', 'qa-q-badge');
+    qBadge.appendChild(svgIcon('question', 18));
+    qRow.appendChild(qBadge);
+    qRow.appendChild(el('h3', 'answer-question', res.item.question));
+    head.appendChild(qRow);
+    box.appendChild(head);
+
+    const body = el('div', 'qa-answer-body');
+    body.appendChild(createAnswerBlocks(res.item));
 
     const actions = el('div', 'answer-actions');
-    const callJump = el('a', 'btn btn-danger', 'Tới mục Đường dây nóng');
+    const callJump = createActionButton('a', 'btn btn-danger', 'phone', 'Tới mục Đường dây nóng');
     callJump.href = '#sec-hotline';
     actions.appendChild(callJump);
 
     if (res.item.typeId) {
-      const cardJump = el('button', 'btn btn-secondary', 'Xem thẻ cảnh báo chi tiết');
+      const cardJump = createActionButton('button', 'btn btn-secondary', 'card', 'Xem thẻ cảnh báo chi tiết');
       cardJump.type = 'button';
       cardJump.addEventListener('click', () => scrollToTypeCard(res.item.typeId));
       actions.appendChild(cardJump);
     }
-    box.appendChild(actions);
+
+    const askAgainBtn = createActionButton('button', 'btn btn-ghost', 'refresh', 'Hỏi câu khác');
+    askAgainBtn.type = 'button';
+    askAgainBtn.addEventListener('click', resetQuery);
+    actions.appendChild(askAgainBtn);
+    body.appendChild(actions);
+
+    const related = getRelatedItems(res.item, qa, typeGroupMap);
+    if (related.length > 0) {
+      const relWrap = el('div', 'qa-related');
+      relWrap.appendChild(el('p', 'qa-sub-heading', 'Câu hỏi liên quan bạn có thể xem thêm:'));
+      const relList = el('div', 'qa-related-list');
+      for (const rel of related) {
+        const relBtn = el('button', 'qa-related-btn');
+        relBtn.type = 'button';
+        relBtn.appendChild(el('span', null, rel.question));
+        relBtn.appendChild(svgIcon('chevronRight', 18));
+        relBtn.addEventListener('click', () => {
+          input.value = rel.question;
+          renderAssistant(rel.question, qa, typeGroupMap, rel);
+        });
+        relList.appendChild(relBtn);
+      }
+      relWrap.appendChild(relList);
+      body.appendChild(relWrap);
+    }
+
+    box.appendChild(body);
     container.appendChild(box);
     return;
   }
 
   const box = el('div', 'answer-box is-fallback');
-  box.appendChild(el('p', 'answer-question', FALLBACK_TEXT));
+  const head = el('div', 'qa-answer-head');
+  const meta = el('div', 'qa-answer-meta');
+  const fallbackTag = el('span', 'qa-cat-tag', 'Lưu ý quan trọng');
+  fallbackTag.dataset.cat = 'fallback';
+  meta.appendChild(fallbackTag);
+  head.appendChild(meta);
 
+  const qRow = el('div', 'qa-question-row');
+  const qBadge = el('span', 'qa-q-badge');
+  qBadge.appendChild(svgIcon('alert', 18));
+  qRow.appendChild(qBadge);
+  qRow.appendChild(el('p', 'answer-question', FALLBACK_TEXT));
+  head.appendChild(qRow);
+  box.appendChild(head);
+
+  const body = el('div', 'qa-answer-body');
   if (res.status === 'suggest' && Array.isArray(res.suggestions) && res.suggestions.length > 0) {
-    box.appendChild(el('span', 'answer-label', 'Có phải bạn muốn hỏi:'));
+    const suggestWrap = el('div');
+    suggestWrap.appendChild(el('p', 'qa-sub-heading', 'Có phải bạn muốn hỏi:'));
     const list = el('div', 'suggest-list');
     for (const item of res.suggestions) {
-      const btn = el('button', 'suggest-btn', item.question);
+      const btn = el('button', 'suggest-btn');
       btn.type = 'button';
+      btn.appendChild(el('span', null, item.question));
+      btn.appendChild(svgIcon('chevronRight', 18));
       btn.addEventListener('click', () => {
-        const input = document.getElementById('query-input');
-        input.value = item.keywords[0] || item.question;
-        renderAssistant(input.value, qa);
+        input.value = item.question;
+        renderAssistant(item.question, qa, typeGroupMap, item);
       });
       list.appendChild(btn);
     }
-    box.appendChild(list);
+    suggestWrap.appendChild(list);
+    body.appendChild(suggestWrap);
+  } else {
+    const byId = new Map(qa.map((item) => [item.id, item]));
+    const fallbackItems = FALLBACK_RECOVERY_IDS.map((id) => byId.get(id)).filter(Boolean);
+    const recoveryList = fallbackItems.length > 0 ? fallbackItems : qa.slice(0, 3);
+    if (recoveryList.length > 0) {
+      const recWrap = el('div');
+      recWrap.appendChild(el('p', 'qa-sub-heading', 'Bạn có thể xem nhanh vài tình huống hay gặp:'));
+      const list = el('div', 'qa-related-list');
+      for (const item of recoveryList) {
+        const btn = el('button', 'fallback-suggest-btn');
+        btn.type = 'button';
+        btn.appendChild(el('span', null, item.question));
+        btn.appendChild(svgIcon('chevronRight', 18));
+        btn.addEventListener('click', () => {
+          input.value = item.question;
+          renderAssistant(item.question, qa, typeGroupMap, item);
+        });
+        list.appendChild(btn);
+      }
+      recWrap.appendChild(list);
+      body.appendChild(recWrap);
+    }
   }
 
   const actions = el('div', 'answer-actions');
-  const callJump = el('a', 'btn btn-danger', 'Tới mục Đường dây nóng');
+  const callJump = createActionButton('a', 'btn btn-danger', 'phone', 'Tới mục Đường dây nóng');
   callJump.href = '#sec-hotline';
   actions.appendChild(callJump);
-  box.appendChild(actions);
+
+  const askAgainBtn = createActionButton('button', 'btn btn-ghost', 'refresh', 'Hỏi câu khác');
+  askAgainBtn.type = 'button';
+  askAgainBtn.addEventListener('click', resetQuery);
+  actions.appendChild(askAgainBtn);
+
+  body.appendChild(actions);
+  box.appendChild(body);
   container.appendChild(box);
+}
+
+function setupLiveSuggest(input, clearBtn, qa, typeGroupMap) {
+  const suggestBox = document.getElementById('qa-live-suggest');
+  const searchWrap = input.closest('.search-wrap');
+
+  const updateClearVisibility = () => {
+    clearBtn.hidden = !input.value.trim();
+  };
+
+  const renderLive = () => {
+    updateClearVisibility();
+    const norm = normalize(input.value);
+    if (norm.length < 2) {
+      hideLiveSuggest();
+      return;
+    }
+
+    const qTokens = norm.split(' ').filter(Boolean);
+    const candidates = [];
+    for (const item of qa) {
+      const normQ = normalize(item.question);
+      const normKws = (item.keywords || []).map(normalize);
+      let rank = 0;
+      if (normKws.some((k) => k === norm || k.includes(norm))) {
+        rank = 3;
+      } else if (normQ.includes(norm)) {
+        rank = 2;
+      } else if (qTokens.every((t) => normQ.includes(t) || normKws.some((k) => k.includes(t)))) {
+        rank = 1;
+      }
+      if (rank > 0) {
+        candidates.push({ item, rank });
+      }
+    }
+
+    candidates.sort((a, b) => b.rank - a.rank);
+    const top = candidates.slice(0, 4);
+    if (top.length === 0) {
+      hideLiveSuggest();
+      return;
+    }
+
+    suggestBox.replaceChildren();
+    suggestBox.appendChild(el('div', 'qa-live-head', 'Gợi ý nhanh khớp với từ bạn đang gõ'));
+    for (const { item } of top) {
+      const btn = el('button', 'qa-live-item');
+      btn.type = 'button';
+      const textWrap = el('span', 'qa-live-text');
+      textWrap.appendChild(createCategoryTag(getQaCategory(item, typeGroupMap)));
+      textWrap.appendChild(el('span', 'qa-live-q', item.question));
+      btn.appendChild(textWrap);
+      btn.appendChild(svgIcon('chevronRight', 18));
+      btn.addEventListener('click', () => {
+        input.value = item.question;
+        renderAssistant(item.question, qa, typeGroupMap, item);
+      });
+      suggestBox.appendChild(btn);
+    }
+    suggestBox.hidden = false;
+  };
+
+  input.addEventListener('input', renderLive);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hideLiveSuggest();
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    hideLiveSuggest();
+    renderAssistant('', qa, typeGroupMap);
+    input.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (searchWrap && !searchWrap.contains(e.target)) {
+      hideLiveSuggest();
+    }
+  });
+}
+
+function setupQaLibrary(qa, typeGroupMap) {
+  const tabRow = document.getElementById('qa-tab-row');
+  const listEl = document.getElementById('qa-accordion-list');
+  const statusEl = document.getElementById('qa-count-status');
+  const moreWrap = document.getElementById('qa-more-wrap');
+  if (!tabRow || !listEl || !statusEl || !moreWrap) return;
+
+  const byId = new Map(qa.map((item) => [item.id, item]));
+  const featuredItems = FEATURED_QA_IDS.map((id) => byId.get(id)).filter(Boolean);
+  const featuredList = featuredItems.length >= 4 ? featuredItems : qa.slice(0, 6);
+
+  const tabs = [
+    { id: 'featured', label: 'Nổi bật' },
+    { id: 'do-uong-bot', label: 'Đồ uống & Bột' },
+    { id: 'banh-keo-tem', label: 'Bánh kẹo & Tem' },
+    { id: 'thuoc-thao-moc', label: 'Thuốc lá & Thảo mộc' },
+    { id: 'ung-xu', label: 'Ứng xử & Tự vệ' },
+    { id: 'all', label: `Tất cả (${qa.length})` }
+  ];
+
+  let activeTab = 'featured';
+  let visibleCount = 6;
+  const openIds = new Set();
+
+  const getFiltered = () => {
+    if (activeTab === 'featured') return featuredList;
+    if (activeTab === 'all') return qa;
+    return qa.filter((item) => getQaCategory(item, typeGroupMap).id === activeTab);
+  };
+
+  const renderList = () => {
+    const filtered = getFiltered();
+    const shown = filtered.slice(0, visibleCount);
+
+    statusEl.textContent = `Đang hiện ${shown.length} / ${filtered.length} câu hỏi`;
+    listEl.replaceChildren();
+
+    for (const item of shown) {
+      const isOpen = openIds.has(item.id);
+      const card = el('article', isOpen ? 'qa-item is-open' : 'qa-item');
+      const panelId = `qa-panel-${item.id}`;
+
+      const trigger = el('button', 'qa-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      trigger.setAttribute('aria-controls', panelId);
+
+      const main = el('span', 'qa-trigger-main');
+      main.appendChild(createCategoryTag(getQaCategory(item, typeGroupMap)));
+      main.appendChild(el('span', 'qa-trigger-q', item.question));
+      trigger.appendChild(main);
+
+      const chev = el('span', 'qa-chevron-wrap');
+      chev.appendChild(svgIcon('chevronDown', 18));
+      trigger.appendChild(chev);
+
+      const panel = el('div', 'qa-panel');
+      panel.id = panelId;
+      panel.hidden = !isOpen;
+      panel.appendChild(createAnswerBlocks(item));
+
+      const panelActions = el('div', 'qa-panel-actions');
+      if (item.typeId) {
+        const cardBtn = createActionButton('button', 'btn btn-secondary', 'card', 'Xem thẻ cảnh báo');
+        cardBtn.type = 'button';
+        cardBtn.addEventListener('click', () => scrollToTypeCard(item.typeId));
+        panelActions.appendChild(cardBtn);
+      }
+      const hotLink = createActionButton('a', 'btn btn-danger', 'phone', 'Đường dây nóng');
+      hotLink.href = '#sec-hotline';
+      panelActions.appendChild(hotLink);
+      panel.appendChild(panelActions);
+
+      trigger.addEventListener('click', () => {
+        const nextOpen = !openIds.has(item.id);
+        if (nextOpen) {
+          openIds.add(item.id);
+        } else {
+          openIds.delete(item.id);
+        }
+        trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        panel.hidden = !nextOpen;
+        card.classList.toggle('is-open', nextOpen);
+      });
+
+      card.appendChild(trigger);
+      card.appendChild(panel);
+      listEl.appendChild(card);
+    }
+
+    moreWrap.replaceChildren();
+    const remaining = filtered.length - shown.length;
+    if (remaining > 0) {
+      moreWrap.hidden = false;
+      const moreBtn = el('button', 'btn btn-secondary qa-more-btn', `Xem thêm câu hỏi (còn ${remaining} câu)`);
+      moreBtn.type = 'button';
+      moreBtn.addEventListener('click', () => {
+        visibleCount += 8;
+        renderList();
+      });
+      moreWrap.appendChild(moreBtn);
+    } else {
+      moreWrap.hidden = true;
+    }
+  };
+
+  tabRow.replaceChildren();
+  for (const tab of tabs) {
+    const btn = el('button', 'qa-tab-btn', tab.label);
+    btn.type = 'button';
+    btn.dataset.tab = tab.id;
+    btn.setAttribute('aria-pressed', tab.id === activeTab ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      activeTab = tab.id;
+      visibleCount = 6;
+      for (const b of tabRow.querySelectorAll('.qa-tab-btn')) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      }
+      renderList();
+    });
+    tabRow.appendChild(btn);
+  }
+
+  renderList();
 }
 
 function renderTypes(types) {
@@ -198,81 +656,123 @@ function setupHotlineAndInbox(cfg) {
   }
 }
 
-function spawnConfetti(anchor) {
+function countGraphemes(text) {
+  const cleaned = cleanName(text);
+  if (!cleaned) return 0;
+  const segmenter = new Intl.Segmenter('vi', { granularity: 'grapheme' });
+  return [...segmenter.segment(cleaned)].length;
+}
+
+function spawnSparkles(anchor) {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
   }
   const rect = anchor.getBoundingClientRect();
   const originX = rect.left + rect.width / 2;
   const originY = rect.top + rect.height / 2;
-  const palette = ['#2563EB', '#10B981', '#FACC15', '#EC4899', '#7C3AED', '#F97316'];
+  const palette = ['#1D4ED8', '#0EA5E9', '#10B981', '#F59E0B', '#E11D48'];
 
   const layer = document.createElement('div');
-  layer.className = 'confetti-layer';
+  layer.className = 'sparkle-layer';
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
 
-  for (let i = 0; i < 24; i++) {
-    const piece = document.createElement('span');
-    piece.className = 'confetti-piece';
-    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
-    const dist = 60 + Math.random() * 110;
-    piece.style.left = `${originX}px`;
-    piece.style.top = `${originY}px`;
-    piece.style.backgroundColor = palette[i % palette.length];
-    piece.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-    piece.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
-    piece.style.setProperty('--rot', `${Math.round(Math.random() * 540 - 270)}deg`);
-    layer.appendChild(piece);
+  for (let i = 0; i < 14; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'sparkle-dot';
+    const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+    const dist = 46 + Math.random() * 72;
+    dot.style.left = `${originX}px`;
+    dot.style.top = `${originY}px`;
+    dot.style.backgroundColor = palette[i % palette.length];
+    dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    dot.style.setProperty('--dy', `${Math.sin(angle) * dist - 28}px`);
+    dot.style.setProperty('--rot', `${Math.round(Math.random() * 360 - 180)}deg`);
+    layer.appendChild(dot);
   }
-  setTimeout(() => layer.remove(), 950);
+  setTimeout(() => layer.remove(), 760);
 }
 
-function setupRevealObserver() {
-  const targets = document.querySelectorAll('.section-card, .type-card');
-  if (
-    typeof IntersectionObserver !== 'function' ||
-    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  ) {
-    for (const t of targets) t.classList.add('is-visible');
-    return;
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
-  );
-  for (const t of targets) {
-    t.classList.add('reveal');
-    observer.observe(t);
-  }
-}
+const CARD_ARTWORKS = {
+  'ban-than': './assets/cards/ban-than.jpg',
+  'ngon-duoc': './assets/cards/ngon-duoc.jpg',
+  'la-chan': './assets/cards/la-chan.jpg'
+};
 
 function setupCardBuilder() {
   const fromInput = document.getElementById('from-name');
   const toInput = document.getElementById('to-name');
+  const fromCount = document.getElementById('from-count');
+  const toCount = document.getElementById('to-count');
   const canvas = document.getElementById('card-canvas');
+  const stage = document.getElementById('card-stage');
   const shareBtn = document.getElementById('share-card-btn');
+  const shareStatus = document.getElementById('card-share-status');
   const themeBtns = document.querySelectorAll('.theme-btn');
+  const artBtns = document.querySelectorAll('.art-btn');
+  const photoInput = document.getElementById('card-photo-input');
+  const photoClearBtn = document.getElementById('card-photo-clear');
 
   let activeTheme = 'wave';
+  let activeArtKey = 'ban-than';
+  let artLockedByUser = false;
+  let customPhotoImg = null;
+  let customPhotoUrl = null;
+
   const logo = new Image();
   let logoReady = false;
-  const redraw = () => {
-    const lines = cardLines(fromInput.value, toInput.value);
-    drawCard(canvas, lines, logoReady ? logo : null, activeTheme);
+
+  const artCache = new Map();
+  const artReady = new Set();
+
+  const updateCounters = () => {
+    if (fromCount) fromCount.textContent = `${countGraphemes(fromInput.value)}/30`;
+    if (toCount) toCount.textContent = `${countGraphemes(toInput.value)}/30`;
   };
+
+  const syncArtButtons = () => {
+    for (const btn of artBtns) {
+      const pressed = !customPhotoImg && btn.dataset.art === activeArtKey;
+      btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    }
+  };
+
+  const getActiveArtwork = () => {
+    if (customPhotoImg) return customPhotoImg;
+    if (activeArtKey === 'logo') return null;
+    if (artReady.has(activeArtKey)) return artCache.get(activeArtKey) || null;
+    return null;
+  };
+
+  const popCanvas = () => {
+    canvas.classList.remove('is-pop');
+    void canvas.offsetWidth;
+    canvas.classList.add('is-pop');
+  };
+
+  const redraw = () => {
+    updateCounters();
+    const lines = cardLines(fromInput.value, toInput.value);
+    drawCard(canvas, lines, logoReady ? logo : null, activeTheme, getActiveArtwork());
+  };
+
   logo.onload = () => {
     logoReady = true;
     redraw();
   };
   logo.src = './assets/logo.jpg';
+
+  for (const [key, src] of Object.entries(CARD_ARTWORKS)) {
+    const img = new Image();
+    img.onload = () => {
+      artReady.add(key);
+      if (!customPhotoImg && activeArtKey === key) redraw();
+    };
+    img.src = src;
+    artCache.set(key, img);
+  }
+
+  syncArtButtons();
   redraw();
 
   for (const btn of themeBtns) {
@@ -281,10 +781,67 @@ function setupCardBuilder() {
       for (const b of themeBtns) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       }
+      if (stage) stage.dataset.theme = activeTheme;
+      if (!customPhotoImg && !artLockedByUser) {
+        activeArtKey = CARD_THEMES[activeTheme]?.defaultArt || 'ban-than';
+        syncArtButtons();
+      }
       redraw();
-      canvas.classList.remove('is-pop');
-      void canvas.offsetWidth;
-      canvas.classList.add('is-pop');
+      popCanvas();
+    });
+  }
+
+  for (const btn of artBtns) {
+    btn.addEventListener('click', () => {
+      if (customPhotoUrl) {
+        URL.revokeObjectURL(customPhotoUrl);
+        customPhotoUrl = null;
+      }
+      customPhotoImg = null;
+      if (photoInput) photoInput.value = '';
+      if (photoClearBtn) photoClearBtn.hidden = true;
+      activeArtKey = btn.dataset.art || 'ban-than';
+      artLockedByUser = true;
+      syncArtButtons();
+      redraw();
+      popCanvas();
+    });
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      const nextUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        if (customPhotoUrl) URL.revokeObjectURL(customPhotoUrl);
+        customPhotoUrl = nextUrl;
+        customPhotoImg = img;
+        if (photoClearBtn) photoClearBtn.hidden = false;
+        syncArtButtons();
+        redraw();
+        popCanvas();
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(nextUrl);
+      };
+      img.src = nextUrl;
+    });
+  }
+
+  if (photoClearBtn) {
+    photoClearBtn.addEventListener('click', () => {
+      if (customPhotoUrl) {
+        URL.revokeObjectURL(customPhotoUrl);
+        customPhotoUrl = null;
+      }
+      customPhotoImg = null;
+      if (photoInput) photoInput.value = '';
+      photoClearBtn.hidden = true;
+      syncArtButtons();
+      redraw();
+      popCanvas();
     });
   }
 
@@ -293,7 +850,11 @@ function setupCardBuilder() {
 
   shareBtn.addEventListener('click', () => {
     redraw();
-    spawnConfetti(shareBtn);
+    spawnSparkles(shareBtn);
+    if (shareStatus) {
+      shareStatus.textContent = 'Đã tạo ảnh thiệp cam kết, bạn có thể gửi ngay cho bạn thân.';
+      shareStatus.hidden = false;
+    }
     canvas.toBlob(async (blob) => {
       if (!blob) return;
       const file = new File([blob], 'thiep-cam-ket.png', { type: 'image/png' });
@@ -322,6 +883,8 @@ function setupCardBuilder() {
 }
 
 async function init() {
+  setupCardBuilder();
+
   const [qa, types, cfg] = await Promise.all([
     fetch('./data/qa.json').then((r) => r.json()),
     fetch('./data/types.json').then((r) => r.json()),
@@ -331,25 +894,29 @@ async function init() {
   const banner = document.getElementById('preview-banner');
   banner.hidden = !computePreview(qa, types, cfg);
 
+  const typeGroupMap = new Map(types.map((t) => [t.id, t.group]));
+
   const form = document.getElementById('query-form');
   const input = document.getElementById('query-input');
+  const clearBtn = document.getElementById('query-clear-btn');
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    renderAssistant(input.value, qa);
+    renderAssistant(input.value, qa, typeGroupMap);
   });
 
   for (const chip of document.querySelectorAll('.chip-btn')) {
     chip.addEventListener('click', () => {
       input.value = chip.dataset.query || '';
-      renderAssistant(input.value, qa);
+      renderAssistant(input.value, qa, typeGroupMap);
     });
   }
 
+  setupLiveSuggest(input, clearBtn, qa, typeGroupMap);
+  setupQaLibrary(qa, typeGroupMap);
   renderTypes(types);
   setupFilters();
   setupHotlineAndInbox(cfg);
-  setupCardBuilder();
-  setupRevealObserver();
 }
 
 init();

@@ -89,12 +89,33 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         assert not has_h_scroll, "Trang bị cuộn ngang ở viewport 375px"
 
         # Kiểm tra kích thước vùng chạm >= 44px cho các điều khiển chính
-        for selector in ("nav a", ".chip-btn", ".filter-btn", "#hotline-btn", "#share-card-btn"):
+        for selector in (
+            "nav a",
+            ".chip-btn",
+            ".qa-tab-btn",
+            ".qa-trigger",
+            ".filter-btn",
+            "#hotline-btn",
+            "#share-card-btn",
+        ):
             loc = page.locator(selector).first
             box = loc.bounding_box()
             assert box is not None, f"Không tìm thấy {selector}"
             assert box["height"] >= 44, f"{selector} height={box['height']} < 44"
             assert box["width"] >= 44, f"{selector} width={box['width']} < 44"
+
+        # Kho câu hỏi – đáp theo chủ đề: lọc tab & mở accordion
+        page.locator(".qa-tab-btn[data-tab='ung-xu']").click()
+        assert page.locator(".qa-tab-btn[data-tab='ung-xu']").get_attribute("aria-pressed") == "true"
+        first_trigger = page.locator(".qa-trigger").first
+        first_trigger.click()
+        assert first_trigger.get_attribute("aria-expanded") == "true"
+        assert page.locator(".qa-item.is-open .qa-panel").first.is_visible()
+
+        # Gợi ý tức thì khi gõ và ẩn khi gửi
+        page.locator("#query-input").fill("nước vui")
+        assert page.locator("#qa-live-suggest").is_visible()
+        assert page.locator(".qa-live-item").count() >= 1
 
         # Dải băng thử nghiệm & nhãn nháp
         assert page.get_by_text("Bản thử nghiệm – nội dung đang chờ nhà trường duyệt.").is_visible()
@@ -108,6 +129,7 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         # Câu dài tự nhiên -> khớp khối "Dấu hiệu nghi vấn"
         page.locator("#query-input").fill("bạn em cho cái kẹo gấu lạ lắm có sao không")
         page.locator("#query-form button[type='submit']").click()
+        assert not page.locator("#qa-live-suggest").is_visible()
         assert page.locator("#assistant-result").get_by_text("Dấu hiệu nghi vấn", exact=True).is_visible()
         page.locator("#sec-assistant").screenshot(path=str(SCREENS_DIR / "01-tro-ly.png"))
 
