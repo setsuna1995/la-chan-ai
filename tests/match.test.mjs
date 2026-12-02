@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalize, tokenize, findAnswer, FALLBACK_TEXT } from '../site/js/match.js';
+
+const QA = [
+  {
+    id: 'keo-nguoi',
+    keywords: ['keo nguoi', 'keo dang', 'keo vui'],
+    question: 'Kẹo người hoặc kẹo đắng lạ là gì?',
+    signs: 'Viên kẹo màu sắc sặc sỡ, không nhãn mác hoặc mùi hắc lạ.',
+    action: 'Không ăn thử và báo ngay thầy cô hoặc bố mẹ.',
+    typeId: 'keo-deo',
+    reviewed: false
+  },
+  {
+    id: 'nuoc-vui-ve',
+    keywords: ['nuoc vui', 'nuoc bien', 'nuoc dau', 'nuoc xoai'],
+    question: 'Nước vui, nước xoài pha chất lạ nguy hiểm thế nào?',
+    signs: 'Gói bột hoặc chai nước đóng gói bắt mắt nhưng không rõ nguồn gốc.',
+    action: 'Từ chối ngay và cảnh báo bạn bè xung quanh.',
+    typeId: 'nuoc-vui',
+    reviewed: false
+  },
+  {
+    id: 'keo-gau',
+    keywords: ['keo gau', 'keo deo thc'],
+    question: 'Kẹo gấu, kẹo dẻo không nhãn mác có nguy cơ gì?',
+    signs: 'Kẹo dẻo hình gấu dễ gây nhầm với đồ ăn vặt thông thường.',
+    action: 'Tuyệt đối không nếm thử dù chỉ một viên.',
+    typeId: 'keo-deo',
+    reviewed: false
+  },
+  {
+    id: 'banh-ngot',
+    keywords: ['banh luoi', 'banh can sa', 'banh ngot la'],
+    question: 'Bánh lười hoặc bánh ngọt trộn cần sa nhận biết ra sao?',
+    signs: 'Bánh quy hoặc bánh bông lan có mùi hăng lạ, bao bì ghi chữ nước ngoài mập mờ.',
+    action: 'Không nhận từ người lạ và báo người lớn kiểm tra.',
+    typeId: 'banh-luoi',
+    reviewed: false
+  }
+];
+
+test('normalize bỏ dấu và đ', () => {
+  assert.equal(normalize('  Kẹo  Đắng! '), 'keo dang');
+});
+
+test('rỗng → empty', () => {
+  assert.equal(findAnswer('   ', QA).status, 'empty');
+});
+
+test('không dấu vẫn khớp', () => {
+  const res = findAnswer('keo nguoi', QA);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'keo-nguoi');
+});
+
+test('sai 1 ký tự vẫn khớp', () => {
+  const res = findAnswer('nuoc vui ve', QA);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'nuoc-vui-ve');
+});
+
+test('câu dài tự nhiên vẫn khớp theo độ phủ keyword', () => {
+  const res = findAnswer('bạn em cho cái kẹo gấu lạ lắm có sao không', QA);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'keo-gau');
+});
+
+test('khớp lưng chừng → suggest kèm tối đa 3 gợi ý', () => {
+  const res = findAnswer('bánh ngọt có vấn đề', QA);
+  assert.equal(res.status, 'suggest');
+  assert.ok(Array.isArray(res.suggestions));
+  assert.ok(res.suggestions.length >= 1 && res.suggestions.length <= 3);
+  assert.equal(res.suggestions[0].id, 'banh-ngot');
+});
+
+test('vô nghĩa → fallback với đúng FALLBACK_TEXT', () => {
+  const res = findAnswer('máy giặt', QA);
+  assert.equal(res.status, 'fallback');
+  assert.equal(
+    FALLBACK_TEXT,
+    'Mình chưa có thông tin về món này. Đừng thử. Hãy báo thầy cô/bố mẹ hoặc gọi đường dây nóng.'
+  );
+});
+
+test('tokenize lọc stop-words nhưng giữ nguyên khi toàn stop-words', () => {
+  assert.deepEqual(tokenize('bạn em cho cái kẹo gấu'), ['keo', 'gau']);
+  assert.deepEqual(tokenize('cái gì vậy'), ['cai', 'gi', 'vay']);
+});
