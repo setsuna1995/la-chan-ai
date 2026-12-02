@@ -7,18 +7,21 @@
   <style>
     :root {
       --color-primary: #1D3C8E;
+      --color-primary-deep: #142B6B;
       --color-on-primary: #FFFFFF;
       --color-accent: #F5A623;
       --color-shield: #15803D;
       --color-danger: #DC2626;
       --color-on-danger: #FFFFFF;
-      --color-bg: #F8FAFC;
+      --color-bg: #F1F5F9;
       --color-card: #FFFFFF;
       --color-border: #E2E8F0;
       --color-text: #0F172A;
       --color-muted: #475569;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(29, 60, 142, 0.10);
+      --radius-md: 14px;
+      --radius-lg: 20px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
@@ -67,7 +70,7 @@
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -78,14 +81,42 @@
       border-bottom: 2px solid var(--color-accent);
       padding: 10px 16px;
       text-align: center;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .site-header {
-      background-color: var(--color-primary);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #162E70 0%, #1D3C8E 52%, #15803D 100%);
       color: var(--color-on-primary);
-      padding: 20px 0 16px;
+      padding: 24px 0 22px;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
     }
 
     .brand-row {
@@ -95,68 +126,110 @@
     }
 
     .brand-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
       object-fit: cover;
       background-color: #FFFFFF;
-      border: 2px solid #FFFFFF;
+      border: 2px solid #FDE047;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
       flex-shrink: 0;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.35rem;
-      line-height: 1.25;
-      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.22;
+      font-weight: 800;
     }
 
     .brand-subtitle {
       margin: 4px 0 0;
-      font-size: 0.92rem;
-      opacity: 0.95;
+      font-size: 0.95rem;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .stat-tile {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      color: #E2E8F0;
+      margin-top: 2px;
     }
 
     .top-nav {
       background-color: var(--color-card);
       border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-list {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 8px 0;
+      padding: 10px 0;
     }
 
     .nav-link {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
+      gap: 4px;
+      min-height: 52px;
       min-width: 44px;
-      padding: 6px 8px;
+      padding: 8px 6px;
       text-align: center;
       text-decoration: none;
       color: var(--color-primary);
-      font-weight: 600;
-      font-size: 0.875rem;
-      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 12px;
       border: 1px solid var(--color-border);
-      background-color: var(--color-bg);
-      transition: background-color 160ms ease, border-color 160ms ease;
+      background-color: #F8FAFC;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .nav-link:hover {
       background-color: #EEF2FF;
       border-color: var(--color-primary);
+      transform: translateY(-2px);
     }
 
     main {
-      padding: 20px 0 40px;
+      padding: 20px 0 44px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .section-card {
@@ -164,21 +237,41 @@
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       padding: 20px 16px;
-      scroll-margin-top: 72px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 24px;
     }
 
     .section-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EEF2FF, #DCFCE7);
+      border: 1px solid #C7D2FE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      flex-shrink: 0;
     }
 
     .section-icon {
-      width: 28px;
-      height: 28px;
-      color: var(--color-primary);
-      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
     }
 
     .section-title {
@@ -186,6 +279,20 @@
       font-size: 1.25rem;
       color: var(--color-primary);
       line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #DCFCE7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #86EFAC;
     }
 
     .section-desc {
@@ -207,16 +314,19 @@
 
     .text-input {
       width: 100%;
-      min-height: 48px;
-      padding: 10px 14px;
-      border: 2px solid var(--color-border);
+      min-height: 50px;
+      padding: 10px 16px;
+      border: 2px solid #CBD5E1;
       border-radius: var(--radius-md);
       background-color: #FFFFFF;
       color: var(--color-text);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
     .text-input:focus {
       border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(29, 60, 142, 0.14);
+      outline: none;
     }
 
     .btn {
@@ -226,35 +336,39 @@
       gap: 8px;
       min-height: 48px;
       min-width: 44px;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: var(--radius-md);
       border: 2px solid transparent;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 160ms ease, opacity 160ms ease;
+      transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
     }
 
     .btn-primary {
-      background-color: var(--color-primary);
+      background: linear-gradient(135deg, var(--color-primary), #254EDB);
       color: var(--color-on-primary);
+      box-shadow: 0 6px 14px rgba(29, 60, 142, 0.22);
     }
 
     .btn-primary:hover {
-      background-color: #162E70;
+      background: linear-gradient(135deg, #162E70, var(--color-primary));
+      transform: translateY(-1px);
     }
 
     .btn-danger {
-      background-color: var(--color-danger);
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
       color: var(--color-on-danger);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
     }
 
     .btn-danger:hover {
-      background-color: #B91C1C;
+      background: #991B1B;
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
-      background-color: var(--color-bg);
+      background-color: #F8FAFC;
       color: var(--color-primary);
       border-color: var(--color-primary);
     }
@@ -264,10 +378,12 @@
     }
 
     .btn[aria-disabled="true"] {
-      background-color: #E2E8F0;
+      background: #E2E8F0;
       color: var(--color-muted);
       border-color: #CBD5E1;
+      box-shadow: none;
       cursor: not-allowed;
+      transform: none;
     }
 
     .chip-row, .filter-row {
@@ -282,31 +398,33 @@
       min-width: 44px;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-bg);
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
       color: var(--color-text);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: background-color 160ms ease, border-color 160ms ease;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
     }
 
     .chip-btn:hover, .filter-btn:hover {
       border-color: var(--color-primary);
       background-color: #EEF2FF;
+      transform: translateY(-1px);
     }
 
     .filter-btn[aria-pressed="true"] {
       background-color: var(--color-primary);
       color: var(--color-on-primary);
       border-color: var(--color-primary);
+      box-shadow: 0 4px 10px rgba(29, 60, 142, 0.22);
     }
 
     .hint-box {
       margin-top: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       border-radius: var(--radius-md);
-      background-color: var(--color-bg);
+      background-color: #F8FAFC;
       border: 1px dashed #94A3B8;
       color: var(--color-muted);
     }
@@ -316,7 +434,8 @@
       padding: 16px;
       border-radius: var(--radius-md);
       border: 2px solid var(--color-primary);
-      background-color: #F8FAFF;
+      background-color: #FFFFFF;
+      box-shadow: var(--shadow-md);
     }
 
     .answer-box.is-fallback {
@@ -328,15 +447,30 @@
       margin: 0 0 12px;
       font-size: 1.08rem;
       color: var(--color-primary);
+      font-weight: 800;
     }
 
     .answer-block {
       margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: #F8FAFC;
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .answer-block.is-signs {
+      background-color: #FFFBEB;
+      border-left-color: #D97706;
+    }
+
+    .answer-block.is-action {
+      background-color: #F0FDF4;
+      border-left-color: var(--color-shield);
     }
 
     .answer-label {
       display: block;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 4px;
       color: var(--color-text);
     }
@@ -364,7 +498,7 @@
       border: 1px solid var(--color-primary);
       background-color: #FFFFFF;
       color: var(--color-primary);
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -383,14 +517,25 @@
 
     .type-card {
       border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-primary);
       border-radius: var(--radius-md);
       padding: 16px;
       background-color: var(--color-card);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      scroll-margin-top: 76px;
+      scroll-margin-top: 24px;
+      transition: transform 180ms ease, box-shadow 180ms ease;
     }
+
+    .type-card[data-group="do-uong"] { border-top-color: #0284C7; }
+    .type-card[data-group="banh-keo"] { border-top-color: #D97706; }
+    .type-card[data-group="thuoc-la"] { border-top-color: #7C3AED; }
+    .type-card[data-group="thao-moc"] { border-top-color: #15803D; }
+    .type-card[data-group="tem-giay"] { border-top-color: #DB2777; }
+    .type-card[data-group="thuoc-vien"] { border-top-color: #DC2626; }
+    .type-card[data-group="bot"] { border-top-color: #0F766E; }
 
     .type-card[hidden] {
       display: none;
@@ -399,6 +544,7 @@
     .type-card.is-highlighted {
       border: 2px solid var(--color-primary);
       background-color: #F8FAFF;
+      box-shadow: var(--shadow-md);
     }
 
     .type-head {
@@ -408,19 +554,24 @@
     }
 
     .type-icon {
-      width: 44px;
-      height: 44px;
-      padding: 8px;
-      border-radius: 10px;
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
+      width: 46px;
+      height: 46px;
+      padding: 9px;
+      border-radius: 12px;
+      background-color: #EEF2FF;
+      border: 1px solid #C7D2FE;
       flex-shrink: 0;
     }
+
+    .type-card[data-group="thao-moc"] .type-icon { background-color: #DCFCE7; border-color: #BBF7D0; }
+    .type-card[data-group="banh-keo"] .type-icon { background-color: #FEF3C7; border-color: #FDE68A; }
+    .type-card[data-group="tem-giay"] .type-icon { background-color: #FCE7F3; border-color: #FBCFE8; }
+    .type-card[data-group="thuoc-vien"] .type-icon { background-color: #FEE2E2; border-color: #FECACA; }
 
     .type-photo {
       width: 56px;
       height: 56px;
-      border-radius: 10px;
+      border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--color-border);
       flex-shrink: 0;
@@ -430,6 +581,7 @@
       margin: 0;
       font-size: 1.05rem;
       color: var(--color-text);
+      font-weight: 800;
     }
 
     .draft-badge {
@@ -481,7 +633,7 @@
     }
 
     .field-label {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--color-text);
     }
 
@@ -489,16 +641,22 @@
       width: 100%;
       max-width: 360px;
       margin: 0 auto;
-      border: 1px solid var(--color-border);
+      border: 2px solid var(--color-primary);
       border-radius: var(--radius-md);
       overflow: hidden;
       background-color: var(--color-bg);
+      box-shadow: var(--shadow-md);
     }
 
     #card-canvas {
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    .hotline-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 100%);
+      border-color: #FECACA;
     }
 
     .hotline-panel {
@@ -510,7 +668,7 @@
     .site-footer {
       border-top: 1px solid var(--color-border);
       background-color: var(--color-card);
-      padding: 20px 16px 28px;
+      padding: 22px 16px 30px;
       text-align: center;
       color: var(--color-muted);
       font-size: 0.92rem;
@@ -527,12 +685,37 @@
   </div>
 
   <header class="site-header">
-    <div class="container">
+    <svg class="hero-pattern" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="720" cy="40" r="140" fill="#FFFFFF"/>
+      <circle cx="80" cy="280" r="110" fill="#FDE047"/>
+      <polygon points="400,20 460,120 340,120" fill="#FFFFFF"/>
+    </svg>
+    <div class="container hero-inner">
+      <div class="hero-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+        <span>NGỌN ĐUỐC TUỔI TRẺ · LÁ CHẮN XANH</span>
+      </div>
       <div class="brand-row">
-        <img class="brand-logo" src="./assets/logo.jpg" alt="Logo Trường Trung học phổ thông Lương Thế Vinh" width="56" height="56">
+        <img class="brand-logo" src="./assets/logo.jpg" alt="Logo Trường Trung học phổ thông Lương Thế Vinh" width="64" height="64">
         <div>
           <h1 class="brand-title">Lá chắn trí tuệ nhân tạo – Đồng hành cùng học sinh</h1>
           <p class="brand-subtitle">Trường Trung học phổ thông Lương Thế Vinh (LTV)</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <span class="stat-num">17 loại</span>
+          <span class="stat-label">Núp bóng cần tránh</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-num">64 tình huống</span>
+          <span class="stat-label">Tra cứu tức thì</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-num">100% riêng tư</span>
+          <span class="stat-label">Không gửi dữ liệu</span>
         </div>
       </div>
     </div>
@@ -541,10 +724,22 @@
   <nav class="top-nav" aria-label="Điều hướng chính">
     <div class="container">
       <div class="nav-list">
-        <a class="nav-link" href="#sec-assistant">Hỏi trợ lý</a>
-        <a class="nav-link" href="#sec-types">17 loại</a>
-        <a class="nav-link" href="#sec-card">Thiệp</a>
-        <a class="nav-link" href="#sec-hotline">Đường dây nóng</a>
+        <a class="nav-link" href="#sec-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Hỏi trợ lý</span>
+        </a>
+        <a class="nav-link" href="#sec-types">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>17 loại</span>
+        </a>
+        <a class="nav-link" href="#sec-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Thiệp</span>
+        </a>
+        <a class="nav-link" href="#sec-hotline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Đường dây nóng</span>
+        </a>
       </div>
     </div>
   </nav>
@@ -552,18 +747,23 @@
   <main class="container">
     <section id="sec-assistant" class="section-card" aria-labelledby="title-assistant">
       <div class="section-head">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-        <h2 id="title-assistant" class="section-title">Trợ lý cảnh báo ma túy núp bóng</h2>
+        <div class="section-title-wrap">
+          <span class="section-icon-box" aria-hidden="true">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <h2 id="title-assistant" class="section-title">Trợ lý cảnh báo ma túy núp bóng</h2>
+        </div>
+        <span class="status-pill">Tra cứu tức thì trên máy</span>
       </div>
       <p class="section-desc">
         Bạn gõ tên món đồ lạ hoặc tình huống đang gặp, hệ thống tra cứu ngay trên máy và không gửi câu hỏi đi đâu cả.
       </p>
 
       <form id="query-form" class="search-form" novalidate>
-        <label class="sr-only" for="query-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+        <label for="query-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
           Nhập tên món đồ hoặc câu hỏi
         </label>
         <input id="query-input" class="text-input" type="search" placeholder="Ví dụ: kẹo gấu, nước vui, pod chill, bị bạn rủ..." autocomplete="off">
@@ -587,13 +787,17 @@
 
     <section id="sec-types" class="section-card" aria-labelledby="title-types">
       <div class="section-head">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1"/>
-          <rect x="14" y="3" width="7" height="7" rx="1"/>
-          <rect x="3" y="14" width="7" height="7" rx="1"/>
-          <rect x="14" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <h2 id="title-types" class="section-title">17 loại núp bóng cần nhận diện</h2>
+        <div class="section-title-wrap">
+          <span class="section-icon-box" aria-hidden="true">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </span>
+          <h2 id="title-types" class="section-title">17 loại núp bóng cần nhận diện</h2>
+        </div>
       </div>
       <p class="section-desc">
         Lọc theo nhóm để xem hình thức ngụy trang, dấu hiệu nhận biết, tác hại và nguồn cảnh báo chính thống.
@@ -615,10 +819,14 @@
 
     <section id="sec-card" class="section-card" aria-labelledby="title-card">
       <div class="section-head">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-        </svg>
-        <h2 id="title-card" class="section-title">Gửi thiệp cam kết cho bạn thân</h2>
+        <div class="section-title-wrap">
+          <span class="section-icon-box" aria-hidden="true">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </span>
+          <h2 id="title-card" class="section-title">Gửi thiệp cam kết cho bạn thân</h2>
+        </div>
       </div>
       <p class="section-desc">
         Tạo nhanh một tấm thiệp ngay trên điện thoại của bạn để gửi lời nhắc bảo vệ nhau qua Zalo hoặc Messenger.
@@ -643,12 +851,16 @@
       </div>
     </section>
 
-    <section id="sec-hotline" class="section-card" aria-labelledby="title-hotline">
+    <section id="sec-hotline" class="section-card hotline-card" aria-labelledby="title-hotline">
       <div class="section-head">
-        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        <h2 id="title-hotline" class="section-title">Một chạm gọi đường dây nóng</h2>
+        <div class="section-title-wrap">
+          <span class="section-icon-box" aria-hidden="true">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <h2 id="title-hotline" class="section-title">Một chạm gọi đường dây nóng</h2>
+        </div>
       </div>
       <p class="section-desc">
         Nếu bạn thấy dấu hiệu bất thường hoặc đang gặp áp lực từ bạn bè, hãy kết nối ngay với thầy cô và người lớn tin cậy.

@@ -372,14 +372,165 @@ def make_qr(
     }
 
 
+def _build_controlnet_svg(
+    url: str,
+    art_bg_path: str,
+    logo_path: str,
+    primary: str = "#0B1E4F",
+    accent: str = "#B91C1C",
+    shield: str = "#15803D",
+) -> tuple[str, float]:
+    qr = segno.make(url, error="h")
+    matrix = qr.matrix
+    n = len(matrix)
+    qz = 4
+    total = n + 2 * qz
+
+    logo_side = max(7, int(math.floor(n * 0.36)))
+    if (n - logo_side) % 2 != 0:
+        logo_side -= 1
+    logo_ratio = (logo_side * logo_side) / (n * n)
+
+    pad_modules = 0.65
+    clear_start = (n - logo_side) / 2.0 - pad_modules
+    clear_end = (n + logo_side) / 2.0 + pad_modules
+
+    art_bytes = Path(art_bg_path).read_bytes()
+    art_b64 = base64.b64encode(art_bytes).decode("ascii")
+    art_suffix = Path(art_bg_path).suffix.lower().lstrip(".")
+    art_mime = "image/jpeg" if art_suffix in {"jpg", "jpeg"} else "image/png"
+
+    logo_bytes = Path(logo_path).read_bytes()
+    logo_b64 = base64.b64encode(logo_bytes).decode("ascii")
+    logo_suffix = Path(logo_path).suffix.lower().lstrip(".")
+    logo_mime = "image/png" if logo_suffix == "png" else "image/jpeg"
+
+    cx_mid = total / 2.0
+    cy_mid = total / 2.0
+    half_box = logo_side / 2.0
+
+    svg_parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" width="1000" height="1000">',
+        f'<rect width="{total}" height="{total}" fill="#FFFFFF"/>',
+        f'<clipPath id="cn-matrix-clip"><rect x="{qz}" y="{qz}" width="{n}" height="{n}" rx="1.2"/></clipPath>',
+        f'<image href="data:{art_mime};base64,{art_b64}" x="{qz}" y="{qz}" width="{n}" height="{n}" '
+        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#cn-matrix-clip)"/>',
+    ]
+
+    # Viền trắng mảnh tách 3 ô định vị khỏi nền tranh AI
+    for fr, fc in ((0, 0), (0, n - 7), (n - 7, 0)):
+        x = fc + qz
+        y = fr + qz
+        svg_parts.append(
+            f'<rect x="{x - 0.5}" y="{y - 0.5}" width="8" height="8" rx="2.1" fill="#FFFFFF" fill-opacity="0.92"/>'
+        )
+        svg_parts.append(
+            f'<rect x="{x}" y="{y}" width="7" height="7" rx="1.7" fill="{primary}"/>'
+        )
+        svg_parts.append(
+            f'<rect x="{x + 1}" y="{y + 1}" width="5" height="5" rx="1.1" fill="#FFFFFF"/>'
+        )
+        svg_parts.append(
+            f'<rect x="{x + 2}" y="{y + 2}" width="3" height="3" rx="0.8" fill="{accent}"/>'
+        )
+
+    # Lõi module tương phản (kích thước 60% module) giữ nổi bật tranh AI ở vùng viền xung quanh
+    core_r = 0.30
+    for r in range(n):
+        for c in range(n):
+            if _in_finder(r, c, n):
+                continue
+            if clear_start <= r <= clear_end and clear_start <= c <= clear_end:
+                continue
+            cx = c + qz + 0.5
+            cy = r + qz + 0.5
+            if matrix[r][c]:
+                svg_parts.append(
+                    f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{core_r}" fill="{primary}"/>'
+                )
+            else:
+                svg_parts.append(
+                    f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{core_r - 0.01:.2f}" fill="#FFFFFF" fill-opacity="0.93"/>'
+                )
+
+    # Huy hiệu lá chắn xanh + logo trường ở trung tâm (nhận ánh sáng từ ngọn đuốc phía sau)
+    shield_top = cy_mid - half_box
+    shield_bot = cy_mid + half_box
+    shield_left = cx_mid - half_box
+    shield_right = cx_mid + half_box
+    shield_mid_y = cy_mid + half_box * 0.25
+
+    svg_parts.append(
+        f'<path d="M {cx_mid:.2f} {shield_top:.2f} '
+        f'L {shield_right - 0.15:.2f} {shield_top + 1.15:.2f} '
+        f'L {shield_right - 0.15:.2f} {shield_mid_y:.2f} '
+        f'Q {shield_right - 0.15:.2f} {shield_bot - 1.0:.2f} {cx_mid:.2f} {shield_bot:.2f} '
+        f'Q {shield_left + 0.15:.2f} {shield_bot - 1.0:.2f} {shield_left + 0.15:.2f} {shield_mid_y:.2f} '
+        f'L {shield_left + 0.15:.2f} {shield_top + 1.15:.2f} Z" '
+        f'fill="#FFFFFF" fill-opacity="0.96" stroke="{shield}" stroke-width="0.46" stroke-linejoin="round"/>'
+    )
+    img_w = logo_side * 0.72
+    img_h = logo_side * 0.72
+    svg_parts.append(
+        f'<image href="data:{logo_mime};base64,{logo_b64}" '
+        f'x="{cx_mid - img_w / 2.0:.2f}" y="{cy_mid - img_h / 2.0 + 0.15:.2f}" '
+        f'width="{img_w:.2f}" height="{img_h:.2f}" preserveAspectRatio="xMidYMid meet"/>'
+    )
+    svg_parts.append("</svg>")
+
+    return "\n".join(svg_parts), round(logo_ratio, 4)
+
+
+def make_controlnet_style_qr(
+    url: str,
+    art_bg_path: str,
+    logo_path: str,
+    out_dir: str,
+    primary: str = "#0B1E4F",
+    accent: str = "#B91C1C",
+    shield: str = "#15803D",
+) -> dict[str, object]:
+    """Tạo mã QR nghệ thuật phong cách ControlNet kết hợp tranh minh họa AI và lõi quét độ bền cao."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    svg_content, logo_ratio = _build_controlnet_svg(
+        url, art_bg_path, logo_path, primary=primary, accent=accent, shield=shield
+    )
+    svg_path = out / "qr-ltv-controlnet.svg"
+    png_path = out / "qr-ltv-controlnet.png"
+    poster_path = out / "qr-ltv-controlnet-poster.png"
+
+    svg_path.write_text(svg_content, encoding="utf-8")
+    _render_outputs_with_playwright(svg_content, png_path, poster_path, "#1D3C8E", shield)
+
+    return {
+        "svg": str(svg_path),
+        "png": str(png_path),
+        "poster": str(poster_path),
+        "logo_ratio": logo_ratio,
+    }
+
+
 def main() -> None:
     cfg = json.loads((ROOT / "site" / "data" / "config.json").read_text(encoding="utf-8"))
     target_url = os.environ.get("SITE_URL") or cfg["siteUrl"]
+    logo_path = str(ROOT / "site" / "assets" / "logo.jpg")
+    out_dir = str(ROOT / "qr" / "out")
+
     result = make_qr(
         url=target_url,
-        logo_path=str(ROOT / "site" / "assets" / "logo.jpg"),
-        out_dir=str(ROOT / "qr" / "out"),
+        logo_path=logo_path,
+        out_dir=out_dir,
     )
+    art_bg = ROOT / "qr" / "assets" / "art-bg.png"
+    if art_bg.exists():
+        result["controlnet"] = make_controlnet_style_qr(
+            url=target_url,
+            art_bg_path=str(art_bg),
+            logo_path=logo_path,
+            out_dir=out_dir,
+        )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

@@ -45,12 +45,12 @@ function renderAssistant(query, qa) {
     const box = el('div', 'answer-box');
     box.appendChild(el('h3', 'answer-question', res.item.question));
 
-    const signsWrap = el('div', 'answer-block');
+    const signsWrap = el('div', 'answer-block is-signs');
     signsWrap.appendChild(el('span', 'answer-label', 'Dấu hiệu nghi vấn'));
     signsWrap.appendChild(el('span', null, res.item.signs));
     box.appendChild(signsWrap);
 
-    const actionWrap = el('div', 'answer-block');
+    const actionWrap = el('div', 'answer-block is-action');
     actionWrap.appendChild(el('span', 'answer-label', 'Việc nên làm'));
     actionWrap.appendChild(el('span', null, res.item.action));
     box.appendChild(actionWrap);

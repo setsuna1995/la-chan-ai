@@ -87,22 +87,49 @@ export function drawCard(canvas, lines, logo = null) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Nền ngoài nhẹ nhàng
-  ctx.fillStyle = COLORS.bg;
+  // Nền ngoài rực rỡ (gradient xanh dương -> xanh lá chắn, an toàn với mock test)
+  if (typeof ctx.createLinearGradient === 'function') {
+    const bgGrad = ctx.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
+    bgGrad.addColorStop(0, COLORS.primary);
+    bgGrad.addColorStop(0.55, '#143678');
+    bgGrad.addColorStop(1, COLORS.shield);
+    ctx.fillStyle = bgGrad;
+  } else {
+    ctx.fillStyle = COLORS.primary;
+  }
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
-  // Thẻ trắng trung tâm với viền Flat sắc nét
-  const pad = 48;
-  drawRoundedRect(ctx, pad, pad, CARD_WIDTH - pad * 2, CARD_HEIGHT - pad * 2, 32);
+  // Vòng sáng trang trí nhẹ phía góc
+  ctx.save();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  ctx.beginPath();
+  ctx.arc(CARD_WIDTH - 90, 120, 220, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(90, CARD_HEIGHT - 120, 260, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Thẻ trắng nổi trung tâm
+  const pad = 54;
+  drawRoundedRect(ctx, pad, pad, CARD_WIDTH - pad * 2, CARD_HEIGHT - pad * 2, 36);
   ctx.fillStyle = COLORS.card;
   ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = COLORS.primary;
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = COLORS.accent;
   ctx.stroke();
 
-  // Dải nhấn trên cùng
-  drawRoundedRect(ctx, pad + 24, pad + 24, CARD_WIDTH - (pad + 24) * 2, 18, 9);
-  ctx.fillStyle = COLORS.accent;
+  // Dải nhấn ngọn đuốc trên cùng
+  if (typeof ctx.createLinearGradient === 'function') {
+    const topGrad = ctx.createLinearGradient(pad + 28, 0, CARD_WIDTH - pad - 28, 0);
+    topGrad.addColorStop(0, '#DC2626');
+    topGrad.addColorStop(0.5, COLORS.accent);
+    topGrad.addColorStop(1, COLORS.shield);
+    ctx.fillStyle = topGrad;
+  } else {
+    ctx.fillStyle = COLORS.accent;
+  }
+  drawRoundedRect(ctx, pad + 28, pad + 28, CARD_WIDTH - (pad + 28) * 2, 18, 9);
   ctx.fill();
 
   // Logo trường ở phần đầu thiệp

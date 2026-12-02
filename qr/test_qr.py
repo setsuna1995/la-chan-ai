@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 import zxingcpp
 
-from make_qr import make_qr
+from make_qr import make_controlnet_style_qr, make_qr
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGO = ROOT / "site" / "assets" / "logo.jpg"
@@ -103,3 +103,44 @@ def test_qr_generation_and_robustness(tmp_path: Path) -> None:
         stitched.paste(tile, (x_offsets[col], 0 if row == 0 else tiles[0].height))
     assert stitched.size == (4000, 4000)
     assert _decode_first(stitched) == TEST_URL
+
+
+def test_controlnet_style_qr_robustness(tmp_path: Path) -> None:
+    art_bg = ROOT / "qr" / "assets" / "art-bg.png"
+    assert art_bg.exists(), "Thiếu ảnh nền AI qr/assets/art-bg.png"
+
+    out_dir = tmp_path / "out_cn"
+    res = make_controlnet_style_qr(TEST_URL, str(art_bg), str(LOGO), str(out_dir))
+
+    cn_png = Path(res["png"])
+    cn_poster = Path(res["poster"])
+    assert cn_png.exists()
+    assert cn_poster.exists()
+    assert res["logo_ratio"] <= 0.20
+
+    img = Image.open(cn_png).convert("RGB")
+    assert img.size == (4000, 4000)
+    assert _decode_first(img) == TEST_URL
+
+    small = img.resize((300, 300), Image.Resampling.LANCZOS)
+    assert _decode_first(small) == TEST_URL
+
+    blurred = img.resize((1000, 1000), Image.Resampling.LANCZOS).filter(
+        ImageFilter.GaussianBlur(radius=3)
+    )
+    assert _decode_first(blurred) == TEST_URL
+
+    base = img.resize((1000, 1000), Image.Resampling.LANCZOS)
+    src = [(0.0, 0.0), (1000.0, 0.0), (1000.0, 1000.0), (0.0, 1000.0)]
+    dst = [(110.0, 80.0), (890.0, 110.0), (960.0, 940.0), (40.0, 910.0)]
+    skewed = base.transform(
+        (1000, 1000),
+        Image.Transform.PERSPECTIVE,
+        _perspective_coeffs(dst, src),
+        fillcolor=(255, 255, 255),
+    )
+    assert _decode_first(skewed) == TEST_URL
+
+    poster_img = Image.open(cn_poster).convert("RGB")
+    assert poster_img.size == (2400, 3000)
+    assert _decode_first(poster_img) == TEST_URL
