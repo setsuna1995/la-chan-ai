@@ -55,7 +55,7 @@
     "category": "nhan-dien",
     "keywords": ["co my", "tobaco", "can sa tong hop", "k2", "spice", "thao moc hut"],
     "question": "Cỏ Mỹ, K2 hay cần sa tổng hợp có gây nghiện không?",
-    "signs": "Hóa chất tổng hợp tác dụng tương tự THC phun tẩm lên thảo mộc khô đóng túi zip rực rỡ; khi đốt có mùi hắc hóa chất.",
+    "signs": "Hóa chất tổng hợp tác dụng tương tự hoạt chất gây ảo giác (THC) phun tẩm lên thảo mộc khô đóng túi zip rực rỡ; khi đốt có mùi hắc hóa chất.",
     "action": "Cần sa tổng hợp gây hoang tưởng, ảo giác, co giật và có thể dẫn tới tử vong. Bạn tuyệt đối không hút thử dù chỉ một hơi và báo người lớn khi phát hiện.",
     "reviewed": true
   },
@@ -394,9 +394,9 @@
     "typeId": "cay-can-sa",
     "category": "nhan-dien",
     "keywords": ["can sa", "tai ma", "bo can", "hut bo", "thc", "cay gai dau"],
-    "question": "Cây cần sa và các sản phẩm chứa THC ảnh hưởng thế nào đến hệ thần kinh?",
+    "question": "Cây cần sa và các sản phẩm chứa hoạt chất gây ảo giác (THC) ảnh hưởng thế nào đến hệ thần kinh?",
     "signs": "Cây lá xẻ thùy chân vịt, điếu cuốn tay có mùi khét đặc trưng hoặc tinh dầu vàng sánh đựng trong ống hút điện tử.",
-    "action": "Hoạt chất gây ảo giác THC trong cần sa tác động lên hệ thần kinh trung ương, làm suy giảm trí nhớ và dễ gây nghiện. Bạn hãy nói không tuyệt đối.",
+    "action": "Hoạt chất gây ảo giác (THC) trong cần sa tác động lên hệ thần kinh trung ương, làm suy giảm trí nhớ và dễ gây nghiện. Bạn hãy nói không tuyệt đối.",
     "reviewed": true
   },
   {
@@ -414,7 +414,7 @@
     "typeId": "mdma",
     "category": "nhan-dien",
     "keywords": ["thuoc lac", "vien keo", "keo dong tien", "keo vuong mien", "ecstasy", "mdma"],
-    "question": "Thuốc lắc (MDMA / Ecstasy) có đặc điểm nhận diện và tác hại gì?",
+    "question": "Thuốc lắc (MDMA), còn gọi là Ecstasy, có đặc điểm nhận diện và tác hại gì?",
     "signs": "Viên nén nhiều màu, viên nang hoặc bột trắng/màu; khi dùng kích thích người sử dụng nhảy múa, lắc điên cuồng.",
     "action": "Đây là ma túy tổng hợp kích thích thần kinh độc hại, có thể gây tăng thân nhiệt đột ngột và rối loạn nhịp tim. Bạn không bao giờ nuốt thử viên nén lạ.",
     "reviewed": true
@@ -643,7 +643,7 @@
     "keywords": ["so dien thoai khan cap", "goi ai khi can", "can giup do ngay", "so hotline", "0769040404", "hop thu"],
     "question": "Khi cần hỗ trợ gấp hoặc tố giác tội phạm ma túy thì liên hệ kênh nào?",
     "signs": "Bạn đang gặp tình huống bị ép buộc, phát hiện đồ nghi vấn hoặc có người gặp triệu chứng ngộ độc cấp.",
-    "action": "Bạn gọi ngay đường dây nóng C04 (0769.04.04.04, trực 24/7 qua thoại/Zalo/SMS), gửi email tiepnhantogiactoipham@mps.gov.vn, báo thầy cô, bố mẹ hoặc gọi 113, 115.",
+    "action": "Bạn gọi ngay đường dây nóng C04 (0769.04.04.04, trực 24/7 qua điện thoại, Zalo hoặc tin nhắn), gửi thư về hộp thư tố giác ở mục Đường dây nóng, báo thầy cô, bố mẹ hoặc gọi 113, 115.",
     "reviewed": true
   },
   {
@@ -796,7 +796,7 @@
     "category": "phap-luat",
     "keywords": ["luat phong chong ma tuy 2025", "quoc hoi ban hanh", "hanh vi bi cam", "11 nhom hanh vi"],
     "question": "Luật Phòng, chống ma túy mới nhất được ban hành năm nào và quy định mấy nhóm hành vi bị cấm?",
-    "signs": "Luật Phòng, chống ma túy lần đầu ban hành năm 2000, sửa đổi năm 2008, 2021 và mới nhất được Quốc hội khóa XV thông qua ngày 10/12/2025.",
+    "signs": "Luật Phòng, chống ma túy lần đầu ban hành năm 2000, sửa đổi năm 2008, 2021 và mới nhất được Quốc hội khóa XV thông qua ngày 10 tháng 12 năm 2025.",
     "action": "Theo Điều 5 Luật Phòng, chống ma túy năm 2025 có 11 nhóm hành vi bị nghiêm cấm. Bạn cần nắm rõ để tránh vi phạm dù vô tình.",
     "reviewed": true
   },
