@@ -5,7 +5,7 @@ const VALID_GROUPS = new Set([
   'nup-bong'
 ]);
 
-const BANNED_SAFETY_PHRASES = [
+export const BANNED_SAFETY_PHRASES = [
   'an toàn',
   'không chứa ma túy',
   'yên tâm sử dụng'
