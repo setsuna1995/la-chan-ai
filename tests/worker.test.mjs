@@ -37,3 +37,18 @@ test('isSafeOpener chặn số, link, cụm cấm, nhiều câu, quá dài, rỗ
     assert.equal(isSafeOpener(text), false, String(text));
   }
 });
+
+import { parsePickedIds } from '../worker/pick.js';
+
+test('parsePickedIds giữ thứ tự, chỉ nhận id ứng viên, tối đa 3, bỏ trùng', () => {
+  const allowed = ['a', 'b', 'c', 'd'];
+  assert.deepEqual(parsePickedIds('{"ids":["c","a"]}', allowed), ['c', 'a']);
+  assert.deepEqual(parsePickedIds('Kết quả: {"ids": ["b","x","b","d","a","c"]} xong', allowed), ['b', 'd', 'a']);
+  assert.deepEqual(parsePickedIds('{"ids":[]}', allowed), []);
+});
+
+test('parsePickedIds trả null khi phản hồi không dùng được', () => {
+  for (const text of ['', 'không có json', '{"ids":"a"}', '{"ids":[1,2]}', '{bad json', null]) {
+    assert.equal(parsePickedIds(text, ['a']), null, String(text));
+  }
+});
