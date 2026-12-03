@@ -35,7 +35,7 @@ Khi trang chạy ở nơi không có Worker (GitHub Pages hoặc mở trực ti�
 Toàn bộ nội dung đã được hoàn thiện theo bản chính thức (không còn dải băng hay nhãn thử nghiệm):
 
 - [x] **17 loại ma túy kèm ảnh minh họa (`site/data/types.json` và `site/assets/drugs/`):** Đầy đủ 17 loại theo Phần 6 của Bộ câu hỏi Cuộc thi Trường học không ma túy năm 2026, kèm hình ảnh trích trực tiếp từ tài liệu và đã chuyển toàn bộ sang trạng thái chính thức (`draft` đặt thành `false`).
-- [x] **Bộ câu hỏi–đáp (`site/data/qa.json`):** Tổng hợp kiến thức nhận diện, pháp luật và xử phạt hành chính, hình sự cùng 15 tình huống thực tế (`reviewed` đặt thành `true` ở tất cả 98 câu).
+- [x] **Bộ câu hỏi–đáp (`site/data/qa.json`):** Tổng hợp kiến thức nhận diện, pháp luật và xử phạt hành chính, hình sự cùng 15 tình huống thực tế, bổ sung các câu về chất mới có dẫn nguồn (`reviewed` đặt thành `true` ở tất cả 121 câu).
 - [x] **Đường dây nóng Bộ Công an (`site/data/config.json`):** Đường dây nóng 24/7 của Cục Cảnh sát điều tra tội phạm về ma túy (`0769.04.04.04`) tiếp nhận qua điện thoại, Zalo và tin nhắn (`verified` đặt thành `true`).
 - [x] **Hộp thư tố giác Bộ Công an (`site/data/config.json`):** Địa chỉ hộp thư điện tử `tiepnhantogiactoipham@mps.gov.vn` kèm nút mở ứng dụng thư và nút sao chép nhanh địa chỉ (`verified` đặt thành `true`).
 - [x] **Thiệp cam kết tải xuống:** Cho phép chọn giao diện, tranh minh họa hoặc ảnh cá nhân rồi tải xuống trực tiếp tệp ảnh thiệp cam kết.

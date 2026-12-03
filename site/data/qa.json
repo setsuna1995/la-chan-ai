@@ -925,5 +925,212 @@
     "signs": "Theo Điều 257 và 258 Bộ luật Hình sự, mọi hành vi ép buộc hay lôi kéo đều bị phạt tù.",
     "action": "Rủ rê, dụ dỗ, lôi kéo ở mức nhẹ nhất phạt tù 01–05 năm. Cưỡng bức phạt tù 02–07 năm (ép phụ nữ có thai 07–15 năm; ép người dưới 13 tuổi 15–20 năm).",
     "reviewed": true
+  },
+  {
+    "id": "kt-hau-qua-1",
+    "category": "nhan-dien",
+    "keywords": ["hau qua ma tuy", "tac hai ma tuy", "dung ma tuy bi gi", "ma tuy gay hai the nao"],
+    "question": "Sử dụng trái phép chất ma túy gây ra hậu quả gì cho bản thân?",
+    "signs": "Ma túy tác động trực tiếp lên não bộ và cơ thể người sử dụng.",
+    "action": "Hậu quả có thể là gây nghiện, suy giảm sức khỏe, rối loạn tâm thần, thậm chí tử vong. Bạn đừng thử dù chỉ một lần.",
+    "reviewed": true
+  },
+  {
+    "id": "kt-ma-tuy-tu-nhien-1",
+    "category": "nhan-dien",
+    "keywords": ["ma tuy tu nhien", "ma tuy tu cay", "cay chua ma tuy", "ma hoang", "cay anh tuc"],
+    "question": "Những loại ma túy nào có nguồn gốc tự nhiên?",
+    "signs": "Ma túy tự nhiên lấy từ các loại cây hoặc nấm có sẵn trong tự nhiên.",
+    "action": "Có thể kể: cây thuốc phiện (cây anh túc), cây côca, cây cần sa (cây gai dầu), cây ma hoàng, nấm Psilocybe (nấm thức thần) và cây lá Khát. Bạn không trồng, hái hay dùng thử các loại cây, nấm lạ.",
+    "reviewed": true
+  },
+  {
+    "id": "kt-ma-tuy-tong-hop-1",
+    "category": "nhan-dien",
+    "keywords": ["ma tuy tong hop", "ke ten ma tuy", "cac loai ma tuy", "hong phien", "amphetamine"],
+    "question": "Kể tên một số loại ma túy tổng hợp thường gặp?",
+    "signs": "Dựa theo nguồn gốc, ma túy chia thành ba nhóm: tự nhiên, bán tổng hợp và tổng hợp.",
+    "action": "Một số loại ma túy tổng hợp thường gặp là ma túy đá (Methamphetamine), thuốc lắc (Ecstasy), Ketamine và hồng phiến (Amphetamine). Bạn tránh xa mọi viên nén, bột hoặc tinh thể không rõ nguồn gốc.",
+    "reviewed": true
+  },
+  {
+    "id": "kt-tong-hop-nguy-hiem-1",
+    "category": "nhan-dien",
+    "keywords": ["ma tuy tong hop nguy hiem", "ngao da", "doc tinh cao", "tong hop hay tu nhien"],
+    "question": "Vì sao ma túy tổng hợp nguy hiểm hơn ma túy có nguồn gốc tự nhiên?",
+    "signs": "Ma túy tổng hợp có độc tính cao và tác động rất mạnh lên hệ thần kinh.",
+    "action": "Loại ma túy này gây rối loạn tâm thần nghiêm trọng như ngáo đá, ảo giác, có thể dẫn tới hành vi tự sát hoặc gây án. Bạn đừng tin lời quảng cáo rằng đó là hàng nhẹ hay chỉ để vui.",
+    "reviewed": true
+  },
+  {
+    "id": "kt-hoc-tap-1",
+    "category": "nhan-dien",
+    "keywords": ["anh huong hoc tap", "giam tri nho", "mat tap trung", "on thi", "hoc kem"],
+    "question": "Dùng ma túy ảnh hưởng thế nào đến việc học?",
+    "signs": "Ma túy tác động lên não bộ, nơi điều khiển trí nhớ và sự tập trung.",
+    "action": "Sử dụng ma túy làm suy giảm trí nhớ và giảm khả năng tập trung. Khi thấy áp lực học tập, bạn hãy chia sẻ với thầy cô, bố mẹ thay vì tìm đến chất kích thích.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-methadone-1",
+    "category": "phap-luat",
+    "keywords": ["methadone", "thuoc thay the", "giam tac hai", "dieu tri nghien"],
+    "question": "Điều trị nghiện bằng thuốc thay thế (Methadone) là biện pháp gì?",
+    "signs": "Theo Điều 43 Luật Phòng, chống ma túy, đây là một trong các biện pháp can thiệp giảm tác hại đối với người sử dụng trái phép chất ma túy và người nghiện ma túy.",
+    "action": "Người đang điều trị nghiện bằng thuốc thay thế mà vẫn sử dụng trái phép chất ma túy có thể bị phạt tù từ 02 năm đến 03 năm theo Điều 256a Bộ luật Hình sự.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-quan-ly-sau-cai-1",
+    "category": "phap-luat",
+    "keywords": ["quan ly sau cai nghien", "sau cai bao lau", "cai xong con bi quan ly", "dieu 42"],
+    "question": "Cai nghiện xong thì còn bị quản lý trong bao lâu?",
+    "signs": "Theo Điều 42 Luật Phòng, chống ma túy, thời gian quản lý sau cai nghiện tùy theo hình thức cai nghiện.",
+    "action": "Người hoàn thành cai nghiện tự nguyện, hoàn thành điều trị bằng thuốc thay thế, hoặc người từ đủ 12 tuổi đến dưới 18 tuổi đã chấp hành xong cai nghiện bắt buộc bị quản lý 01 năm. Người đã chấp hành xong quyết định đưa đi cai nghiện bắt buộc bị quản lý 02 năm kể từ ngày chấp hành xong.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-cai-nghien-noi-1",
+    "category": "phap-luat",
+    "keywords": ["cai nghien tu nguyen o dau", "cai nghien tai nha", "cai nghien tai gia dinh", "co so cai nghien"],
+    "question": "Cai nghiện ma túy tự nguyện có thể thực hiện ở đâu?",
+    "signs": "Luật Phòng, chống ma túy quy định hai hình thức cai nghiện là tự nguyện và bắt buộc.",
+    "action": "Cai nghiện tự nguyện được thực hiện tại gia đình, cộng đồng hoặc tại cơ sở cai nghiện ma túy. Nếu người thân cần hỗ trợ, bạn hãy nói với bố mẹ hoặc thầy cô để được hướng dẫn.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-quy-trinh-cai-1",
+    "category": "phap-luat",
+    "keywords": ["quy trinh cai nghien", "5 giai doan cai nghien", "cat con", "tai hoa nhap cong dong"],
+    "question": "Quy trình cai nghiện ma túy gồm những giai đoạn nào?",
+    "signs": "Theo Khoản 2 Điều 29 Luật Phòng, chống ma túy, quy trình cai nghiện gồm 5 giai đoạn.",
+    "action": "Gồm: tiếp nhận, phân loại; điều trị cắt cơn, giải độc, rối loạn tâm thần và các bệnh lý khác; giáo dục, tư vấn, phục hồi hành vi, nhân cách; lao động trị liệu, học nghề; chuẩn bị tái hòa nhập cộng đồng.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-tam-giu-1",
+    "category": "phap-luat",
+    "keywords": ["tam giu", "xac dinh tinh trang nghien", "bi giu bao lau", "5 ngay"],
+    "question": "Người sử dụng trái phép chất ma túy có thể bị tạm giữ để xác định tình trạng nghiện tối đa bao lâu?",
+    "signs": "Theo Điều 122 Luật Xử lý vi phạm hành chính, người sử dụng trái phép chất ma túy có thể bị tạm giữ theo thủ tục hành chính để xác định tình trạng nghiện.",
+    "action": "Thời hạn tạm giữ tối đa là 05 ngày. Cách tốt nhất để không rơi vào tình huống này là tránh xa mọi chất lạ.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-mien-trach-nhiem-trong-cay-1",
+    "category": "phap-luat",
+    "keywords": ["mien trach nhiem hinh su", "pha bo cay", "giao nop cay", "trong cay anh tuc", "trong can sa"],
+    "question": "Trồng cây anh túc hay cây cần sa thì khi nào được miễn trách nhiệm hình sự?",
+    "signs": "Theo Khoản 4 Điều 247 Bộ luật Hình sự, người trồng cây thuốc phiện, cây cần sa hoặc cây khác có chứa chất ma túy có thể được miễn trách nhiệm hình sự.",
+    "action": "Điều kiện là tự nguyện phá bỏ, giao nộp cho cơ quan chức năng trước khi thu hoạch. Nếu thấy nơi nào trồng các loại cây này, bạn hãy báo người lớn hoặc Công an cấp xã.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-bao-ve-tre-duoi-16-1",
+    "category": "phap-luat",
+    "keywords": ["nguoi duoi 16 tuoi", "loi dung tre em", "ban ma tuy cho hoc sinh", "nho hoc sinh cho hang"],
+    "question": "Lợi dụng, bán ma túy hoặc chứa chấp người dưới 16 tuổi sử dụng ma túy bị xử lý thế nào?",
+    "signs": "Bộ luật Hình sự xử lý rất nặng các hành vi kéo người dưới 16 tuổi vào ma túy.",
+    "action": "Sử dụng người dưới 16 tuổi để vận chuyển trái phép chất ma túy, bán ma túy cho người dưới 16 tuổi, hoặc chứa chấp người dưới 16 tuổi sử dụng ma túy đều bị phạt tù từ 07 năm đến 15 năm. Nếu có người nhờ bạn chuyển hàng hay mời mua đồ lạ, hãy từ chối và báo ngay thầy cô, bố mẹ.",
+    "reviewed": true
+  },
+  {
+    "id": "pl-bao-ve-tre-duoi-13-1",
+    "category": "phap-luat",
+    "keywords": ["nguoi duoi 13 tuoi", "ep tre em dung ma tuy", "to chuc cho tre dung"],
+    "question": "Ép buộc hoặc tổ chức cho người dưới 13 tuổi sử dụng ma túy bị phạt thế nào?",
+    "signs": "Theo Điều 255 và Điều 257 Bộ luật Hình sự, người dưới 13 tuổi được bảo vệ ở mức cao nhất.",
+    "action": "Tổ chức cho người dưới 13 tuổi sử dụng trái phép chất ma túy bị phạt tù từ 15 năm đến 20 năm. Dùng vũ lực, uy hiếp tinh thần người dưới 13 tuổi để buộc sử dụng ma túy cũng bị phạt tù từ 15 năm đến 20 năm.",
+    "reviewed": true
+  },
+  {
+    "id": "kt-ba-khong-1",
+    "category": "tinh-huong",
+    "keywords": ["ba khong", "khong giu khong thu", "khong tham gia to chuc su dung", "thong diep phong chong ma tuy"],
+    "question": "Thông điệp không giữ, không thử, không tham gia tổ chức sử dụng ma túy có nghĩa là gì?",
+    "signs": "Đây là thông điệp nêu trong đề hùng biện của Cuộc thi Trường học không ma túy năm 2026.",
+    "action": "Không giữ hộ hay cất giấu đồ lạ, vì giữ, cất giữ chất ma túy là tội tàng trữ trái phép (Điều 249 Bộ luật Hình sự). Không thử dù một lần. Không tham gia tổ chức sử dụng, vì hành vi này bị phạt tù khởi điểm từ 03 năm đến 07 năm (Điều 255 Bộ luật Hình sự).",
+    "reviewed": true
+  },
+  {
+    "id": "tinh-huong-ban-tam-su-1",
+    "category": "tinh-huong",
+    "keywords": ["ban tam su bi ru", "dan dung ke voi ai", "giu bi mat cho ban", "ban dang bi ru thu"],
+    "question": "Bạn thân tâm sự đang bị rủ thử ma túy và dặn mình đừng kể với ai thì làm sao?",
+    "signs": "Bạn ấy lo bị trách mắng nên muốn giữ bí mật, nhưng im lặng có thể khiến bạn ấy bị lôi kéo sâu hơn.",
+    "action": "Bạn hãy cảm ơn vì bạn ấy đã tin mình, khuyên bạn ấy dứt khoát từ chối và cùng bạn ấy tìm thầy cô chủ nhiệm hoặc bố mẹ để được hỗ trợ. Người rủ rê, lôi kéo người khác sử dụng ma túy có thể bị phạt tù từ 01 năm đến 05 năm, nên nếu bị ép buộc hay đe dọa, hãy gọi đường dây nóng 0769.04.04.04.",
+    "reviewed": true
+  },
+  {
+    "id": "tinh-huong-thu-cho-biet-1",
+    "category": "tinh-huong",
+    "keywords": ["thu cho biet", "giai toa cang thang", "thu mot lan cho vui", "ap luc diem so"],
+    "question": "Thử ma túy một lần cho biết để giải tỏa căng thẳng thì có sao không?",
+    "signs": "Nhiều bạn coi việc thử một lần là trải nghiệm vô hại khi áp lực học hành, điểm số tăng cao.",
+    "action": "Chỉ một lần cũng có thể dẫn tới nghiện, rối loạn tâm thần, thậm chí tử vong, và sử dụng trái phép chất ma túy đã bị phạt cảnh cáo hoặc phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng. Khi căng thẳng, bạn hãy chia sẻ với người mình tin tưởng thay vì tìm đến chất kích thích.",
+    "reviewed": true
+  },
+  {
+    "id": "tinh-huong-chao-moi-mang-1",
+    "category": "tinh-huong",
+    "keywords": ["chao moi tren mang", "tin nhan la", "luot mang thay rao ban", "giao hang qua chuyen phat"],
+    "question": "Gặp lời chào mời đáng ngờ khi lướt mạng hoặc nhắn tin thì xử lý thế nào?",
+    "signs": "Ma túy có thể được rao bán trên mạng xã hội và giao qua dịch vụ chuyển phát, thường núp bóng bánh kẹo, đồ uống hay hàng xách tay.",
+    "action": "Bạn không trả lời, không đặt mua và không nhận hàng hộ. Hãy chụp lại màn hình, chặn tài khoản đó rồi báo thầy cô, bố mẹ hoặc gọi đường dây nóng 0769.04.04.04.",
+    "reviewed": true
+  },
+  {
+    "id": "tinh-huong-sau-cai-1",
+    "category": "tinh-huong",
+    "keywords": ["nguoi cai nghien", "nguoi sau cai", "ky thi", "tai hoa nhap", "doi xu voi nguoi cai nghien"],
+    "question": "Nên đối xử thế nào với người đang cai nghiện hoặc đã cai nghiện xong?",
+    "signs": "Người đang cai nghiện cần được động viên để kiên trì điều trị, người sau cai nghiện cần được đón nhận để ổn định cuộc sống.",
+    "action": "Bạn hãy động viên và không xa lánh, chê bai họ. Kỳ thị người sử dụng trái phép chất ma túy, người cai nghiện hoặc người sau cai nghiện còn bị phạt cảnh cáo hoặc phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.",
+    "reviewed": true
+  },
+  {
+    "id": "nd-carisoprodol-1",
+    "category": "nhan-dien",
+    "keywords": ["carisoprodol", "thuoc gian co", "thuoc huong than moi", "vien gian co"],
+    "question": "Carisoprodol là thuốc gì và vì sao bị đưa vào danh mục kiểm soát?",
+    "signs": "Carisoprodol là hoạt chất trong một số loại thuốc giãn cơ dạng viên. Từ ngày 1 tháng 6 năm 2026, thuốc chứa Carisoprodol được quản lý như thuốc hướng thần vì có nguy cơ lạm dụng và lệ thuộc.",
+    "action": "Bạn không tự ý dùng, mua bán hay chia cho người khác các viên thuốc giãn cơ, thuốc ngủ khi không có đơn của bác sĩ.",
+    "reviewed": true
+  },
+  {
+    "id": "nd-tusi-1",
+    "category": "nhan-dien",
+    "keywords": ["tusi", "cocaine hong", "bot mau hong", "pink cocaine", "2c b"],
+    "question": "Tusi hay cocaine hồng là chất gì?",
+    "signs": "Thường là bột màu hồng sặc sỡ, màu do phẩm màu thực phẩm. Tên gọi bắt nguồn từ chất gây ảo giác 2C-B, nhưng các mẫu thu giữ thường là hỗn hợp, phần lớn chứa Ketamine và thuốc lắc, ít hoặc không có cocaine.",
+    "action": "Không ai biết chắc bên trong có gì nếu không xét nghiệm. Hỗn hợp này có thể gây loạn thần và suy hô hấp nguy hiểm đến tính mạng. Bạn tuyệt đối không thử bột màu lạ dù được gọi bằng cái tên nghe sành điệu.",
+    "reviewed": true
+  },
+  {
+    "id": "nd-nitazene-1",
+    "category": "nhan-dien",
+    "keywords": ["nitazene", "opioid tong hop moi", "manh hon fentanyl"],
+    "question": "Nitazene là ma túy gì mà bị cảnh báo mạnh hơn cả Fentanyl?",
+    "signs": "Nitazene là nhóm opioid tổng hợp mới, được cơ quan phòng chống ma túy của Liên Hợp Quốc cảnh báo từ năm 2024. Người dùng thường không biết mình đã dùng phải vì chất này có thể bị trộn vào ma túy khác.",
+    "action": "Quá liều gây đồng tử co nhỏ, thở chậm, hôn mê và ngừng thở. Nếu thấy ai lơ mơ, thở yếu sau khi dùng thuốc lạ, bạn hãy gọi 115 và báo người lớn ngay.",
+    "reviewed": true
+  },
+  {
+    "id": "nd-muoi-tam-1",
+    "category": "nhan-dien",
+    "keywords": ["muoi tam", "cathinone", "phan bon cay", "khong dung cho nguoi"],
+    "question": "Ma túy muối tắm là gì?",
+    "signs": "Đây không phải muối tắm thật mà là chất kích thích tổng hợp, họ hàng với hoạt chất trong lá Khát. Sản phẩm hay được bán dưới nhãn muối tắm, phân bón cây và ghi không dùng cho người để lách luật, lại khó phát hiện bằng que thử nhanh.",
+    "action": "Chất này gây tim đập nhanh, ảo giác, kích động, có thể dẫn tới bạo lực, tăng thân nhiệt nguy hiểm và tổn thương nội tạng; đã có ca tử vong. Bạn không mua, không thử các gói bột, tinh thể bán dưới nhãn lạ.",
+    "reviewed": true
+  },
+  {
+    "id": "nd-thuoc-an-than-1",
+    "category": "nhan-dien",
+    "keywords": ["thuoc an than", "thuoc ngu", "xanax", "benzodiazepine", "tu thuoc gia dinh"],
+    "question": "Uống thử thuốc an thần, thuốc ngủ của người lớn hoặc do bạn cho có nguy hiểm không?",
+    "signs": "Viên thuốc an thần nhỏ, không mùi nên dễ mang theo, thường được lấy từ tủ thuốc gia đình hoặc chia nhau trong nhóm bạn.",
+    "action": "Dùng sớm làm tăng nguy cơ nghiện về sau, khi bỏ thuốc có thể bị co giật kéo dài nhiều tháng; đã có nhiều nhóm học sinh phải nhập viện vì chia nhau thuốc. Bạn chỉ dùng thuốc theo đơn bác sĩ kê cho chính mình.",
+    "reviewed": true
   }
 ]
