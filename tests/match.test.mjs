@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normalize, tokenize, findAnswer, rankBm25, FALLBACK_TEXT } from '../site/js/match.js';
+import { normalize, tokenize, findAnswer, rankBm25, fuseRankings, FALLBACK_TEXT } from '../site/js/match.js';
 
 const QA = [
   {
@@ -143,4 +143,43 @@ test('dữ liệu thật: từ không liên quan → fallback', () => {
 
 test('rankBm25 trả mảng rỗng với truy vấn rỗng', () => {
   assert.deepEqual(rankBm25('   ', REAL_QA), []);
+});
+
+test('fuseRankings: không có vector → giống findAnswer', () => {
+  assert.deepEqual(fuseRankings('nước vui', REAL_QA, []), findAnswer('nước vui', REAL_QA));
+});
+
+test('fuseRankings: vector đồng ý thì giữ match', () => {
+  const res = fuseRankings('nước vui', REAL_QA, [{ id: 'nuoc-vui-1', score: 0.8 }]);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'nuoc-vui-1');
+});
+
+test('fuseRankings: suggest được vector mạnh nâng lên match', () => {
+  const q = 'kẹo dẻo có ma túy vị có khác không';
+  assert.equal(findAnswer(q, REAL_QA).status, 'suggest');
+  const res = fuseRankings(q, REAL_QA, [
+    { id: 'keo-deo-2', score: 0.82 },
+    { id: 'keo-deo-1', score: 0.7 }
+  ]);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'keo-deo-2');
+});
+
+test('fuseRankings: fallback thành suggest khi vector đủ mạnh', () => {
+  const res = fuseRankings('máy giặt', REAL_QA, [
+    { id: 'tinh-huong-kiem-tra-1', score: 0.65 },
+    { id: 'pdf-th-9', score: 0.4 }
+  ]);
+  assert.equal(res.status, 'suggest');
+  assert.deepEqual(res.suggestions.map((s) => s.id), ['tinh-huong-kiem-tra-1']);
+});
+
+test('fuseRankings: vector yếu thì giữ fallback', () => {
+  assert.equal(fuseRankings('máy giặt', REAL_QA, [{ id: 'pdf-th-9', score: 0.4 }]).status, 'fallback');
+});
+
+test('fuseRankings: id lạ bị bỏ qua', () => {
+  const res = fuseRankings('nước vui', REAL_QA, [{ id: 'khong-ton-tai', score: 0.9 }]);
+  assert.equal(res.item.id, 'nuoc-vui-1');
 });
