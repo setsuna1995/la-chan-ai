@@ -1947,6 +1947,7 @@ a, button, input {
 
 .poster-media {
   position: relative;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: #F8FAFC;
   border-bottom: 1px solid var(--line);
@@ -1954,8 +1955,9 @@ a, button, input {
 
 .poster-img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   display: block;
   transition: transform 360ms var(--ease);
 }
@@ -4000,31 +4002,35 @@ a, button, input {
 /* ===== Ảnh minh họa bổ sung ===== */
 .ab-art {
   margin: -4px -4px 0;
-  padding: 10px 8px 4px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
   border-radius: var(--r-md);
   background: #F3F8FF;
+  overflow: hidden;
 }
 
 .ab-art.has-img {
   padding: 0;
-  overflow: hidden;
   border: 1px solid rgba(29, 78, 216, 0.08);
 }
 
 .ab-art .ab-img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   will-change: transform;
 }
 
 .ab-art svg {
   display: block;
   width: 100%;
-  max-width: 240px;
-  height: 110px;
+  max-width: 260px;
+  height: 100%;
   margin: 0 auto;
   overflow: visible;
 }
