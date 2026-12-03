@@ -10,6 +10,30 @@ const STOP_WORDS = new Set([
   'neu', 'thi', 'ma', 'de', 'nhe', 'nha', 'oi', 'luon', 'voi'
 ]);
 
+// Tiếng lóng → cụm có trong dữ liệu. Chỉ thêm khi có truy vấn thật bị trượt.
+const SYNONYMS = {
+  'nuoc suong': 'nuoc vui',
+  'nuoc khoai': 'nuoc vui',
+  'ke': 'ketamine',
+  'da': 'ma tuy da',
+  'thuoc lac': 'mdma',
+  'can sa': 'thc',
+  'vape': 'thuoc la dien tu',
+  'pod': 'thuoc la dien tu'
+};
+
+const FIELD_BOOSTS = { keywords: 3, question: 2, signs: 1, action: 1 };
+const BM25_K1 = 1.2;
+const BM25_B = 0.75;
+const FUZZY_MIN_LEN = 4;
+const MATCH_MIN_REL = 0.35;
+const MATCH_MIN_MARGIN = 1.25;
+const MATCH_DOMINANT_REL = 1.0;
+const MATCH_MIN_COVERAGE = 0.75;
+const SUGGEST_MIN_REL = 0.15;
+const SUGGEST_MIN_COVERAGE = 0.6;
+const MAX_SUGGESTIONS = 3;
+
 /**
  * Chuẩn hóa chuỗi tiếng Việt: chữ thường, bỏ dấu (gồm đ -> d), bỏ dấu câu, gộp khoảng trắng.
  */
@@ -19,7 +43,7 @@ export function normalize(text) {
     .toLowerCase()
     .replace(/đ/g, 'd')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -36,100 +60,159 @@ export function tokenize(text) {
   return filtered.length > 0 ? filtered : rawTokens;
 }
 
-function levenshtein(a, b) {
-  if (a === b) return 0;
-  const m = a.length;
-  const n = b.length;
-  if (Math.abs(m - n) > 1) return 2;
-  const prev = Array.from({ length: n + 1 }, (_, j) => j);
-  const curr = new Array(n + 1);
-  for (let i = 1; i <= m; i++) {
-    curr[0] = i;
-    for (let j = 1; j <= n; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-    }
-    for (let j = 0; j <= n; j++) prev[j] = curr[j];
-  }
-  return prev[n];
+function bigrams(syllables) {
+  const out = [];
+  for (let i = 0; i + 1 < syllables.length; i++) out.push(`${syllables[i]}_${syllables[i + 1]}`);
+  return out;
 }
 
-function tokenMatches(kwTok, queryTokens) {
-  for (const qTok of queryTokens) {
-    if (kwTok === qTok) return true;
-    if (kwTok.length >= 4 && qTok.length >= 4 && levenshtein(kwTok, qTok) <= 1) {
-      return true;
-    }
-  }
-  return false;
+function analyze(text) {
+  const syllables = normalize(text).split(' ').filter(Boolean);
+  return [...syllables, ...bigrams(syllables)];
 }
 
-function scoreItem(normQuery, rawQueryTokens, item) {
-  const keywords = Array.isArray(item.keywords) ? item.keywords : [];
-  let best = { score: 0, exactPhrase: false, kwLen: 0 };
+function levenshteinAtMostOne(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (a.length < b.length) j++;
+    else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
 
-  for (const kw of keywords) {
-    const normKw = normalize(kw);
-    if (!normKw) continue;
-    const kwTokens = normKw.split(' ');
+const indexCache = new WeakMap();
 
-    let matched = 0;
-    for (const kwTok of kwTokens) {
-      if (tokenMatches(kwTok, rawQueryTokens)) matched += 1;
-    }
-    const score = matched / kwTokens.length;
-    const exactPhrase = normQuery.includes(normKw);
-    const kwLen = kwTokens.length;
+function buildIndex(qa) {
+  const fields = {};
+  for (const field of Object.keys(FIELD_BOOSTS)) {
+    const docs = qa.map((item) => {
+      const value = field === 'keywords' ? (item.keywords || []).join(' . ') : item[field];
+      const terms = analyze(typeof value === 'string' ? value : '');
+      const tf = new Map();
+      for (const t of terms) tf.set(t, (tf.get(t) || 0) + 1);
+      return { tf, len: terms.length };
+    });
+    const df = new Map();
+    for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+    const avgLen = docs.reduce((s, d) => s + d.len, 0) / Math.max(docs.length, 1) || 1;
+    fields[field] = { docs, df, avgLen };
+  }
+  const vocab = new Set();
+  for (const f of Object.values(fields)) for (const t of f.df.keys()) if (!t.includes('_')) vocab.add(t);
+  return { fields, vocab, n: qa.length };
+}
 
-    const isBetter =
-      score > best.score ||
-      (score === best.score && exactPhrase && !best.exactPhrase) ||
-      (score === best.score && exactPhrase === best.exactPhrase && kwLen > best.kwLen);
+function getIndex(qa) {
+  let index = indexCache.get(qa);
+  if (!index) {
+    index = buildIndex(qa);
+    indexCache.set(qa, index);
+  }
+  return index;
+}
 
-    if (isBetter) {
-      best = { score, exactPhrase, kwLen };
+function idf(n, df) {
+  return Math.log(1 + (n - df + 0.5) / (df + 0.5));
+}
+
+function expandSynonyms(norm) {
+  let out = ` ${norm} `;
+  for (const [from, to] of Object.entries(SYNONYMS)) {
+    if (out.includes(` ${from} `)) out += `${to} `;
+  }
+  return out.trim();
+}
+
+function correctTypo(token, vocab) {
+  if (vocab.has(token) || token.length < FUZZY_MIN_LEN) return token;
+  for (const v of vocab) {
+    if (v.length >= FUZZY_MIN_LEN && levenshteinAtMostOne(token, v)) return v;
+  }
+  return token;
+}
+
+function queryTerms(query, index) {
+  const syllables = expandSynonyms(normalize(query))
+    .split(' ')
+    .filter(Boolean)
+    .map((t) => correctTypo(t, index.vocab));
+  const unigrams = syllables.filter((t) => !STOP_WORDS.has(t));
+  const words = [...new Set(unigrams.length > 0 ? unigrams : syllables)];
+  return { words, terms: [...new Set([...words, ...bigrams(syllables)])] };
+}
+
+function coverage(words, index, docIndex) {
+  const hits = words.filter((w) =>
+    Object.values(index.fields).some((f) => f.docs[docIndex].tf.has(w))
+  );
+  return hits.length / words.length;
+}
+
+function scoreDoc(terms, index, docIndex) {
+  let score = 0;
+  for (const [field, boost] of Object.entries(FIELD_BOOSTS)) {
+    const { docs, df, avgLen } = index.fields[field];
+    const doc = docs[docIndex];
+    for (const t of terms) {
+      const tf = doc.tf.get(t);
+      if (!tf) continue;
+      const norm = tf + BM25_K1 * (1 - BM25_B + (BM25_B * doc.len) / avgLen);
+      score += boost * idf(index.n, df.get(t)) * ((tf * (BM25_K1 + 1)) / norm);
     }
   }
-  return best;
+  return score;
+}
+
+function maxPossibleScore(terms, index) {
+  const { df } = index.fields.keywords;
+  return terms.reduce((s, t) => s + FIELD_BOOSTS.keywords * idf(index.n, df.get(t) || 0), 0);
+}
+
+/**
+ * Xếp hạng toàn bộ mục theo BM25 đa trường. rel = score / điểm tối đa lý thuyết của truy vấn.
+ */
+export function rankBm25(query, qa) {
+  const items = Array.isArray(qa) ? qa : [];
+  if (!normalize(query) || items.length === 0) return [];
+  const index = getIndex(items);
+  const { words, terms } = queryTerms(query, index);
+  const max = maxPossibleScore(terms, index) || 1;
+  return items
+    .map((item, i) => {
+      const score = scoreDoc(terms, index, i);
+      return { item, score, rel: score / max, coverage: score > 0 ? coverage(words, index, i) : 0 };
+    })
+    .filter((e) => e.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
+
+function decide(ranked) {
+  const [top, second] = ranked;
+  if (!top || top.rel < SUGGEST_MIN_REL || top.coverage < SUGGEST_MIN_COVERAGE) {
+    return { status: 'fallback', score: top?.rel ?? 0 };
+  }
+  const clearWinner =
+    !second || top.score >= second.score * MATCH_MIN_MARGIN || top.rel >= MATCH_DOMINANT_REL;
+  if (top.rel >= MATCH_MIN_REL && top.coverage >= MATCH_MIN_COVERAGE && clearWinner) {
+    return { status: 'match', item: top.item, score: top.rel };
+  }
+  const suggestions = ranked
+    .filter((e) => e.rel >= SUGGEST_MIN_REL)
+    .slice(0, MAX_SUGGESTIONS)
+    .map((e) => e.item);
+  return { status: 'suggest', suggestions, score: top.rel };
 }
 
 /**
  * Tìm câu trả lời phù hợp nhất cho câu hỏi của người dùng (100% offline).
  */
 export function findAnswer(query, qa) {
-  const normQuery = normalize(query);
-  if (!normQuery) {
-    return { status: 'empty' };
-  }
-  const rawQueryTokens = normQuery.split(' ');
-  const items = Array.isArray(qa) ? qa : [];
-
-  const ranked = items
-    .map((item, index) => ({
-      item,
-      index,
-      ...scoreItem(normQuery, rawQueryTokens, item)
-    }))
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      if (b.exactPhrase !== a.exactPhrase) return b.exactPhrase ? 1 : -1;
-      if (b.kwLen !== a.kwLen) return b.kwLen - a.kwLen;
-      return a.index - b.index;
-    });
-
-  if (ranked.length === 0 || ranked[0].score < 0.45) {
-    return { status: 'fallback', score: ranked[0]?.score ?? 0 };
-  }
-
-  const best = ranked[0];
-  if (best.score >= 0.75) {
-    return { status: 'match', item: best.item, score: best.score };
-  }
-
-  const suggestions = ranked
-    .filter((entry) => entry.score >= 0.45)
-    .slice(0, 3)
-    .map((entry) => entry.item);
-
-  return { status: 'suggest', suggestions, score: best.score };
+  if (!normalize(query)) return { status: 'empty' };
+  return decide(rankBm25(query, qa));
 }

@@ -163,7 +163,7 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         page.locator("#sec-assistant").screenshot(path=str(SCREENS_DIR / "01-tro-ly.png"))
 
         # Câu khớp lưng chừng -> suggest
-        page.locator("#query-input").fill("bánh ngọt có vấn đề")
+        page.locator("#query-input").fill("kẹo dẻo có ma túy vị có khác không")
         page.locator("#query-form button[type='submit']").click()
         assert page.get_by_text(FALLBACK_TEXT).is_visible()
         suggest_btns = page.locator(".suggest-btn")

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, tokenize, findAnswer, FALLBACK_TEXT } from '../site/js/match.js';
+import fs from 'node:fs';
+import { normalize, tokenize, findAnswer, rankBm25, FALLBACK_TEXT } from '../site/js/match.js';
 
 const QA = [
   {
@@ -41,6 +42,9 @@ const QA = [
   }
 ];
 
+const REAL_QA = JSON.parse(fs.readFileSync(new URL('../site/data/qa.json', import.meta.url), 'utf8'));
+const PARAPHRASES = JSON.parse(fs.readFileSync(new URL('./fixtures/queries.json', import.meta.url), 'utf8'));
+
 test('normalize bỏ dấu và đ', () => {
   assert.equal(normalize('  Kẹo  Đắng! '), 'keo dang');
 });
@@ -59,20 +63,6 @@ test('sai 1 ký tự vẫn khớp', () => {
   const res = findAnswer('nuoc vui ve', QA);
   assert.equal(res.status, 'match');
   assert.equal(res.item.id, 'nuoc-vui-ve');
-});
-
-test('câu dài tự nhiên vẫn khớp theo độ phủ keyword', () => {
-  const res = findAnswer('bạn em cho cái kẹo gấu lạ lắm có sao không', QA);
-  assert.equal(res.status, 'match');
-  assert.equal(res.item.id, 'keo-gau');
-});
-
-test('khớp lưng chừng → suggest kèm tối đa 3 gợi ý', () => {
-  const res = findAnswer('bánh ngọt có vấn đề', QA);
-  assert.equal(res.status, 'suggest');
-  assert.ok(Array.isArray(res.suggestions));
-  assert.ok(res.suggestions.length >= 1 && res.suggestions.length <= 3);
-  assert.equal(res.suggestions[0].id, 'banh-ngot');
 });
 
 test('vô nghĩa → fallback với đúng FALLBACK_TEXT', () => {
@@ -106,5 +96,51 @@ test('dữ liệu thật: thêm "siro" không làm lệch các truy vấn khác'
   const realQA = JSON.parse(fs.readFileSync(new URL('../site/data/qa.json', import.meta.url), 'utf8'));
   assert.equal(findAnswer('trà sữa', realQA).item?.id === 'nuoc-vui-1', false);
   assert.equal(findAnswer('thuốc lá điện tử', realQA).item?.id === 'nuoc-vui-1', false);
-  assert.equal(findAnswer('kẹo lạ màu tím', realQA).status, 'suggest');
+  const tim = findAnswer('kẹo lạ màu tím', realQA);
+  assert.ok(tim.status !== 'fallback' && (tim.item ?? tim.suggestions[0]).id.startsWith('keo-deo'));
+});
+
+test('dữ liệu thật: câu dài tự nhiên vẫn khớp', () => {
+  const res = findAnswer('bạn em cho cái kẹo gấu lạ lắm có sao không', REAL_QA);
+  assert.equal(res.status, 'match');
+  assert.equal(res.item.id, 'keo-deo-1');
+});
+
+test('dữ liệu thật: hai mục sát điểm nhau → suggest, tối đa 3 gợi ý', () => {
+  const res = findAnswer('kẹo dẻo có ma túy vị có khác không', REAL_QA);
+  assert.equal(res.status, 'suggest');
+  assert.ok(res.suggestions.length >= 1 && res.suggestions.length <= 3);
+  assert.equal(res.suggestions[0].id, 'keo-deo-2');
+});
+
+const SELF_MATCH_MIN = 95;
+const PARAPHRASE_TOP1_MIN = 40;
+const PARAPHRASE_MATCH_MIN = 36;
+
+test('dữ liệu thật: gõ nguyên câu hỏi của mục nào ra đúng mục đó (≥ 95/98)', () => {
+  const misses = REAL_QA.filter((it) => {
+    const res = findAnswer(it.question, REAL_QA);
+    return !(res.status === 'match' && res.item.id === it.id);
+  });
+  assert.ok(REAL_QA.length - misses.length >= SELF_MATCH_MIN, `sai: ${misses.map((m) => m.id).join(', ')}`);
+});
+
+test('dữ liệu thật: câu diễn đạt lại xếp đúng hạng 1 và đủ số match', () => {
+  let top1 = 0;
+  let matched = 0;
+  for (const { q, expectId } of PARAPHRASES) {
+    if (rankBm25(q, REAL_QA)[0]?.item.id === expectId) top1 += 1;
+    const res = findAnswer(q, REAL_QA);
+    if (res.status === 'match' && res.item.id === expectId) matched += 1;
+  }
+  assert.ok(top1 >= PARAPHRASE_TOP1_MIN, `top1 ${top1}/${PARAPHRASES.length}`);
+  assert.ok(matched >= PARAPHRASE_MATCH_MIN, `match ${matched}/${PARAPHRASES.length}`);
+});
+
+test('dữ liệu thật: từ không liên quan → fallback', () => {
+  assert.equal(findAnswer('máy giặt', REAL_QA).status, 'fallback');
+});
+
+test('rankBm25 trả mảng rỗng với truy vấn rỗng', () => {
+  assert.deepEqual(rankBm25('   ', REAL_QA), []);
 });
