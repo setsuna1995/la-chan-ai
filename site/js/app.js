@@ -1,5 +1,5 @@
 import { findAnswer, fuseRankings, FALLBACK_TEXT, normalize } from './match.js';
-import { fetchVectorResults, fetchOpener } from './search-api.js';
+import { fetchVectorResults, fetchOpener, hasServer } from './search-api.js';
 import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
 
 const GROUP_LABELS = {
@@ -227,6 +227,38 @@ function scrollToTypeCard(typeId) {
   setTimeout(() => target.classList.remove('is-highlighted'), 2000);
 }
 
+const PENDING_TEXT = 'Trợ lý đang hoàn thiện câu trả lời…';
+let renderSeq = 0;
+let pendingCount = 0;
+
+function updatePendingIndicator() {
+  const container = document.getElementById('assistant-result');
+  const node = container.querySelector('.qa-pending');
+  if (pendingCount > 0 && !node) {
+    const indicator = el('p', 'qa-pending', PENDING_TEXT);
+    indicator.setAttribute('role', 'status');
+    container.prepend(indicator);
+  } else if (pendingCount === 0 && node) {
+    node.remove();
+  }
+}
+
+// Đếm các request server còn chờ của lượt hiển thị hiện tại; lượt cũ bị bỏ qua.
+async function trackPending(seq, promise) {
+  if (seq === renderSeq) {
+    pendingCount += 1;
+    updatePendingIndicator();
+  }
+  try {
+    return await promise;
+  } finally {
+    if (seq === renderSeq) {
+      pendingCount -= 1;
+      updatePendingIndicator();
+    }
+  }
+}
+
 function isCurrentQuery(query) {
   return document.getElementById('query-input').value === query;
 }
@@ -240,8 +272,8 @@ function sameResult(a, b) {
   return a.status === b.status && resultIds(a).join() === resultIds(b).join();
 }
 
-async function enhanceWithVector(query, baseRes, qa, typeGroupMap) {
-  const vectors = await fetchVectorResults(query);
+async function enhanceWithVector(query, baseRes, qa, typeGroupMap, seq) {
+  const vectors = await trackPending(seq, fetchVectorResults(query));
   if (vectors.length === 0 || !isCurrentQuery(query)) return;
   const fused = fuseRankings(query, qa, vectors);
   if (!sameResult(fused, baseRes)) {
@@ -249,12 +281,12 @@ async function enhanceWithVector(query, baseRes, qa, typeGroupMap) {
   }
 }
 
-async function showOpener(query, itemId) {
-  const opener = await fetchOpener(query, itemId);
+async function showOpener(query, itemId, seq) {
+  const opener = await trackPending(seq, fetchOpener(query, itemId));
   const box = document.querySelector('#assistant-result .answer-box');
   if (!opener || !isCurrentQuery(query) || box?.dataset.itemId !== itemId) return;
   if (box.querySelector('.qa-opener')) return;
-  box.prepend(el('p', 'qa-opener', opener));
+  (box.querySelector('.qa-answer-head') || box).prepend(el('p', 'qa-opener', opener));
 }
 
 function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResult = null) {
@@ -269,6 +301,9 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResul
     clearBtn.hidden = !String(query || '').trim();
   }
   container.replaceChildren();
+  renderSeq += 1;
+  pendingCount = 0;
+  const seq = renderSeq;
 
   const res = presetResult || (forcedItem ? { status: 'match', item: forcedItem } : findAnswer(query, qa));
   if (res.status === 'empty') {
@@ -277,12 +312,12 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResul
   }
   hint.hidden = true;
 
-  const typedQuery = !forcedItem;
+  const typedQuery = !forcedItem && hasServer();
   if (typedQuery && !presetResult) {
-    enhanceWithVector(query, res, qa, typeGroupMap);
+    enhanceWithVector(query, res, qa, typeGroupMap, seq);
   }
   if (typedQuery && res.status === 'match') {
-    showOpener(query, res.item.id);
+    showOpener(query, res.item.id, seq);
   }
 
   const resetQuery = () => {

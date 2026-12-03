@@ -1616,6 +1616,30 @@ a, button, input {
   overflow-wrap: break-word;
 }
 
+.qa-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.qa-pending::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: qaPendingSpin 0.8s linear infinite;
+}
+
+@keyframes qaPendingSpin {
+  to { transform: rotate(360deg); }
+}
+
 .qa-opener {
   margin: 0 0 10px;
   font-size: 0.98rem;

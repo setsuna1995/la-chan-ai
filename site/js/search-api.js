@@ -2,7 +2,7 @@
 const VECTOR_TIMEOUT_MS = 5000;
 const OPENER_TIMEOUT_MS = 3000;
 
-function hasServer() {
+export function hasServer() {
   return window.location.protocol === 'http:' || window.location.protocol === 'https:';
 }
 
