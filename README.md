@@ -1,6 +1,6 @@
 # Trường Trung học phổ thông Lương Thế Vinh (LTV) – Lá chắn AI
 
-Trang web tĩnh hỗ trợ học sinh Trường Trung học phổ thông Lương Thế Vinh tra cứu nhanh dấu hiệu ma túy, xem danh mục 17 loại ma túy kèm hình ảnh minh họa theo Bộ câu hỏi Cuộc thi Trường học không ma túy năm 2026, tra cứu kiến thức pháp luật và tình huống thực tế, tải xuống thiệp cam kết bạn thân và kết nối đường dây nóng, hộp thư tố giác tội phạm của Bộ Công an. Toàn bộ phần hỏi đáp chạy trực tiếp trên trình duyệt, không gửi dữ liệu người dùng ra ngoài.
+Trang web tĩnh hỗ trợ học sinh Trường Trung học phổ thông Lương Thế Vinh tra cứu nhanh dấu hiệu ma túy, xem danh mục 17 loại ma túy kèm hình ảnh minh họa theo Bộ câu hỏi Cuộc thi Trường học không ma túy năm 2026, tra cứu kiến thức pháp luật và tình huống thực tế, tải xuống thiệp cam kết bạn thân và kết nối đường dây nóng, hộp thư tố giác tội phạm của Bộ Công an. Phần hỏi đáp tra cứu ngay trên trình duyệt. Khi có mạng, câu hỏi được gửi tới máy chủ của chính trang để hiểu cách diễn đạt tự nhiên và viết câu mở đầu; máy chủ không lưu câu hỏi và không nhận tên người dùng.
 
 ## Chạy thử trên máy cá nhân
 
@@ -11,6 +11,17 @@ python -m http.server -d site 8080
 ```
 
 Sau khi chạy lệnh trên, bạn mở trình duyệt tại địa chỉ `http://127.0.0.1:8080` để xem trước toàn bộ giao diện.
+
+## Triển khai lên Cloudflare Workers
+
+Trang tĩnh và các API tìm kiếm chạy chung trên một Worker. Bạn đăng nhập Cloudflare rồi triển khai bằng hai lệnh sau.
+
+```bash
+npx wrangler login
+npx wrangler deploy
+```
+
+Khi trang chạy ở nơi không có Worker (GitHub Pages hoặc mở trực tiếp tệp), phần hỏi đáp tự quay về tra cứu ngay trên máy.
 
 ## Tạo kho lưu trữ GitHub và bật GitHub Pages
 

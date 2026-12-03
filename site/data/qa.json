@@ -589,7 +589,7 @@
     "keywords": ["luu du lieu", "bao mat", "an danh", "co bi lo khong", "hoi rieng tu"],
     "question": "Khi mình gõ câu hỏi hoặc tạo thiệp trên trang này thì thông tin có bị gửi đi đâu không?",
     "signs": "Nhiều bạn ngại hỏi vì sợ câu hỏi của mình bị lưu lại hoặc gửi về máy chủ bên ngoài.",
-    "action": "Trang chạy hoàn toàn trên điện thoại của bạn, không gửi câu hỏi hay tên của bạn lên mạng và không lưu tài khoản.",
+    "action": "Phần tra cứu chạy ngay trên điện thoại của bạn. Khi có mạng, câu bạn gõ được gửi tới máy chủ của chính trang để hiểu câu hỏi tốt hơn, không kèm tên và không được lưu lại. Tên và ảnh trên thiệp chỉ xử lý trên máy.",
     "reviewed": true
   },
   {
