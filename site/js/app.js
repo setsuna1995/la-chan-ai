@@ -1,5 +1,5 @@
-import { findAnswer, fuseRankings, FALLBACK_TEXT, normalize } from './match.js';
-import { fetchVectorResults, fetchOpener, hasServer } from './search-api.js';
+import { findAnswer, fuseRankings, rankBm25, FALLBACK_TEXT, normalize } from './match.js';
+import { fetchVectorResults, fetchOpener, fetchPick, hasServer } from './search-api.js';
 import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
 
 const GROUP_LABELS = {
@@ -228,6 +228,8 @@ function scrollToTypeCard(typeId) {
 }
 
 const PENDING_TEXT = 'Trợ lý đang hoàn thiện câu trả lời…';
+const SUGGEST_WARNING = 'Dù không khớp đặc điểm nào, bạn cũng đừng thử và hãy báo người lớn.';
+const MAX_PICK_CANDIDATES = 6;
 let renderSeq = 0;
 let pendingCount = 0;
 
@@ -281,6 +283,19 @@ async function enhanceWithVector(query, baseRes, qa, typeGroupMap, seq) {
   }
 }
 
+// AI chỉ chọn và xếp lại các mục đã có; nội dung hiển thị vẫn là văn bản đã duyệt.
+async function pickWithAi(query, res, qa, typeGroupMap, seq) {
+  const bm25Items = rankBm25(query, qa).slice(0, MAX_PICK_CANDIDATES).map((e) => e.item);
+  const candidates = [...new Set([...res.suggestions, ...bm25Items])].slice(0, MAX_PICK_CANDIDATES);
+  const ids = await trackPending(seq, fetchPick(query, candidates.map((item) => item.id)));
+  if (!ids || ids.length === 0 || seq !== renderSeq || !isCurrentQuery(query)) return;
+  const byId = new Map(candidates.map((item) => [item.id, item]));
+  const picked = { status: 'suggest', suggestions: ids.map((id) => byId.get(id)), score: res.score, picked: true };
+  if (!sameResult(picked, res)) {
+    renderAssistant(query, qa, typeGroupMap, null, picked);
+  }
+}
+
 async function showOpener(query, itemId, seq) {
   const opener = await trackPending(seq, fetchOpener(query, itemId));
   const box = document.querySelector('#assistant-result .answer-box');
@@ -318,6 +333,9 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResul
   }
   if (typedQuery && res.status === 'match') {
     showOpener(query, res.item.id, seq);
+  }
+  if (typedQuery && res.status === 'suggest' && !res.picked) {
+    pickWithAi(query, res, qa, typeGroupMap, seq);
   }
 
   const resetQuery = () => {
@@ -416,7 +434,12 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResul
     for (const item of res.suggestions) {
       const btn = el('button', 'suggest-btn');
       btn.type = 'button';
-      btn.appendChild(el('span', null, item.question));
+      const textWrap = el('span', 'suggest-text');
+      textWrap.appendChild(el('span', 'suggest-q', item.question));
+      if (item.category === 'nhan-dien') {
+        textWrap.appendChild(el('span', 'suggest-signs', `Đặc điểm để tự kiểm tra: ${item.signs}`));
+      }
+      btn.appendChild(textWrap);
       btn.appendChild(svgIcon('chevronRight', 18));
       btn.addEventListener('click', () => {
         input.value = item.question;
@@ -425,6 +448,9 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResul
       list.appendChild(btn);
     }
     suggestWrap.appendChild(list);
+    if (res.suggestions.some((item) => item.category === 'nhan-dien')) {
+      suggestWrap.appendChild(el('p', 'suggest-warning', SUGGEST_WARNING));
+    }
     body.appendChild(suggestWrap);
   } else {
     const byId = new Map(qa.map((item) => [item.id, item]));
