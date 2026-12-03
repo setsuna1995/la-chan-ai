@@ -80,6 +80,15 @@ def test_qa_and_types_vietnamese_prose() -> None:
         all_blockers.extend(b)
         all_advisories.extend(a)
 
+    traits = json.loads((ROOT / "site" / "data" / "traits.json").read_text(encoding="utf-8"))
+    trait_text = "\n".join(
+        [group["label"] for group in traits["groups"]]
+        + [trait["label"] for group in traits["groups"] for trait in group["traits"]]
+    )
+    b, a = _check_block("traits", trait_text)
+    all_blockers.extend(b)
+    all_advisories.extend(a)
+
     # Kiểm tra tính nhất quán xưng hô (mình – bạn) trên toàn bộ nội dung
     global_b, global_a = _check_block(
         "global-data",

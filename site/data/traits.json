@@ -1,0 +1,232 @@
+{
+  "reviewed": false,
+  "groups": [
+    {
+      "id": "dang",
+      "label": "Món đồ trông như thế nào?",
+      "traits": [
+        {
+          "id": "bot-trang",
+          "label": "Bột hoặc tinh thể màu trắng"
+        },
+        {
+          "id": "tinh-the-lap-lanh",
+          "label": "Tinh thể trong suốt, lấp lánh như đá vụn"
+        },
+        {
+          "id": "bot-mau-pha-nuoc",
+          "label": "Gói bột màu hoặc sirô để pha nước"
+        },
+        {
+          "id": "vien-nen-mau",
+          "label": "Viên nén, viên nang nhiều màu in hình"
+        },
+        {
+          "id": "chat-long-lo-nho",
+          "label": "Chất lỏng không màu trong lọ nhỏ"
+        },
+        {
+          "id": "giay-in-hinh",
+          "label": "Miếng giấy nhỏ in hình sặc sỡ"
+        },
+        {
+          "id": "la-thao-moc-kho",
+          "label": "Lá, thảo mộc khô hoặc vụn"
+        },
+        {
+          "id": "nam",
+          "label": "Nấm khô hoặc tươi"
+        },
+        {
+          "id": "nam-doi-mau",
+          "label": "Thịt nấm ngả xanh khi cắt hoặc dập"
+        },
+        {
+          "id": "banh-keo",
+          "label": "Bánh, kẹo, sô-cô-la"
+        },
+        {
+          "id": "tinh-dau-pod",
+          "label": "Lọ tinh dầu, đầu pod thuốc lá điện tử"
+        },
+        {
+          "id": "khoi-nhua-nau",
+          "label": "Khối nhựa dẻo màu nâu đen"
+        },
+        {
+          "id": "ong-tiem",
+          "label": "Ống tiêm, lọ dung dịch tiêm"
+        }
+      ]
+    },
+    {
+      "id": "bao-bi",
+      "label": "Bao bì và đồ đi kèm",
+      "traits": [
+        {
+          "id": "khong-tem-phu",
+          "label": "Không nhãn mác hoặc không có tem phụ tiếng Việt"
+        },
+        {
+          "id": "bao-bi-sac-so",
+          "label": "Bao bì in hình sặc sỡ, bắt mắt"
+        },
+        {
+          "id": "tui-zip-nho",
+          "label": "Đựng trong túi zip, gói nhỏ"
+        },
+        {
+          "id": "nhan-nuoc-ngoai",
+          "label": "Nhãn chữ nước ngoài lạ"
+        },
+        {
+          "id": "giay-bac-chay",
+          "label": "Có giấy bạc cháy dở đi kèm"
+        },
+        {
+          "id": "ong-thuy-tinh",
+          "label": "Có ống thủy tinh, bình tự chế đi kèm"
+        }
+      ]
+    },
+    {
+      "id": "mui-vi",
+      "label": "Mùi, vị, cách dùng",
+      "traits": [
+        {
+          "id": "mui-hac-khi-dot",
+          "label": "Mùi hắc, khét khi đốt"
+        },
+        {
+          "id": "vi-trai-cay",
+          "label": "Vị trái cây ngọt gắt như nho, xoài, dâu"
+        },
+        {
+          "id": "vi-dang",
+          "label": "Vị hơi đắng lạ"
+        },
+        {
+          "id": "ngam-tan-luoi",
+          "label": "Dùng bằng cách ngậm tan trên lưỡi"
+        }
+      ]
+    },
+    {
+      "id": "quang-cao",
+      "label": "Lời quảng cáo và nguồn bán",
+      "traits": [
+        {
+          "id": "quang-cao-khong-mui",
+          "label": "Được quảng cáo là không mùi"
+        },
+        {
+          "id": "quang-cao-thu-gian",
+          "label": "Được quảng cáo giúp thư giãn, hưng phấn, ngủ ngon"
+        },
+        {
+          "id": "mua-qua-mang",
+          "label": "Bán trôi nổi qua mạng"
+        },
+        {
+          "id": "pha-vao-do-uong",
+          "label": "Bị pha lén vào đồ uống"
+        },
+        {
+          "id": "khong-don-bac-si",
+          "label": "Thuốc không có đơn bác sĩ"
+        }
+      ]
+    }
+  ],
+  "typeTraits": {
+    "thuoc-phien": [
+      "khoi-nhua-nau",
+      "mui-hac-khi-dot",
+      "khong-tem-phu"
+    ],
+    "cay-can-sa": [
+      "la-thao-moc-kho",
+      "mui-hac-khi-dot",
+      "tinh-dau-pod"
+    ],
+    "la-khat": [
+      "la-thao-moc-kho",
+      "khong-tem-phu",
+      "tui-zip-nho",
+      "quang-cao-thu-gian"
+    ],
+    "nam-psilocybe": [
+      "nam",
+      "nam-doi-mau"
+    ],
+    "cocaine": [
+      "bot-trang",
+      "tui-zip-nho",
+      "khong-tem-phu"
+    ],
+    "morphine": [
+      "ong-tiem",
+      "khong-don-bac-si"
+    ],
+    "heroin": [
+      "bot-trang",
+      "tui-zip-nho",
+      "giay-bac-chay"
+    ],
+    "methamphetamine": [
+      "tinh-the-lap-lanh",
+      "ong-thuy-tinh",
+      "pha-vao-do-uong"
+    ],
+    "ketamine": [
+      "bot-trang",
+      "tui-zip-nho",
+      "vi-dang",
+      "pha-vao-do-uong"
+    ],
+    "mdma": [
+      "vien-nen-mau",
+      "tui-zip-nho"
+    ],
+    "fentanyl": [
+      "bot-trang",
+      "chat-long-lo-nho",
+      "khong-don-bac-si"
+    ],
+    "lsd": [
+      "giay-in-hinh",
+      "ngam-tan-luoi"
+    ],
+    "nuoc-bien-ghb": [
+      "chat-long-lo-nho",
+      "bot-trang",
+      "khong-tem-phu",
+      "pha-vao-do-uong"
+    ],
+    "nuoc-vui": [
+      "bot-mau-pha-nuoc",
+      "vi-trai-cay",
+      "bao-bi-sac-so",
+      "khong-tem-phu",
+      "mua-qua-mang"
+    ],
+    "banh-luoi": [
+      "banh-keo",
+      "nhan-nuoc-ngoai",
+      "quang-cao-thu-gian"
+    ],
+    "etomidate": [
+      "tinh-dau-pod",
+      "quang-cao-khong-mui",
+      "quang-cao-thu-gian",
+      "khong-tem-phu"
+    ],
+    "can-sa-tong-hop": [
+      "la-thao-moc-kho",
+      "tui-zip-nho",
+      "bao-bi-sac-so",
+      "tinh-dau-pod",
+      "mui-hac-khi-dot"
+    ]
+  }
+}

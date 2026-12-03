@@ -5,6 +5,8 @@ const VALID_GROUPS = new Set([
   'nup-bong'
 ]);
 
+const MIN_TRAITS_PER_TYPE = 2;
+
 export const BANNED_SAFETY_PHRASES = [
   'an toàn',
   'không chứa ma túy',
@@ -151,6 +153,53 @@ export function validateConfig(cfg) {
     !String(cfg.inbox.url || '').startsWith('mailto:')
   ) {
     errors.push('inbox đã verified nhưng url không hợp lệ');
+  }
+  return errors;
+}
+
+/**
+ * Kiểm tra traits.json: nhóm, đặc điểm và bảng gắn đặc điểm cho từng loại ma túy.
+ */
+export function validateTraits(traits, types = []) {
+  const errors = [];
+  if (typeof traits?.reviewed !== 'boolean') errors.push('traits.reviewed phải là boolean');
+  const groups = Array.isArray(traits?.groups) ? traits.groups : [];
+  if (groups.length === 0) errors.push('traits.groups phải là mảng không rỗng');
+
+  const traitIds = new Set();
+  for (const group of groups) {
+    if (!group?.id || !group?.label) errors.push(`nhóm thiếu id hoặc label: ${JSON.stringify(group)}`);
+    for (const trait of Array.isArray(group?.traits) ? group.traits : []) {
+      if (!trait?.id || !trait?.label) errors.push(`đặc điểm thiếu id hoặc label trong nhóm ${group?.id}`);
+      else if (traitIds.has(trait.id)) errors.push(`trùng id đặc điểm "${trait.id}"`);
+      else traitIds.add(trait.id);
+      checkForbiddenText(trait?.label, `traits.${trait?.id}`, errors);
+    }
+  }
+
+  const typeTraits = traits?.typeTraits || {};
+  const typeIds = new Set(types.map((t) => t.id));
+  for (const id of typeIds) {
+    if (!typeTraits[id]) errors.push(`loại "${id}" chưa được gắn đặc điểm`);
+  }
+  const used = new Set();
+  const signatures = new Map();
+  for (const [typeId, ids] of Object.entries(typeTraits)) {
+    if (!typeIds.has(typeId)) errors.push(`typeTraits có loại không tồn tại "${typeId}"`);
+    if (!Array.isArray(ids) || ids.length < MIN_TRAITS_PER_TYPE) {
+      errors.push(`loại "${typeId}" cần ít nhất ${MIN_TRAITS_PER_TYPE} đặc điểm`);
+      continue;
+    }
+    for (const id of ids) {
+      if (!traitIds.has(id)) errors.push(`loại "${typeId}" gắn đặc điểm không tồn tại "${id}"`);
+      used.add(id);
+    }
+    const signature = [...ids].sort().join(',');
+    if (signatures.has(signature)) errors.push(`loại "${typeId}" trùng hoàn toàn đặc điểm với "${signatures.get(signature)}"`);
+    signatures.set(signature, typeId);
+  }
+  for (const id of traitIds) {
+    if (!used.has(id)) errors.push(`đặc điểm "${id}" không được loại nào dùng`);
   }
   return errors;
 }
