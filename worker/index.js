@@ -75,8 +75,8 @@ async function handleSearch(request, env, ctx) {
     const docs = await docsPromise;
     const [queryVec] = await embed(env, [q]);
     return json({ results: cosineTopK(queryVec, docs, TOP_K) });
-  } catch (err) {
-    return json({ error: 'ai unavailable', reason: String(err?.message || err) }, 503);
+  } catch {
+    return json({ error: 'ai unavailable' }, 503);
   }
 }
 
@@ -97,9 +97,9 @@ async function handleOpener(request, env) {
       temperature: OPENER_TEMPERATURE
     });
     const text = typeof response === 'string' ? response.trim() : '';
-    return json({ opener: isSafeOpener(text) ? text : null, reason: 'filtered', raw: response });
-  } catch (err) {
-    return json({ opener: null, reason: String(err?.message || err) });
+    return json({ opener: isSafeOpener(text) ? text : null });
+  } catch {
+    return json({ opener: null });
   }
 }
 
