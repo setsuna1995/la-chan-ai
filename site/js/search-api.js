@@ -1,4 +1,5 @@
-const VECTOR_TIMEOUT_MS = 1500;
+// Khởi động lạnh của Worker (embed lại các mục) đo được tới khoảng 5s; kết quả BM25 đã hiện trước nên chờ lâu không chặn người dùng.
+const VECTOR_TIMEOUT_MS = 5000;
 const OPENER_TIMEOUT_MS = 3000;
 
 function hasServer() {

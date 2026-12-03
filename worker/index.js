@@ -64,12 +64,15 @@ function readQuery(body) {
   return q.length >= 1 && q.length <= MAX_QUERY_LENGTH ? q : null;
 }
 
-async function handleSearch(request, env) {
+async function handleSearch(request, env, ctx) {
   const q = readQuery(await request.json().catch(() => null));
   if (!q) return json({ error: 'invalid query' }, 400);
   try {
     const qa = await loadQa(env, request.url);
-    const docs = await getDocVectors(env, qa);
+    // Giữ việc embed các mục chạy tiếp kể cả khi client hủy request, để isolate vẫn có cache cho lần sau.
+    const docsPromise = getDocVectors(env, qa);
+    ctx?.waitUntil(docsPromise.catch(() => {}));
+    const docs = await docsPromise;
     const [queryVec] = await embed(env, [q]);
     return json({ results: cosineTopK(queryVec, docs, TOP_K) });
   } catch (err) {
@@ -103,10 +106,10 @@ async function handleOpener(request, env) {
 const ROUTES = { '/api/search': handleSearch, '/api/opener': handleOpener };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const handler = ROUTES[new URL(request.url).pathname];
     if (!handler) return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
-    return handler(request, env);
+    return handler(request, env, ctx);
   }
 };
