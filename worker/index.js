@@ -2,7 +2,7 @@ import { cosineTopK } from './vector.js';
 import { isSafeOpener } from './opener-filter.js';
 
 const EMBED_MODEL = '@cf/baai/bge-m3';
-const OPENER_MODEL = '@cf/google/gemma-3-12b-it';
+const OPENER_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const MAX_QUERY_LENGTH = 300;
 const TOP_K = 5;
 const EMBED_BATCH_SIZE = 50;
