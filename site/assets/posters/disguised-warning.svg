@@ -5,68 +5,93 @@
       <stop offset="55%" stop-color="#FFFBEB"/>
       <stop offset="100%" stop-color="#FFF1F2"/>
     </linearGradient>
-    <linearGradient id="lensGrad" x1="180" y1="70" x2="430" y2="290" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563EB"/>
+    <linearGradient id="pouchGrad" x1="0" y1="0" x2="96" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="cupGrad" x1="0" y1="0" x2="90" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="shieldGrad" x1="395" y1="150" x2="520" y2="310" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981"/>
+    <linearGradient id="vapeGrad" x1="0" y1="0" x2="40" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="lensRing" x1="170" y1="70" x2="360" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="10" y1="0" x2="106" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
       <stop offset="100%" stop-color="#059669"/>
     </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
   </defs>
+
   <rect width="640" height="400" rx="24" fill="url(#bgWarn)"/>
-  <circle cx="115" cy="95" r="78" fill="#DBEAFE" opacity="0.7"/>
-  <circle cx="535" cy="310" r="95" fill="#FDE68A" opacity="0.45"/>
-  <circle cx="485" cy="82" r="52" fill="#FFE4E6" opacity="0.65"/>
+  <circle cx="110" cy="88" r="82" fill="#DBEAFE" opacity="0.68"/>
+  <circle cx="532" cy="306" r="102" fill="#FDE68A" opacity="0.46"/>
+  <circle cx="486" cy="76" r="54" fill="#FFE4E6" opacity="0.62"/>
+  <ellipse cx="290" cy="322" rx="205" ry="18" fill="#CBD5E1" opacity="0.32"/>
 
-  <!-- Suspicious disguised items: colorful drink pouch, candy bag, vape pen -->
-  <g transform="translate(106 136) rotate(-7)">
-    <rect x="0" y="18" width="96" height="128" rx="18" fill="#FB7185" stroke="#0F172A" stroke-width="4"/>
-    <path d="M16 18 L24 0 H72 L80 18 Z" fill="#F43F5E" stroke="#0F172A" stroke-width="4"/>
-    <circle cx="48" cy="78" r="24" fill="#FEF08A"/>
-    <circle cx="48" cy="78" r="11" fill="#F97316"/>
-    <rect x="24" y="114" width="48" height="10" rx="5" fill="#FFFFFF" opacity="0.88"/>
+  <!-- Disguised candy pouch -->
+  <g transform="translate(88 134) rotate(-8)" filter="url(#softShadow)">
+    <rect x="0" y="18" width="94" height="128" rx="18" fill="url(#pouchGrad)"/>
+    <path d="M14 18 L22 0 H72 L80 18 Z" fill="#F43F5E"/>
+    <circle cx="47" cy="74" r="25" fill="#FEF08A" opacity="0.95"/>
+    <circle cx="38" cy="64" r="7" fill="#F59E0B"/>
+    <circle cx="56" cy="64" r="7" fill="#F59E0B"/>
+    <circle cx="47" cy="81" r="12" fill="#FB923C"/>
+    <rect x="22" y="114" width="50" height="8" rx="4" fill="#FFFFFF" opacity="0.72"/>
   </g>
 
-  <g transform="translate(218 158) rotate(5)">
-    <rect x="0" y="0" width="94" height="114" rx="16" fill="#FBBF24" stroke="#0F172A" stroke-width="4"/>
-    <rect x="14" y="22" width="66" height="42" rx="10" fill="#FFFFFF" opacity="0.92"/>
-    <circle cx="34" cy="43" r="10" fill="#EC4899"/>
-    <circle cx="58" cy="43" r="10" fill="#8B5CF6"/>
-    <rect x="18" y="78" width="58" height="10" rx="5" fill="#0F172A" opacity="0.16"/>
+  <!-- Disguised colorful drink cup -->
+  <g transform="translate(198 144) rotate(4)" filter="url(#softShadow)">
+    <path d="M58 26 L72 -8" stroke="#0EA5E9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M8 34 H84 L74 134 A10 10 0 0 1 64 143 H28 A10 10 0 0 1 18 134 Z" fill="url(#cupGrad)"/>
+    <rect x="2" y="22" width="88" height="15" rx="7.5" fill="#FFFFFF"/>
+    <ellipse cx="46" cy="86" rx="24" ry="20" fill="#FFFFFF" opacity="0.22"/>
+    <circle cx="38" cy="112" r="5.5" fill="#0F172A" opacity="0.24"/>
+    <circle cx="53" cy="118" r="5.5" fill="#0F172A" opacity="0.24"/>
+    <circle cx="47" cy="103" r="4.5" fill="#0F172A" opacity="0.24"/>
   </g>
 
-  <g transform="translate(342 122) rotate(14)">
-    <rect x="0" y="22" width="38" height="136" rx="12" fill="#38BDF8" stroke="#0F172A" stroke-width="4"/>
-    <rect x="9" y="0" width="20" height="24" rx="5" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
-    <rect x="11" y="54" width="16" height="34" rx="8" fill="#E0F2FE"/>
-    <circle cx="19" cy="126" r="6" fill="#0F172A"/>
+  <!-- Disguised sleek vape pod -->
+  <g transform="translate(314 114) rotate(13)" filter="url(#softShadow)">
+    <rect x="0" y="26" width="42" height="142" rx="15" fill="url(#vapeGrad)"/>
+    <path d="M10 26 L13 4 A4 4 0 0 1 17 0 H25 A4 4 0 0 1 29 4 L32 26 Z" fill="#1E293B"/>
+    <rect x="11" y="50" width="20" height="40" rx="10" fill="#EDE9FE" opacity="0.92"/>
+    <circle cx="21" cy="128" r="6" fill="#38BDF8"/>
+    <circle cx="21" cy="128" r="10" fill="#38BDF8" opacity="0.24"/>
   </g>
 
-  <!-- Magnifying glass inspecting -->
-  <g>
-    <circle cx="268" cy="186" r="88" fill="#FFFFFF" fill-opacity="0.58" stroke="url(#lensGrad)" stroke-width="14"/>
-    <circle cx="268" cy="186" r="70" stroke="#93C5FD" stroke-width="3" stroke-dasharray="8 8"/>
-    <path d="M196 254 L142 308" stroke="#1E293B" stroke-width="20" stroke-linecap="round"/>
-    <path d="M196 254 L142 308" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
-  </g>
-
-  <!-- Amber warning badge inside lens -->
-  <g transform="translate(240 154)">
-    <path d="M28 6 L54 52 H2 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M28 22 V35" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
-    <circle cx="28" cy="43" r="3" fill="#0F172A"/>
+  <!-- Magnifying glass inspecting with warning badge -->
+  <g filter="url(#softShadow)">
+    <path d="M188 242 L132 298" stroke="#1E293B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M188 242 L132 298" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="258" cy="176" r="88" fill="#FFFFFF" fill-opacity="0.62" stroke="url(#lensRing)" stroke-width="14"/>
+    <circle cx="258" cy="176" r="68" stroke="#93C5FD" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <path d="M214 128 A56 56 0 0 1 288 120" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <g transform="translate(230 144)">
+      <path d="M28 4 L54 50 A4 4 0 0 1 50.5 56 H5.5 A4 4 0 0 1 2 50 Z" fill="#F59E0B"/>
+      <path d="M28 21 V35" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="28" cy="44" r="3" fill="#FFFFFF"/>
+    </g>
   </g>
 
   <!-- Protective shield on the right -->
-  <g transform="translate(418 164)">
-    <path d="M56 4 L106 24 V66 C106 102 82 126 56 138 C30 126 6 102 6 66 V24 Z" fill="url(#shieldGrad)" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="M36 68 L50 82 L78 50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(430 148)" filter="url(#softShadow)">
+    <circle cx="58" cy="76" r="74" fill="#10B981" opacity="0.12"/>
+    <path d="M58 4 L112 25 V70 C112 108 86 134 58 147 C30 134 4 108 4 70 V25 Z" fill="url(#shieldGrad)"/>
+    <path d="M58 16 L100 32 V69 C100 99 79 120 58 131 C37 120 16 99 16 69 V32 Z" fill="#FFFFFF" opacity="0.14"/>
+    <path d="M37 72 L52 87 L81 55" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <!-- Sparkles -->
-  <path d="M120 70 L125 84 L139 89 L125 94 L120 108 L115 94 L101 89 L115 84 Z" fill="#F59E0B"/>
-  <path d="M524 88 L528 99 L539 103 L528 107 L524 118 L520 107 L509 103 L520 99 Z" fill="#2563EB"/>
-  <circle cx="404" cy="96" r="7" fill="#10B981"/>
-  <circle cx="556" cy="204" r="6" fill="#F43F5E"/>
+  <!-- Ambient sparkles -->
+  <path d="M116 68 L121 82 L135 87 L121 92 L116 106 L111 92 L97 87 L111 82 Z" fill="#F59E0B"/>
+  <path d="M532 82 L536 93 L547 97 L536 101 L532 112 L528 101 L517 97 L528 93 Z" fill="#2563EB"/>
+  <circle cx="404" cy="90" r="6" fill="#10B981"/>
+  <circle cx="564" cy="204" r="5" fill="#F43F5E"/>
 </svg>

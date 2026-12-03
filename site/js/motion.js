@@ -2,7 +2,7 @@
   'use strict';
 
   const prefersReducedMotion = () =>
-    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.documentElement.dataset.reducedMotion === 'true';
 
   let scrollAnimId = 0;
 
@@ -343,7 +343,7 @@
 
 
   // ===== Dải minh họa (anime.js 3.2.2) =====
-  // Vào một lần khi 25% dải hiện ra, rồi các vòng lặp nhẹ. Tắt hết khi giảm chuyển động.
+  // Vào một lần khi 25% dải hiện ra, rồi các vòng lặp nhẹ. Tắt khi người dùng đặt data-reduced-motion="true".
   function setupBands() {
     const A = window.anime;
     const bands = [...document.querySelectorAll('[data-band]')];
@@ -357,27 +357,51 @@
       path.style.strokeDashoffset = len;
     });
 
+    const heroImg = document.querySelector('.hero-art .ill-img');
+    if (heroImg) {
+      A({
+        targets: heroImg,
+        scale: [0.95, 1],
+        opacity: [0.85, 1],
+        duration: 850,
+        easing: 'easeOutCubic'
+      });
+    }
+
     function enterBand(band) {
       const tl = A.timeline({ easing: 'easeOutCubic' });
       const draw = band.querySelectorAll('.draw');
       if (draw.length) {
         tl.add({ targets: draw, strokeDashoffset: [A.setDashoffset, 0], duration: 1350, easing: 'easeInOutSine' });
       }
-      tl.add({
-        targets: band.querySelectorAll('.ill-art .pop'),
-        opacity: [0, 1],
-        scale: [0.6, 1],
-        duration: 930,
-        delay: A.stagger(165),
-        easing: 'easeOutBack'
-      }, draw.length ? '-=1050' : 0)
-        .add({
-          targets: band.querySelectorAll('.ill-copy > *'),
+      const imgPop = band.querySelectorAll('.ill-img.pop');
+      const otherPops = [...band.querySelectorAll('.ill-art .pop')].filter((el) => !el.classList.contains('ill-img'));
+      if (imgPop.length) {
+        tl.add({
+          targets: imgPop,
           opacity: [0, 1],
-          translateY: [20, 0],
-          duration: 840,
-          delay: A.stagger(120)
-        }, '-=780');
+          scale: [1.06, 1],
+          duration: 850,
+          easing: 'easeOutCubic'
+        }, draw.length ? '-=1050' : 0);
+      }
+      if (otherPops.length) {
+        tl.add({
+          targets: otherPops,
+          opacity: [0, 1],
+          scale: [0.65, 1],
+          duration: 880,
+          delay: A.stagger(150),
+          easing: 'easeOutBack'
+        }, imgPop.length || draw.length ? '-=720' : 0);
+      }
+      tl.add({
+        targets: band.querySelectorAll('.ill-copy > *'),
+        opacity: [0, 1],
+        translateY: [20, 0],
+        duration: 840,
+        delay: A.stagger(120)
+      }, '-=740');
     }
 
     function enterStats(sec) {
@@ -419,6 +443,24 @@
       }
     }, { threshold: 0.25 });
     bands.forEach((el) => io.observe(el));
+
+    const revealImgs = [...document.querySelectorAll('.ab-img, .poster-img')];
+    if (revealImgs.length) {
+      const imgIo = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || seen.has(entry.target)) continue;
+          seen.add(entry.target);
+          imgIo.unobserve(entry.target);
+          A({
+            targets: entry.target,
+            scale: [1.05, 1],
+            duration: 750,
+            easing: 'easeOutCubic'
+          });
+        }
+      }, { threshold: 0.2 });
+      revealImgs.forEach((img) => imgIo.observe(img));
+    }
 
     const loop = (opts) => A({ direction: 'alternate', loop: true, easing: 'easeInOutSine', ...opts });
     loop({ targets: '.ill-art .float', translateY: [-5, 5], duration: 2550, delay: A.stagger(330) });

@@ -187,17 +187,6 @@ a, button, input {
   html {
     scroll-behavior: auto;
   }
-  [data-aos],
-  [data-aos].is-faded-past {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
 }
 
 /* Scroll progress bar & Back-to-top button */
@@ -3662,6 +3651,7 @@ a, button, input {
   .ill-band { grid-template-columns: 1fr; }
   .ill-band.is-reverse .ill-art { order: 0; }
   .ill-art svg { max-width: 280px; }
+  .ill-stage { max-width: 320px; }
 }
 
 /* ===== Giới thiệu (#sec-about) ===== */
@@ -3853,25 +3843,181 @@ a, button, input {
   opacity: 0;
 }
 
-/* ===== Ảnh minh họa bổ sung ===== */
-.hero-art svg {
-  display: block;
+/* ===== Khung ảnh minh họa 2 lớp + anime.js ===== */
+.ill-stage {
+  position: relative;
   width: 100%;
-  max-width: 220px;
-  height: auto;
-  margin: 0 auto 12px;
-  overflow: visible;
+  max-width: 380px;
+  margin: 0 auto;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.ill-stage.is-hero {
+  max-width: 240px;
+  margin: 0 auto 14px;
 }
 
 @media (min-width: 860px) {
-  .hero-art svg { max-width: 300px; }
+  .ill-stage.is-hero { max-width: 300px; }
 }
 
+.ill-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 38 / 25;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ill-stage.is-square .ill-img {
+  aspect-ratio: 4 / 3;
+  object-position: center 35%;
+}
+
+.ill-badge.is-shield {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(5, 150, 105, 0.28);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #065F46;
+  pointer-events: none;
+}
+
+.ill-badge.is-shield svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.ill-sparkle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px !important;
+  max-width: 34px !important;
+  height: 34px;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+.ill-steps-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(29, 78, 216, 0.14);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+  pointer-events: none;
+}
+
+.ill-steps-line {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(100% - 36px) !important;
+  max-width: none !important;
+  height: 10px !important;
+  margin: 0 !important;
+  z-index: 0;
+}
+
+.ill-step-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.ill-step-pill.is-stop { background: #FFE4E6; color: #9F1239; border: 1px solid #FECDD3; }
+.ill-step-pill.is-shield { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+.ill-step-pill.is-call { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+
+.ill-heart {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+}
+
+.ill-heart svg {
+  width: 18px !important;
+  max-width: 18px !important;
+  height: 18px;
+  margin: 0 !important;
+}
+
+.ill-heart.is-left { top: 10px; left: 10px; }
+.ill-heart.is-right { bottom: 10px; right: 10px; }
+
+.ill-burst {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px !important;
+  max-width: 34px !important;
+  height: 34px;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+/* ===== Ảnh minh họa bổ sung ===== */
 .ab-art {
   margin: -4px -4px 0;
   padding: 10px 8px 4px;
   border-radius: var(--r-md);
   background: #F3F8FF;
+}
+
+.ab-art.has-img {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(29, 78, 216, 0.08);
+}
+
+.ab-art .ab-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  will-change: transform;
 }
 
 .ab-art svg {
@@ -3900,9 +4046,13 @@ a, button, input {
   margin-bottom: 12px;
 }
 
-.fallback-art svg {
+.fallback-art .fallback-img {
   width: 100%;
-  max-width: 220px;
+  max-width: 240px;
   height: auto;
+  aspect-ratio: 38 / 25;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 .hint-box { align-items: center; }
