@@ -213,3 +213,24 @@ test('fuseRankings: vector chênh ít thì giữ nguyên suggest', () => {
   ]);
   assert.deepEqual(res, findAnswer(q, REAL_QA));
 });
+
+test('fuseRankings: BM25 fallback nhưng vector chắc chủ đề (top ≥ 0,55) → gợi ý từ vector', () => {
+  const q = 'bạn rủ mình uống nước có mùi lạ';
+  assert.equal(findAnswer(q, REAL_QA).status, 'fallback');
+  const res = fuseRankings(q, REAL_QA, [
+    { id: 'nuoc-vui-2', score: 0.6193 },
+    { id: 'pdf-th-3', score: 0.6097 },
+    { id: 'nuoc-xoai-2', score: 0.6095 },
+    { id: 'tinh-huong-ban-co-dau-hieu-1', score: 0.5962 },
+    { id: 'pdf-th-15', score: 0.5864 }
+  ]);
+  assert.equal(res.status, 'suggest');
+  assert.deepEqual(res.suggestions.map((s) => s.id), ['nuoc-vui-2', 'pdf-th-3', 'nuoc-xoai-2']);
+});
+
+test('snapshot vector thật: câu ngoài chủ đề vẫn fallback', () => {
+  for (const q of ['máy giặt', 'thời tiết hôm nay', 'điểm thi đại học', 'công thức nấu phở']) {
+    const row = VECTOR_SNAPSHOT.find((r) => r.q === q);
+    assert.equal(fuseRankings(q, REAL_QA, row.vectors).status, 'fallback', q);
+  }
+});

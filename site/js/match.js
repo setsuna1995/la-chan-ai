@@ -220,6 +220,18 @@ export function findAnswer(query, qa) {
 // Đo trên /api/search thật: khi cosine hạng 1 hơn hạng 2 từ 0,08 trở lên thì vector luôn đúng,
 // dưới mức đó vector sai khoảng một nửa và không tách được câu không liên quan.
 const VECTOR_CONFIDENT_GAP = 0.08;
+// Câu ngoài chủ đề có cosine hạng 1 tối đa khoảng 0,49; từ 0,55 trở lên thì câu hỏi chắc chắn thuộc chủ đề,
+// đủ để gợi ý (không đủ để tự trả lời, vì vector chọn sai mục vẫn có thể đạt tới khoảng 0,59).
+const VECTOR_SUGGEST_FLOOR = 0.55;
+
+function suggestOnTopic(base, vectorResults, byId) {
+  const suggestions = vectorResults
+    .filter((r) => r.score >= VECTOR_SUGGEST_FLOOR)
+    .map((r) => byId.get(r.id))
+    .filter(Boolean)
+    .slice(0, MAX_SUGGESTIONS);
+  return suggestions.length > 0 ? { status: 'suggest', suggestions, score: base.score } : base;
+}
 
 function confidentVectorItem(vectorResults, byId) {
   const [first, second] = vectorResults;
@@ -236,8 +248,9 @@ export function fuseRankings(query, qa, vectorResults) {
   const vectors = Array.isArray(vectorResults) ? vectorResults : [];
   if (base.status === 'empty' || base.status === 'match') return base;
 
-  const top = confidentVectorItem(vectors, new Map(qa.map((item) => [item.id, item])));
-  if (!top) return base;
+  const byId = new Map(qa.map((item) => [item.id, item]));
+  const top = confidentVectorItem(vectors, byId);
+  if (!top) return base.status === 'fallback' ? suggestOnTopic(base, vectors, byId) : base;
 
   if (base.status === 'suggest') {
     if (base.suggestions.includes(top)) return { status: 'match', item: top, score: base.score };
