@@ -1479,6 +1479,93 @@ a, button, input {
   color: #FFFFFF;
 }
 
+.trait-checker {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+}
+
+.trait-checker > summary {
+  min-height: 48px;
+  padding: 12px 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.trait-body {
+  padding: 0 15px 15px;
+}
+
+.trait-group {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.trait-group legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.trait-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.trait-option input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.trait-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trait-result {
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--g-sky);
+}
+
+.trait-result-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trait-result-score {
+  font-weight: 700;
+  color: var(--action);
+}
+
+.trait-result-matched {
+  margin: 6px 0 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.trait-message,
+.trait-warning {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.trait-warning {
+  font-weight: 600;
+}
+
 .hint-box {
   margin-top: 14px;
   padding: 13px 15px;

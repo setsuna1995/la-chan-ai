@@ -300,3 +300,47 @@ def test_approved_fixture_hides_preview_banner(approved_url: str) -> None:
         assert href.startswith("tel:")
         assert page.locator("#inbox-btn").is_visible()
         browser.close()
+
+
+TRAIT_WARNING = "Không khớp loại nào không có nghĩa là món đồ vô hại."
+
+
+def test_trait_checker_hidden_until_reviewed_then_scores(live_url: str) -> None:
+    traits = json.loads((SITE_DIR / "data" / "traits.json").read_text(encoding="utf-8"))
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto(live_url)
+        page.wait_for_selector("#query-input")
+        if traits["reviewed"] is not True:
+            assert not page.locator("#trait-checker").is_visible()
+        page.close()
+
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.route("**/data/traits.json", lambda route: route.fulfill(json={**traits, "reviewed": True}))
+        page.goto(live_url)
+        page.wait_for_selector("#trait-checker:not([hidden])")
+        page.locator("#trait-checker > summary").click()
+        assert page.get_by_text("Tích những gì bạn nhìn thấy").is_visible()
+        assert page.get_by_text(TRAIT_WARNING).is_visible()
+
+        page.get_by_label("Gói bột màu hoặc sirô để pha nước").check()
+        page.get_by_label("Vị trái cây ngọt gắt như nho, xoài, dâu").check()
+        first = page.locator(".trait-result").first
+        assert "nước vui" in first.inner_text().lower()
+        assert "Khớp 2/5 đặc điểm" in first.inner_text()
+        assert page.locator(".trait-result").count() <= 3
+        assert page.get_by_text(TRAIT_WARNING).is_visible()
+
+        first.get_by_role("button", name="Xem thẻ cảnh báo").click()
+        page.wait_for_timeout(1500)
+        card_box = page.locator("#type-nuoc-vui").bounding_box()
+        assert card_box and 0 <= card_box["y"] < 844
+
+        page.locator("#trait-checker > summary").scroll_into_view_if_needed()
+        page.get_by_role("button", name="Bỏ chọn tất cả").click()
+        page.wait_for_timeout(100)
+        assert page.locator(".trait-result").count() == 0
+        assert page.locator("#trait-checker input:checked").count() == 0
+        browser.close()

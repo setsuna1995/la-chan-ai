@@ -1,6 +1,7 @@
 import { findAnswer, fuseRankings, rankBm25, FALLBACK_TEXT, normalize } from './match.js';
 import { fetchVectorResults, fetchOpener, fetchPick, hasServer } from './search-api.js';
 import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
+import { setupTraitChecker } from './trait-checker.js';
 
 const GROUP_LABELS = {
   'tu-nhien': 'Tự nhiên',
@@ -1197,11 +1198,13 @@ function setupCardBuilder() {
 async function init() {
   setupCardBuilder();
 
-  const [qa, types, cfg] = await Promise.all([
+  const [qa, types, cfg, traits] = await Promise.all([
     fetch('./data/qa.json').then((r) => r.json()),
     fetch('./data/types.json').then((r) => r.json()),
-    fetch('./data/config.json').then((r) => r.json())
+    fetch('./data/config.json').then((r) => r.json()),
+    fetch('./data/traits.json').then((r) => r.json())
   ]);
+  setupTraitChecker({ traits, types, onShowType: scrollToTypeCard });
 
   const heroQaCount = document.getElementById('hero-qa-count');
   if (heroQaCount) {
