@@ -126,7 +126,13 @@ def test_mobile_site_smoke_and_screenshots(live_url: str) -> None:
         for i in range(3):
             p_img = posters.nth(i)
             p_img.scroll_into_view_if_needed()
-            assert p_img.evaluate("el => el.complete && el.naturalWidth > 0"), f"Poster {i} chưa tải"
+            # Ảnh dùng loading="lazy": chờ sự kiện load thay vì đọc trạng thái ngay sau khi cuộn tới.
+            assert p_img.evaluate(
+                """el => el.complete && el.naturalWidth > 0 ? true : new Promise((resolve) => {
+                    el.addEventListener("load", () => resolve(el.naturalWidth > 0), { once: true });
+                    el.addEventListener("error", () => resolve(false), { once: true });
+                })"""
+            ), f"Poster {i} chưa tải"
 
         for tab_name in ("phap-luat", "tinh-huong"):
             tab_btn = page.locator(f".qa-tab-btn[data-tab='{tab_name}']")
