@@ -1,4 +1,5 @@
-import { findAnswer, FALLBACK_TEXT, normalize } from './match.js';
+import { findAnswer, fuseRankings, FALLBACK_TEXT, normalize } from './match.js';
+import { fetchVectorResults, fetchOpener } from './search-api.js';
 import { CARD_THEMES, cleanName, cardLines, drawCard } from './card.js';
 
 const GROUP_LABELS = {
@@ -226,7 +227,37 @@ function scrollToTypeCard(typeId) {
   setTimeout(() => target.classList.remove('is-highlighted'), 2000);
 }
 
-function renderAssistant(query, qa, typeGroupMap, forcedItem = null) {
+function isCurrentQuery(query) {
+  return document.getElementById('query-input').value === query;
+}
+
+function resultIds(res) {
+  if (res.status === 'match') return [res.item.id];
+  return (res.suggestions || []).map((s) => s.id);
+}
+
+function sameResult(a, b) {
+  return a.status === b.status && resultIds(a).join() === resultIds(b).join();
+}
+
+async function enhanceWithVector(query, baseRes, qa, typeGroupMap) {
+  const vectors = await fetchVectorResults(query);
+  if (vectors.length === 0 || !isCurrentQuery(query)) return;
+  const fused = fuseRankings(query, qa, vectors);
+  if (!sameResult(fused, baseRes)) {
+    renderAssistant(query, qa, typeGroupMap, null, fused);
+  }
+}
+
+async function showOpener(query, itemId) {
+  const opener = await fetchOpener(query, itemId);
+  const box = document.querySelector('#assistant-result .answer-box');
+  if (!opener || !isCurrentQuery(query) || box?.dataset.itemId !== itemId) return;
+  if (box.querySelector('.qa-opener')) return;
+  box.prepend(el('p', 'qa-opener', opener));
+}
+
+function renderAssistant(query, qa, typeGroupMap, forcedItem = null, presetResult = null) {
   const hint = document.getElementById('assistant-hint');
   const container = document.getElementById('assistant-result');
   const input = document.getElementById('query-input');
@@ -239,12 +270,20 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null) {
   }
   container.replaceChildren();
 
-  const res = forcedItem ? { status: 'match', item: forcedItem } : findAnswer(query, qa);
+  const res = presetResult || (forcedItem ? { status: 'match', item: forcedItem } : findAnswer(query, qa));
   if (res.status === 'empty') {
     hint.hidden = false;
     return;
   }
   hint.hidden = true;
+
+  const typedQuery = !forcedItem;
+  if (typedQuery && !presetResult) {
+    enhanceWithVector(query, res, qa, typeGroupMap);
+  }
+  if (typedQuery && res.status === 'match') {
+    showOpener(query, res.item.id);
+  }
 
   const resetQuery = () => {
     input.value = '';
@@ -255,6 +294,7 @@ function renderAssistant(query, qa, typeGroupMap, forcedItem = null) {
   if (res.status === 'match') {
     const cat = getQaCategory(res.item, typeGroupMap);
     const box = el('div', 'answer-box');
+    box.dataset.itemId = res.item.id;
 
     const head = el('div', 'qa-answer-head');
     const meta = el('div', 'qa-answer-meta');

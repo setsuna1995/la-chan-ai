@@ -1,0 +1,37 @@
+const VECTOR_TIMEOUT_MS = 1500;
+const OPENER_TIMEOUT_MS = 3000;
+
+function hasServer() {
+  return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+}
+
+async function postJson(path, body, timeoutMs) {
+  if (!hasServer()) return null;
+  try {
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs)
+    });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Kết quả vector từ Worker; mảng rỗng khi không có mạng, timeout hoặc server lỗi.
+ */
+export async function fetchVectorResults(query) {
+  const data = await postJson('/api/search', { q: query }, VECTOR_TIMEOUT_MS);
+  return Array.isArray(data?.results) ? data.results : [];
+}
+
+/**
+ * Câu mở đầu do LLM viết (đã lọc ở Worker); null khi không có.
+ */
+export async function fetchOpener(query, id) {
+  const data = await postJson('/api/opener', { q: query, id }, OPENER_TIMEOUT_MS);
+  return typeof data?.opener === 'string' ? data.opener : null;
+}

@@ -1616,6 +1616,15 @@ a, button, input {
   overflow-wrap: break-word;
 }
 
+.qa-opener {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  font-style: italic;
+  animation: detailReveal 0.45s ease-out both;
+}
+
 .qa-answer-body {
   padding: 16px;
   display: flex;
