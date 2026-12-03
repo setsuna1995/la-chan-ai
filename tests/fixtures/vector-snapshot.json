@@ -1,0 +1,1276 @@
+[
+ {
+  "q": "nuoc vui la gi",
+  "expectId": "nuoc-vui-1",
+  "vectors": [
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.5027
+   },
+   {
+    "id": "nuoc-vui-2",
+    "score": 0.4885
+   },
+   {
+    "id": "tinh-huong-thuoc-nho-mat-1",
+    "score": 0.4791
+   },
+   {
+    "id": "nuoc-vui-1",
+    "score": 0.4708
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4627
+   }
+  ]
+ },
+ {
+  "q": "nước sướng có nguy hiểm ko",
+  "expectId": "nuoc-vui-1",
+  "vectors": [
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.5041
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.5023
+   },
+   {
+    "id": "tinh-huong-mua-online-2",
+    "score": 0.5012
+   },
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.4983
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4975
+   }
+  ]
+ },
+ {
+  "q": "bạn mình uống nước lạ xong chóng mặt",
+  "expectId": "nuoc-vui-2",
+  "vectors": [
+   {
+    "id": "nuoc-vui-2",
+    "score": 0.5292
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.5156
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5144
+   },
+   {
+    "id": "pdf-th-3",
+    "score": 0.4952
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4923
+   }
+  ]
+ },
+ {
+  "q": "ghb là gì",
+  "expectId": "nuoc-bien-1",
+  "vectors": [
+   {
+    "id": "nuoc-bien-1",
+    "score": 0.4962
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.3856
+   },
+   {
+    "id": "cbd-gia-1",
+    "score": 0.357
+   },
+   {
+    "id": "tinh-huong-gioi-thieu-1",
+    "score": 0.3562
+   },
+   {
+    "id": "tem-giay-1",
+    "score": 0.3528
+   }
+  ]
+ },
+ {
+  "q": "crispy fruit có phải nước trái cây không",
+  "expectId": "nuoc-xoai-1",
+  "vectors": [
+   {
+    "id": "nuoc-xoai-1",
+    "score": 0.5965
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.5049
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4654
+   },
+   {
+    "id": "nam-thuc-than-1",
+    "score": 0.4631
+   },
+   {
+    "id": "tra-sua-pha-1",
+    "score": 0.4614
+   }
+  ]
+ },
+ {
+  "q": "co my k2 co gay nghien khong",
+  "expectId": "co-my-1",
+  "vectors": [
+   {
+    "id": "co-my-1",
+    "score": 0.4967
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4491
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4399
+   },
+   {
+    "id": "ketamine-2",
+    "score": 0.4352
+   },
+   {
+    "id": "tinh-huong-mua-online-2",
+    "score": 0.4346
+   }
+  ]
+ },
+ {
+  "q": "lazy cakes là bánh gì",
+  "expectId": "banh-luoi-1",
+  "vectors": [
+   {
+    "id": "banh-luoi-1",
+    "score": 0.5961
+   },
+   {
+    "id": "tinh-huong-cong-truong-1",
+    "score": 0.4423
+   },
+   {
+    "id": "banh-luoi-2",
+    "score": 0.4311
+   },
+   {
+    "id": "keo-deo-1",
+    "score": 0.4282
+   },
+   {
+    "id": "nam-thuc-than-2",
+    "score": 0.4245
+   }
+  ]
+ },
+ {
+  "q": "pod etomidate",
+  "expectId": "pod-chill-1",
+  "vectors": [
+   {
+    "id": "pod-chill-1",
+    "score": 0.5351
+   },
+   {
+    "id": "pod-chill-2",
+    "score": 0.3963
+   },
+   {
+    "id": "ketamine-2",
+    "score": 0.3714
+   },
+   {
+    "id": "tinh-huong-bao-tin-1",
+    "score": 0.3463
+   },
+   {
+    "id": "tinh-huong-phu-huynh-1",
+    "score": 0.334
+   }
+  ]
+ },
+ {
+  "q": "hút pod xong bị cứng tay chân ngất xỉu",
+  "expectId": "pod-chill-2",
+  "vectors": [
+   {
+    "id": "pod-chill-2",
+    "score": 0.5363
+   },
+   {
+    "id": "ketamine-2",
+    "score": 0.5063
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4954
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4943
+   },
+   {
+    "id": "pdf-th-15",
+    "score": 0.4939
+   }
+  ]
+ },
+ {
+  "q": "bạn rủ hút thử điếu thuốc lạ ở góc sân",
+  "expectId": "thuoc-la-chill-2",
+  "vectors": [
+   {
+    "id": "pdf-th-14",
+    "score": 0.4916
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4791
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4784
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4764
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4739
+   }
+  ]
+ },
+ {
+  "q": "white coffee",
+  "expectId": "ca-phe-1",
+  "vectors": [
+   {
+    "id": "ca-phe-1",
+    "score": 0.5653
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4571
+   },
+   {
+    "id": "pdf-th-3",
+    "score": 0.4279
+   },
+   {
+    "id": "so-co-la-2",
+    "score": 0.4113
+   },
+   {
+    "id": "so-co-la-1",
+    "score": 0.4099
+   }
+  ]
+ },
+ {
+  "q": "trà giúp thức khuya ôn thi tỉnh ngay",
+  "expectId": "tra-ca-phe-meth-2",
+  "vectors": [
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.4987
+   },
+   {
+    "id": "pdf-th-11",
+    "score": 0.489
+   },
+   {
+    "id": "tra-ca-phe-meth-1",
+    "score": 0.4872
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4865
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4807
+   }
+  ]
+ },
+ {
+  "q": "happy 5",
+  "expectId": "happy-5-1",
+  "vectors": [
+   {
+    "id": "happy-5-1",
+    "score": 0.5614
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.4066
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4023
+   },
+   {
+    "id": "tinh-huong-bong-cuoi-1",
+    "score": 0.3838
+   },
+   {
+    "id": "so-co-la-2",
+    "score": 0.3827
+   }
+  ]
+ },
+ {
+  "q": "erimin",
+  "expectId": "happy-5-1",
+  "vectors": [
+   {
+    "id": "happy-5-1",
+    "score": 0.4296
+   },
+   {
+    "id": "pdf-th-9",
+    "score": 0.3159
+   },
+   {
+    "id": "pod-chill-1",
+    "score": 0.3121
+   },
+   {
+    "id": "pdf-th-15",
+    "score": 0.3097
+   },
+   {
+    "id": "tinh-huong-mua-online-1",
+    "score": 0.2994
+   }
+  ]
+ },
+ {
+  "q": "tinh dầu cbd có vô hại không",
+  "expectId": "cbd-gia-1",
+  "vectors": [
+   {
+    "id": "cbd-gia-1",
+    "score": 0.605
+   },
+   {
+    "id": "tinh-huong-can-sa-1",
+    "score": 0.514
+   },
+   {
+    "id": "pod-chill-1",
+    "score": 0.51
+   },
+   {
+    "id": "tem-giay-1",
+    "score": 0.499
+   },
+   {
+    "id": "co-my-1",
+    "score": 0.4984
+   }
+  ]
+ },
+ {
+  "q": "lsd tem giấy",
+  "expectId": "tem-giay-1",
+  "vectors": [
+   {
+    "id": "tem-giay-1",
+    "score": 0.5705
+   },
+   {
+    "id": "tinh-huong-gioi-thieu-1",
+    "score": 0.4404
+   },
+   {
+    "id": "cbd-gia-1",
+    "score": 0.4285
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4258
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.424
+   }
+  ]
+ },
+ {
+  "q": "kẹo dẻo có ma túy vị có khác không",
+  "expectId": "keo-deo-2",
+  "vectors": [
+   {
+    "id": "tinh-huong-mua-online-2",
+    "score": 0.4717
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4673
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4664
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4632
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4594
+   }
+  ]
+ },
+ {
+  "q": "socola chill max",
+  "expectId": "so-co-la-1",
+  "vectors": [
+   {
+    "id": "so-co-la-1",
+    "score": 0.6115
+   },
+   {
+    "id": "thuoc-la-chill-1",
+    "score": 0.4542
+   },
+   {
+    "id": "so-co-la-2",
+    "score": 0.4372
+   },
+   {
+    "id": "tinh-huong-mua-online-1",
+    "score": 0.4201
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4195
+   }
+  ]
+ },
+ {
+  "q": "nấm ma thuật",
+  "expectId": "nam-thuc-than-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-thuoc-nho-mat-1",
+    "score": 0.4668
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4638
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4583
+   },
+   {
+    "id": "nam-thuc-than-2",
+    "score": 0.4549
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4496
+   }
+  ]
+ },
+ {
+  "q": "uống nhầm bột thuốc lắc thì cơ thể bị sao",
+  "expectId": "bot-hoa-qua-2",
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5315
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4993
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4987
+   },
+   {
+    "id": "nam-thuc-than-2",
+    "score": 0.4932
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4826
+   }
+  ]
+ },
+ {
+  "q": "người lạ cho trà sữa miễn phí ngoài cổng trường",
+  "expectId": "tra-sua-pha-2",
+  "vectors": [
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.5064
+   },
+   {
+    "id": "tra-ca-phe-meth-1",
+    "score": 0.4775
+   },
+   {
+    "id": "nam-thuc-than-2",
+    "score": 0.4761
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4757
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4707
+   }
+  ]
+ },
+ {
+  "q": "ketamin pha nước ngọt có nhận ra được không",
+  "expectId": "ketamine-1",
+  "vectors": [
+   {
+    "id": "ketamine-1",
+    "score": 0.5986
+   },
+   {
+    "id": "ketamine-2",
+    "score": 0.5581
+   },
+   {
+    "id": "tinh-huong-la-khat-1",
+    "score": 0.5138
+   },
+   {
+    "id": "bot-hoa-qua-2",
+    "score": 0.5066
+   },
+   {
+    "id": "tinh-huong-mua-online-2",
+    "score": 0.4985
+   }
+  ]
+ },
+ {
+  "q": "heroin bạch phiến",
+  "expectId": "heroin-1",
+  "vectors": [
+   {
+    "id": "heroin-1",
+    "score": 0.6311
+   },
+   {
+    "id": "tinh-huong-fentanyl-1",
+    "score": 0.4898
+   },
+   {
+    "id": "morphine-1",
+    "score": 0.4894
+   },
+   {
+    "id": "nuoc-bien-1",
+    "score": 0.468
+   },
+   {
+    "id": "tinh-huong-bao-tin-1",
+    "score": 0.4538
+   }
+  ]
+ },
+ {
+  "q": "fentanyl độc thế nào",
+  "expectId": "tinh-huong-fentanyl-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-fentanyl-1",
+    "score": 0.5929
+   },
+   {
+    "id": "cbd-gia-1",
+    "score": 0.5007
+   },
+   {
+    "id": "tinh-huong-thuoc-lac-1",
+    "score": 0.4995
+   },
+   {
+    "id": "tinh-huong-do-an-nhap-1",
+    "score": 0.491
+   },
+   {
+    "id": "tinh-huong-can-sa-1",
+    "score": 0.4879
+   }
+  ]
+ },
+ {
+  "q": "lá thiên đường",
+  "expectId": "tinh-huong-la-khat-1",
+  "vectors": [
+   {
+    "id": "cbd-gia-2",
+    "score": 0.4648
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4641
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.462
+   },
+   {
+    "id": "tinh-huong-bao-mat-1",
+    "score": 0.4609
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4591
+   }
+  ]
+ },
+ {
+  "q": "bị rủ thử một lần thôi không sao thì từ chối kiểu gì",
+  "expectId": "tinh-huong-bi-moi-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5038
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4825
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4816
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4805
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4786
+   }
+  ]
+ },
+ {
+  "q": "lỡ thử rồi vì tò mò giờ phải làm gì",
+  "expectId": "tinh-huong-lo-dung-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4638
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4615
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4592
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4571
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4565
+   }
+  ]
+ },
+ {
+  "q": "bị quay clip đe dọa bắt dùng tiếp",
+  "expectId": "tinh-huong-lo-dung-2",
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-2",
+    "score": 0.5907
+   },
+   {
+    "id": "tinh-huong-bao-tin-1",
+    "score": 0.4851
+   },
+   {
+    "id": "pdf-th-15",
+    "score": 0.4446
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4371
+   },
+   {
+    "id": "tinh-huong-phu-huynh-1",
+    "score": 0.4348
+   }
+  ]
+ },
+ {
+  "q": "bạn thân dạo này lờ đờ hay xin tiền",
+  "expectId": "tinh-huong-ban-co-dau-hieu-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.5139
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5125
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.5097
+   },
+   {
+    "id": "tinh-huong-dong-doi-1",
+    "score": 0.5016
+   },
+   {
+    "id": "tinh-huong-tiec-tung-1",
+    "score": 0.501
+   }
+  ]
+ },
+ {
+  "q": "đi karaoke sinh nhật sợ bị bỏ thuốc vào đồ uống",
+  "expectId": "tinh-huong-tiec-tung-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-tiec-tung-1",
+    "score": 0.5823
+   },
+   {
+    "id": "pl-hanh-chinh-3",
+    "score": 0.4957
+   },
+   {
+    "id": "tinh-huong-bong-cuoi-1",
+    "score": 0.4635
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.4517
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4451
+   }
+  ]
+ },
+ {
+  "q": "ngửi mùi có biết đồ có pha chất lạ không",
+  "expectId": "tinh-huong-kiem-tra-1",
+  "vectors": [
+   {
+    "id": "pdf-th-13",
+    "score": 0.509
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5005
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4962
+   },
+   {
+    "id": "bot-hoa-qua-2",
+    "score": 0.4944
+   },
+   {
+    "id": "tinh-huong-dong-doi-1",
+    "score": 0.4928
+   }
+  ]
+ },
+ {
+  "q": "bóng cười có sao không",
+  "expectId": "tinh-huong-bong-cuoi-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4624
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4601
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4525
+   },
+   {
+    "id": "tinh-huong-bong-cuoi-1",
+    "score": 0.4438
+   },
+   {
+    "id": "nuoc-vui-2",
+    "score": 0.4431
+   }
+  ]
+ },
+ {
+  "q": "áp lực điểm số buồn chán tâm sự với ai",
+  "expectId": "tinh-huong-tam-ly-1",
+  "vectors": [
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4872
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4852
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4843
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4809
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4801
+   }
+  ]
+ },
+ {
+  "q": "shisha",
+  "expectId": "tinh-huong-shisha-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-shisha-1",
+    "score": 0.5465
+   },
+   {
+    "id": "thuoc-la-chill-1",
+    "score": 0.4367
+   },
+   {
+    "id": "co-my-1",
+    "score": 0.4326
+   },
+   {
+    "id": "tinh-huong-do-an-nhap-1",
+    "score": 0.4258
+   },
+   {
+    "id": "tinh-huong-can-sa-1",
+    "score": 0.4237
+   }
+  ]
+ },
+ {
+  "q": "trang này có gửi câu hỏi của mình đi đâu không",
+  "expectId": "tinh-huong-bao-mat-1",
+  "vectors": [
+   {
+    "id": "tra-ca-phe-meth-1",
+    "score": 0.4761
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4717
+   },
+   {
+    "id": "tinh-huong-dong-doi-1",
+    "score": 0.4711
+   },
+   {
+    "id": "tem-giay-2",
+    "score": 0.471
+   },
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.4685
+   }
+  ]
+ },
+ {
+  "q": "nhờ xách hộ túi ở sân bay trả tiền công",
+  "expectId": "pdf-th-8",
+  "vectors": [
+   {
+    "id": "pdf-th-11",
+    "score": 0.5311
+   },
+   {
+    "id": "tinh-huong-do-an-nhap-1",
+    "score": 0.4934
+   },
+   {
+    "id": "pdf-th-8",
+    "score": 0.4903
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.4848
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4845
+   }
+  ]
+ },
+ {
+  "q": "nhặt được túi thuốc màu ở bến xe buýt",
+  "expectId": "pdf-th-12",
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5203
+   },
+   {
+    "id": "pdf-th-12",
+    "score": 0.5188
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.5151
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.5148
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.5044
+   }
+  ]
+ },
+ {
+  "q": "anh trai gầy sút mắt thâm có giấy bạc cháy",
+  "expectId": "pdf-th-14",
+  "vectors": [
+   {
+    "id": "pdf-th-14",
+    "score": 0.4909
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4436
+   },
+   {
+    "id": "pdf-th-11",
+    "score": 0.4383
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4325
+   },
+   {
+    "id": "tra-ca-phe-meth-1",
+    "score": 0.4323
+   }
+  ]
+ },
+ {
+  "q": "ngày toàn dân phòng chống ma túy là ngày nào",
+  "expectId": "pl-ngay-toan-dan-1",
+  "vectors": [
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4817
+   },
+   {
+    "id": "cbd-gia-2",
+    "score": 0.4662
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4645
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4634
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4617
+   }
+  ]
+ },
+ {
+  "q": "cầm giúp ma túy số lượng nhỏ có bị đi tù không",
+  "expectId": "pl-hinh-su-van-chuyen",
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.5229
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.5006
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4992
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4983
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4937
+   }
+  ]
+ },
+ {
+  "q": "rủ rê người khác dùng ma túy bị phạt tù bao lâu",
+  "expectId": "pl-hinh-su-cuong-buc",
+  "vectors": [
+   {
+    "id": "pdf-th-13",
+    "score": 0.496
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4955
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4825
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4814
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4784
+   }
+  ]
+ },
+ {
+  "q": "cai nghiện bao nhiêu tuổi thời hạn bao lâu",
+  "expectId": "pl-cai-nghien-1",
+  "vectors": [
+   {
+    "id": "pdf-th-13",
+    "score": 0.5893
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.5803
+   },
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.5744
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.5616
+   },
+   {
+    "id": "ca-phe-1",
+    "score": 0.56
+   }
+  ]
+ },
+ {
+  "q": "máy giặt",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "pdf-th-14",
+    "score": 0.4392
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4313
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4305
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4304
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4193
+   }
+  ]
+ },
+ {
+  "q": "thời tiết hôm nay",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "nam-thuc-than-2",
+    "score": 0.4599
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.4592
+   },
+   {
+    "id": "tinh-huong-snus-1",
+    "score": 0.4556
+   },
+   {
+    "id": "pdf-th-14",
+    "score": 0.4516
+   },
+   {
+    "id": "tinh-huong-bi-moi-2",
+    "score": 0.4476
+   }
+  ]
+ },
+ {
+  "q": "điểm thi đại học",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4871
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4761
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4728
+   },
+   {
+    "id": "tinh-huong-dong-doi-1",
+    "score": 0.471
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.469
+   }
+  ]
+ },
+ {
+  "q": "công thức nấu phở",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "tinh-huong-kiem-tra-1",
+    "score": 0.4493
+   },
+   {
+    "id": "morphine-1",
+    "score": 0.4434
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4395
+   },
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.4303
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4288
+   }
+  ]
+ },
+ {
+  "q": "đồ uống làm người ta lơ mơ ở tiệc",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4972
+   },
+   {
+    "id": "nuoc-xoai-2",
+    "score": 0.4893
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-2",
+    "score": 0.4832
+   },
+   {
+    "id": "tinh-huong-ban-co-dau-hieu-1",
+    "score": 0.4736
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4735
+   }
+  ]
+ },
+ {
+  "q": "bị ép thử ở quán karaoke",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "tinh-huong-tiec-tung-1",
+    "score": 0.5102
+   },
+   {
+    "id": "pl-hanh-chinh-3",
+    "score": 0.4657
+   },
+   {
+    "id": "tinh-huong-tam-ly-1",
+    "score": 0.4447
+   },
+   {
+    "id": "pdf-th-13",
+    "score": 0.4359
+   },
+   {
+    "id": "pdf-th-6",
+    "score": 0.4331
+   }
+  ]
+ },
+ {
+  "q": "người lạ cho viên kẹo ở cổng trường",
+  "expectId": null,
+  "vectors": [
+   {
+    "id": "tra-ca-phe-meth-2",
+    "score": 0.498
+   },
+   {
+    "id": "tra-sua-pha-2",
+    "score": 0.4893
+   },
+   {
+    "id": "tinh-huong-bi-moi-1",
+    "score": 0.4779
+   },
+   {
+    "id": "thuoc-la-chill-2",
+    "score": 0.4699
+   },
+   {
+    "id": "tinh-huong-lo-dung-1",
+    "score": 0.4675
+   }
+  ]
+ }
+]

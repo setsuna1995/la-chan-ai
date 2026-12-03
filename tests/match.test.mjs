@@ -183,3 +183,33 @@ test('fuseRankings: id lạ bị bỏ qua', () => {
   const res = fuseRankings('nước vui', REAL_QA, [{ id: 'khong-ton-tai', score: 0.9 }]);
   assert.equal(res.item.id, 'nuoc-vui-1');
 });
+
+// Kết quả /api/search thật (bge-m3) đo ngày 2026-12-03. Vector yếu hơn BM25 nhiều,
+// nên trộn vào không được làm giảm số câu BM25 đã trả lời đúng.
+const VECTOR_SNAPSHOT = JSON.parse(fs.readFileSync(new URL('./fixtures/vector-snapshot.json', import.meta.url), 'utf8'));
+
+test('snapshot vector thật: hybrid không bao giờ thua BM25 và không match câu không liên quan', () => {
+  let bm25Hits = 0;
+  let hybridHits = 0;
+  for (const { q, expectId, vectors } of VECTOR_SNAPSHOT) {
+    const bm25 = findAnswer(q, REAL_QA);
+    const hybrid = fuseRankings(q, REAL_QA, vectors);
+    if (!expectId) {
+      assert.notEqual(hybrid.status, 'match', `không liên quan mà match: ${q}`);
+      continue;
+    }
+    if (bm25.status === 'match' && bm25.item.id === expectId) bm25Hits += 1;
+    if (hybrid.status === 'match' && hybrid.item.id === expectId) hybridHits += 1;
+    if (bm25.status === 'match') assert.deepEqual(hybrid, bm25, `BM25 match bị đổi: ${q}`);
+  }
+  assert.ok(hybridHits >= bm25Hits, `hybrid ${hybridHits} < BM25 ${bm25Hits}`);
+});
+
+test('fuseRankings: vector chênh ít thì giữ nguyên suggest', () => {
+  const q = 'kẹo dẻo có ma túy vị có khác không';
+  const res = fuseRankings(q, REAL_QA, [
+    { id: 'keo-deo-2', score: 0.51 },
+    { id: 'keo-deo-1', score: 0.5 }
+  ]);
+  assert.deepEqual(res, findAnswer(q, REAL_QA));
+});

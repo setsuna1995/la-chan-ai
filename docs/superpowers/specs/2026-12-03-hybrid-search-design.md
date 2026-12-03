@@ -119,6 +119,13 @@ Gõ câu hỏi ──► match.js: BM25 (đồng bộ) ──► hiện kết qu
 
 **Chi phí ước tính**: khoảng 250 token vào và 40 token ra cho mỗi lần gọi, tức khoảng 10 neuron. Hạn mức miễn phí 10.000 neuron/ngày dùng chung với embedding, đủ khoảng 900 câu mở đầu mỗi ngày. Hết hạn mức thì câu mở đầu biến mất, tìm kiếm vẫn hoạt động.
 
+## Cập nhật sau khi đo trên hệ thống thật (2026-12-03)
+
+- Trên 42 câu diễn đạt lại, bge-m3 chỉ đặt đúng mục ở hạng 1 được 22/42 câu (BM25 đạt 42/42). Cosine của câu không liên quan (0,44–0,49) nằm lẫn trong dải của câu đúng. Trộn bằng RRF làm số câu ra `match` đúng **giảm** từ 38 xuống 27.
+- Vì vậy **bỏ RRF**. BM25 ra `match` thì giữ nguyên. Vector chỉ nâng `suggest` lên `match` hoặc kéo `fallback` lên `suggest` khi cosine hạng 1 hơn hạng 2 ít nhất 0,08 (`VECTOR_CONFIDENT_GAP`). Mọi trường hợp đo được có khoảng cách lớn như vậy đều đúng. Kết quả: 39/42. Số liệu gốc lưu ở `tests/fixtures/vector-snapshot.json`.
+- Tài khoản không được dùng `gemma-3-12b-it` (lỗi 5018), nên câu mở đầu dùng `@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+- Khởi động lạnh của Worker mất tới khoảng 5s, nên client chờ vector tối đa 5s, có dòng báo "Trợ lý đang hoàn thiện câu trả lời…" trong lúc chờ. Việc embed các mục được bọc trong `ctx.waitUntil` để vẫn chạy xong khi client hủy request.
+
 ## Xử lý lỗi
 
 | Tình huống | Hành vi |

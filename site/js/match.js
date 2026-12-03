@@ -217,52 +217,32 @@ export function findAnswer(query, qa) {
   return decide(rankBm25(query, qa));
 }
 
-const RRF_K = 60;
-const VECTOR_STRONG_COSINE = 0.75;
-const VECTOR_SUGGEST_COSINE = 0.6;
+// Đo trên /api/search thật: khi cosine hạng 1 hơn hạng 2 từ 0,08 trở lên thì vector luôn đúng,
+// dưới mức đó vector sai khoảng một nửa và không tách được câu không liên quan.
+const VECTOR_CONFIDENT_GAP = 0.08;
 
-function rrfOrder(bm25Ranked, vectorResults, byId) {
-  const fused = new Map();
-  const add = (item, rank) => {
-    const prev = fused.get(item) || 0;
-    fused.set(item, prev + 1 / (RRF_K + rank));
-  };
-  bm25Ranked.forEach((e, i) => add(e.item, i + 1));
-  vectorResults.forEach((r, i) => {
-    const item = byId.get(r.id);
-    if (item) add(item, i + 1);
-  });
-  return [...fused.entries()].sort((a, b) => b[1] - a[1]).map(([item]) => item);
+function confidentVectorItem(vectorResults, byId) {
+  const [first, second] = vectorResults;
+  if (!first || !second || first.score - second.score < VECTOR_CONFIDENT_GAP) return null;
+  return byId.get(first.id) || null;
 }
 
 /**
- * Trộn xếp hạng BM25 với kết quả vector ({id, score} từ /api/search) bằng RRF.
- * Trả về cùng dạng với findAnswer.
+ * Dùng kết quả vector ({id, score} từ /api/search) để nâng kết quả BM25 khi vector đủ chắc chắn.
+ * BM25 đã match thì giữ nguyên. Trả về cùng dạng với findAnswer.
  */
 export function fuseRankings(query, qa, vectorResults) {
   const base = findAnswer(query, qa);
   const vectors = Array.isArray(vectorResults) ? vectorResults : [];
-  if (base.status === 'empty' || vectors.length === 0) return base;
+  if (base.status === 'empty' || base.status === 'match') return base;
 
-  const byId = new Map(qa.map((item) => [item.id, item]));
-  const order = rrfOrder(rankBm25(query, qa), vectors, byId);
-  const topVector = byId.get(vectors[0].id);
-  const topCosine = vectors[0].score;
+  const top = confidentVectorItem(vectors, new Map(qa.map((item) => [item.id, item])));
+  if (!top) return base;
 
-  if (base.status === 'match') {
-    if (order[0] === base.item) return base;
-    return { status: 'suggest', suggestions: order.slice(0, MAX_SUGGESTIONS), score: base.score };
-  }
   if (base.status === 'suggest') {
-    if (topVector && order[0] === topVector && topCosine >= VECTOR_STRONG_COSINE) {
-      return { status: 'match', item: topVector, score: base.score };
-    }
-    return { status: 'suggest', suggestions: order.slice(0, MAX_SUGGESTIONS), score: base.score };
+    if (base.suggestions.includes(top)) return { status: 'match', item: top, score: base.score };
+    const rest = base.suggestions.filter((item) => item !== top);
+    return { status: 'suggest', suggestions: [top, ...rest].slice(0, MAX_SUGGESTIONS), score: base.score };
   }
-  const strong = vectors
-    .filter((r) => r.score >= VECTOR_SUGGEST_COSINE)
-    .map((r) => byId.get(r.id))
-    .filter(Boolean)
-    .slice(0, MAX_SUGGESTIONS);
-  return strong.length > 0 ? { status: 'suggest', suggestions: strong, score: base.score } : base;
+  return { status: 'suggest', suggestions: [top], score: base.score };
 }
